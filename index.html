@@ -13,7 +13,7 @@
 <meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600&family=Noto+Sans+Bengali:wght@600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com https://cdnjs.cloudflare.com https://player.vimeo.com https://www.google.com https://www.recaptcha.net https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://*.firebaseio.com wss://*.firebaseio.com https://api.imgbb.com https://*.ibb.co https://images.weserv.nl https://vimeo.com https://*.vimeo.com https://*.wikipedia.org https://*.workers.dev https://api.open-meteo.com https://geocoding-api.open-meteo.com https://open.er-api.com https://api.aladhan.com https://restcountries.com; frame-src https://player.vimeo.com https://www.google.com https://www.recaptcha.net https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; manifest-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display="none"}}</script>
@@ -2912,6 +2912,9 @@ html body .pfx-r{align-items:center!important}
 .dq-c.ad{background:#1cb0f6!important;border-color:#1899d6!important;color:#fff!important;cursor:pointer}
 .dq-c.ad:active{transform:translateY(2px);border-bottom-width:2px!important}
 #adSk:disabled{background:#e5e5e5!important;color:#9a9a9a!important}
+
+/* Bangla: real bold (no faux bold), no squeezed letters, clean conjuncts */
+html[lang=bn] body,html[lang=bn] body *:not(input):not(textarea){letter-spacing:0!important;font-synthesis:none;font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 </style>
 </head>
 <body>
