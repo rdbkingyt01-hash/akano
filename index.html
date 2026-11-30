@@ -13,7 +13,7 @@
 <meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com https://cdnjs.cloudflare.com https://player.vimeo.com https://www.google.com https://www.recaptcha.net https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://*.firebaseio.com wss://*.firebaseio.com https://api.imgbb.com https://*.ibb.co https://images.weserv.nl https://vimeo.com https://*.vimeo.com https://*.wikipedia.org https://*.workers.dev https://api.open-meteo.com https://geocoding-api.open-meteo.com https://open.er-api.com https://api.aladhan.com https://restcountries.com; frame-src https://player.vimeo.com https://www.google.com https://www.recaptcha.net https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; manifest-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display="none"}}</script>
@@ -2915,6 +2915,15 @@ html body .pfx-r{align-items:center!important}
 
 /* Bangla: real bold (no faux bold), no squeezed letters, clean conjuncts */
 html[lang=bn] body,html[lang=bn] body *:not(input):not(textarea){letter-spacing:0!important;font-synthesis:none;font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+
+/* quest claim: black when ready */
+.dq-c.rd{background:#111!important;border-color:#111!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* settings rows: iOS-style font, no chevrons */
+.st-row,.st-row span,.st-row em{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Roboto','Hind Siliguri',system-ui,sans-serif!important}
+.st-row{font-size:16px;font-weight:600;letter-spacing:-.01em;color:#151517}
+.st-row em{font-weight:500;font-size:15px;color:#9a9aa1}
+.st-row>.ic,.st-row>svg:not(.ic){width:21px;height:21px;color:#8e8e93}
+.st-row>.ic:last-child:not(:first-child),.st-card>.ic:last-child{display:none!important}
 </style>
 </head>
 <body>
@@ -3700,7 +3709,7 @@ async function news(){
   q('[data-qbk]').forEach(b=>b.onclick=()=>go('home'));
   q('[data-qtab]').forEach(b=>b.onclick=()=>{tab=b.dataset.qtab;draw()});
   q('[data-dqad]').forEach(b=>b.onclick=()=>dqPlay(find(b.dataset.dqad)));
-  q('[data-dqc]').forEach(b=>b.onclick=()=>{const id=b.dataset.dqc,x=find(id),d=dqGet(),m=x.metric||'read',tg=Math.max(1,+x.target||1);if(d.cl[id]||dqVal(d,m,id)<tg)return;d.cl[id]=1;LS.set('akDQ',d);const hh=Math.max(0,+x.rh||0),gx=Math.max(0,+x.xp||0),x0=xpGet();if(hh>0)LS.set('akAfUntil',Math.max(afU(),Date.now())+hh*36e5);if(gx>0)LS.set('akXP',x0+gx);if(x.rc){const mm=LS.get('akQC',{});mm[x.rc]=Date.now()+Math.max(1,+x.rd||7)*864e5;LS.set('akQC',mm)}if(x.ra&&AVL[x.ra]){const au=LS.get('akAvU',{})||{};au[x.ra]=Date.now();LS.set('akAvU',au)}const pt=[gx?'+'+gx+' XP':'',hh?hh+'h ad-free':'',x.rc?T('ফ্রি কমিক','free comic'):'',x.ra?T('নতুন অবতার','new avatar'):''].filter(Boolean).join(' · '),lv=lvOf(x0+gx),up=gx>0&&lv>lvOf(x0);aToast(pt?T('পুরস্কার পেয়েছেন! '+pt+(up?' · লেভেল '+bn(lv):''),'Reward claimed! '+pt+(up?' · Level '+lv:'')):T('কোয়েস্ট সম্পন্ন!','Quest completed!'));draw()});
+  q('[data-dqc]').forEach(b=>b.onclick=()=>{const id=b.dataset.dqc,x=find(id),d=dqGet(),m=x.metric||'read',tg=Math.max(1,+x.target||1);if(d.cl[id]||dqVal(d,m,id)<tg)return;d.cl[id]=1;LS.set('akDQ',d);const hh=Math.max(0,+x.rh||0),gx=Math.max(0,+x.xp||0),x0=xpGet();if(hh>0)LS.set('akAfUntil',Math.max(afU(),Date.now())+hh*36e5);if(gx>0)LS.set('akXP',x0+gx);if(x.rc){const mm=LS.get('akQC',{});mm[x.rc]=Date.now()+Math.max(1,+x.rd||7)*864e5;LS.set('akQC',mm)}if(x.ra&&AVL[x.ra]){const au=LS.get('akAvU',{})||{};au[x.ra]=Date.now();LS.set('akAvU',au)}const pt=[gx?'+'+gx+' XP':'',hh?hh+'h ad-free':'',x.rc?T('ফ্রি কমিক','free comic'):'',x.ra?T('নতুন অবতার','new avatar'):''].filter(Boolean).join(' · '),lv=lvOf(x0+gx),up=gx>0&&lv>lvOf(x0);draw()});
   q('[data-qap]').forEach(b=>b.onclick=()=>form(find(b.dataset.qap)));
   q('[data-qi]').forEach(b=>b.onclick=()=>qFloat(`<h2>${T('নিয়ম','Rules')}</h2>${rulesH(find(b.dataset.qi))}`));
   if(!window.__qo){window.__qo=1;document.addEventListener('click',e=>{if(e.target.closest('.qst-rl,[data-qi]'))return;document.querySelectorAll('.qst-rl').forEach(p=>p.hidden=true)})}
