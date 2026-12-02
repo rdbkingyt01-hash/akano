@@ -3276,7 +3276,6 @@ async function settings(){
  $('#app').innerHTML=`<div class="sec stg-page">
   <div class=st-top><button class=st-c data-go=home aria-label="${T('ফিরে যান','Back')}">${ic('arrow')}</button><h1>${T('সেটিংস','Settings')}</h1><span class=st-c style="visibility:hidden"></span></div>
   ${pfRow()}
-  <div class="st-card"><div><b class=akwm>Akanoplus</b><small>${T('Frangowst-এর অংশ','A part of Frangowst')}</small></div></div>
   <div class=st-g>
    <button class="st-row" id=stLang type=button>${ic('globe')}<span>${T('ইংরেজি ভাষা','English language')}</span><i class="st-sw${en?' on':''}" role=switch aria-checked="${en}"></i></button>
    <button type=button class=st-up data-go=premium><span class=st-upi>${ic('spark')}</span><span class=st-upt><b>Akano Plus</b><small>${isPrem()?(dl()<=5?T(bn(dl())+' দিন বাকি · নবায়ন করুন',dl()+' days left · renew'):T('সক্রিয় · ধন্যবাদ!','Active · thank you!')):T('বিজ্ঞাপনমুক্ত · সব পেইড অ্যানিমেশন ও কমিকস','Ad-free · all paid animation & comics')}</small></span><span class=st-upb><i><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 19V6M6 11l6-6 6 6"/></svg></i>${isPrem()?(dl()<=5?T('নবায়ন','Renew'):T('দেখুন','View')):T('আপগ্রেড','Upgrade')}</span></button>
@@ -3286,7 +3285,6 @@ async function settings(){
    
    <button class="st-row" id=stDs type=button>${ic('dl')}<span>${T('ডেটা সেভার','Data saver')}</span><i class="st-sw${DS()?' on':''}" role=switch aria-checked="${DS()}"></i></button>
    <button class="st-row" id=stAp type=button>${ic('tri')}<span>${T('অটোপ্লে — পরের পর্ব নিজে চলবে','Autoplay next episode')}</span><i class="st-sw${AP()?' on':''}" role=switch aria-checked="${AP()}"></i></button>
-   <button class="st-row" id=stRf type=button>${ic('refresh')}<span>${T('রিফ্রেশ — নতুন কনটেন্ট দেখুন','Refresh — load latest content')}</span></button>
   </div>
   <div class=st-g>
    ${row('fragiks','Fragiks','faq')}
@@ -3307,7 +3305,6 @@ async function settings(){
  </div>`;
  $('#stLang').onclick=()=>setLanguage(language==='en'?'bn':'en');
  $('#stAp').onclick=()=>{const on=AP()?'0':'1';try{localStorage.akAuto=on}catch{}const sw=$('#stAp .st-sw');if(sw){sw.classList.toggle('on',on==='1');sw.setAttribute('aria-checked',String(on==='1'))}};
- $('#stRf').onclick=()=>{const b=$('#stRf');if(b){b.disabled=true;b.querySelector('span').textContent=T('রিফ্রেশ হচ্ছে...','Refreshing...')}try{for(const k of Object.keys(localStorage)){if(k.indexOf('ak_')!==0)continue;try{const o=JSON.parse(localStorage[k]);if(o&&typeof o==='object'&&'t' in o&&'d' in o){o.t=0;localStorage[k]=JSON.stringify(o)}}catch{}}}catch{}setTimeout(()=>location.reload(),150)};
  $('#stDs').onclick=()=>{LS.set('akDS',!DS());document.documentElement.classList.toggle('ds',DS());settings()};
 }
 // ---------- পেজ ----------
@@ -5144,7 +5141,7 @@ function pfRow(){const h=pfHas(),p=h?LS.get('akProf',{}):null;return `<button ty
 const pfJoin=p=>{try{return new Date(p.c||Date.now()).toLocaleDateString(language==='en'?'en-GB':'bn-BD',{month:'short',year:'numeric'})}catch{return ''}};
 function pfStats(){const s=stGet();return {streak:curStreak(s),read:Object.keys(s.read).length,watch:Object.keys(s.watch).length,rev:s.rev||0}}
 const pfAv=(p,px)=>avSvg(p.a,px);
-const avProp=(k,px,pr)=>{const id='cq'+k+pr,v=AVL[k]||AVL.box;return `<svg class=avb viewBox="0 0 120 120" width="${px}" height="${px}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="60" cy="60" r="60"/></clipPath></defs><circle cx="60" cy="60" r="60" fill="${v[0]}"/><g clip-path="url(#${id})">${v[1]}</g>${{'book': '<g transform="translate(60 102)"><path d="M-33 -12q16.5-9 33 0q16.5-9 33 0v26q-16.5-9-33 0q-16.5-9-33 0z" fill="#ffc800" stroke="#c98f00" stroke-width="3" stroke-linejoin="round"/><path d="M-28 -9q14-7 28 0v22q-14-7-28 0z" fill="#ffd84d"/><path d="M28 -9q-14-7-28 0v22q14-7 28 0z" fill="#ffd84d"/><path d="M0 -9v22" stroke="#c98f00" stroke-width="2.6"/><path d="M-21 -2h13M-21 4h13M8 -2h13M8 4h13" stroke="#c98f00" stroke-width="2.6" stroke-linecap="round"/></g>', 'play': '<g transform="translate(60 102)"><rect x="-28" y="-17" width="56" height="34" rx="8" fill="#ff3b30" stroke="#fff" stroke-width="3.2"/><circle cx="-18" cy="-8" r="2.4" fill="#ffd23f"/><path d="M-5.5 -7v16l13.5-8z" fill="#fff"/></g>'}[pr]||''}</svg>`};
+const avProp=(k,px,pr)=>{const id='cq'+k+pr,v=AVL[k]||AVL.box;return `<svg class=avb viewBox="0 0 120 120" width="${px}" height="${px}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="60" cy="60" r="60"/></clipPath></defs><circle cx="60" cy="60" r="60" fill="${v[0]}"/><g clip-path="url(#${id})">${v[1]}</g>${{'book': '<g transform="translate(60 102)"><path d="M-33 -12q16.5-9 33 0q16.5-9 33 0v26q-16.5-9-33 0q-16.5-9-33 0z" fill="#1cb0f6" stroke="#0b6fa8" stroke-width="3" stroke-linejoin="round"/><path d="M-28 -9q14-7 28 0v22q-14-7-28 0z" fill="#fff"/><path d="M28 -9q-14-7-28 0v22q14-7 28 0z" fill="#fff4cf"/><path d="M0 -9v22" stroke="#0b6fa8" stroke-width="2.6"/><path d="M-21 -2h13M-21 4h13M8 -2h13M8 4h13" stroke="#ff9600" stroke-width="2.6" stroke-linecap="round"/></g>', 'play': '<g transform="translate(60 102)"><rect x="-28" y="-17" width="56" height="34" rx="8" fill="#ff3b30" stroke="#fff" stroke-width="3.2"/><circle cx="-18" cy="-8" r="2.4" fill="#ffd23f"/><path d="M-5.5 -7v16l13.5-8z" fill="#fff"/></g>'}[pr]||''}</svg>`};
 const avCrop=(k,px)=>`<svg class=avb viewBox="10 27 100 100" width="${px}" height="${px}" aria-hidden="true">${(AVL[k]||AVL.box)[1]}</svg>`;
 const avBare=(k,px)=>`<svg class=avb viewBox="0 0 120 120" width="${px}" height="${px}" aria-hidden="true">${(AVL[k]||AVL.box)[1]}</svg>`;
 const pfCv=a=>`radial-gradient(circle at 85% 0,rgba(255,255,255,.32),transparent 55%),${(AVL[a]||AVL.box)[0]}`;
