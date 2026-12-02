@@ -2995,6 +2995,13 @@ html body .vc b{font-weight:400!important}
 /* eye icon sits on the same line as the view count */
 html body .vc .mt2>svg.ic{transform:translateY(-.5px)}
 html body .vc .mt2 .ic{flex:none}
+
+/* comic card meta: keep eye, comment and save on one line */
+html body .card .mt:has(.cbm){display:flex!important;flex-wrap:nowrap!important;align-items:center;white-space:nowrap!important;overflow:visible!important}
+html body .card .mt:has(.cbm)>svg.ic{flex:none;width:14px;height:14px;margin:0 3px 0 0;vertical-align:baseline}
+html body .card .mt:has(.cbm) .vact{display:inline-flex;flex:none;width:auto!important;min-width:0!important;height:26px;padding:0 2px;gap:2px;margin:-6px 0 -6px 4px!important}
+html body .card .mt:has(.cbm) .vact .ic{width:15px;height:15px}
+html body .card .mt:has(.cbm) .cbm{flex:none;width:24px;height:26px;margin:-6px 0 -6px 2px}
 </style>
 </head>
 <body>
