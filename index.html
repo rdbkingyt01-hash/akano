@@ -2981,6 +2981,13 @@ html body .stg-page .st-card b,html body .stg-page .st-card .akwm{font-weight:60
 .dq-rw .dq-bt svg{width:19px;height:19px}
 .dq-rw b{display:inline!important;margin:0!important;font-size:13px!important;font-weight:700!important;line-height:1.2;color:#6f6f6f}
 .dq-rw i{line-height:1}
+
+/* quest row: one-line title, roomier layout */
+.dq-r{gap:10px!important;padding:14px 12px!important}
+.dq-m b:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px!important;letter-spacing:-.01em;margin-bottom:8px!important}
+.dq-i{width:38px!important}
+.dq-i .avb{width:38px!important;height:38px!important}
+.dq-c{min-width:78px!important;padding:0 12px!important}
 </style>
 </head>
 <body>
@@ -5141,7 +5148,7 @@ function pfRow(){const h=pfHas(),p=h?LS.get('akProf',{}):null;return `<button ty
 const pfJoin=p=>{try{return new Date(p.c||Date.now()).toLocaleDateString(language==='en'?'en-GB':'bn-BD',{month:'short',year:'numeric'})}catch{return ''}};
 function pfStats(){const s=stGet();return {streak:curStreak(s),read:Object.keys(s.read).length,watch:Object.keys(s.watch).length,rev:s.rev||0}}
 const pfAv=(p,px)=>avSvg(p.a,px);
-const avProp=(k,px,pr)=>{const id='cq'+k+pr,v=AVL[k]||AVL.box;return `<svg class=avb viewBox="0 0 120 120" width="${px}" height="${px}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="60" cy="60" r="60"/></clipPath></defs><circle cx="60" cy="60" r="60" fill="${v[0]}"/><g clip-path="url(#${id})">${v[1]}</g>${{'book': '<g transform="translate(60 102)"><path d="M-33 -12q16.5-9 33 0q16.5-9 33 0v26q-16.5-9-33 0q-16.5-9-33 0z" fill="#1cb0f6" stroke="#0b6fa8" stroke-width="3" stroke-linejoin="round"/><path d="M-28 -9q14-7 28 0v22q-14-7-28 0z" fill="#fff"/><path d="M28 -9q-14-7-28 0v22q14-7 28 0z" fill="#fff4cf"/><path d="M0 -9v22" stroke="#0b6fa8" stroke-width="2.6"/><path d="M-21 -2h13M-21 4h13M8 -2h13M8 4h13" stroke="#ff9600" stroke-width="2.6" stroke-linecap="round"/></g>', 'play': '<g transform="translate(60 102)"><rect x="-28" y="-17" width="56" height="34" rx="8" fill="#ff3b30" stroke="#fff" stroke-width="3.2"/><circle cx="-18" cy="-8" r="2.4" fill="#ffd23f"/><path d="M-5.5 -7v16l13.5-8z" fill="#fff"/></g>'}[pr]||''}</svg>`};
+const avProp=(k,px,pr)=>{const id='cq'+k+pr,v=AVL[k]||AVL.box;return `<svg class=avb viewBox="0 0 120 120" width="${px}" height="${px}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="60" cy="60" r="60"/></clipPath></defs><circle cx="60" cy="60" r="60" fill="${v[0]}"/><g clip-path="url(#${id})">${v[1]}</g>${{'book': '<g transform="translate(60 102)"><path d="M-33 -12q16.5-9 33 0q16.5-9 33 0v26q-16.5-9-33 0q-16.5-9-33 0z" fill="#1e8bff" stroke="#15171c" stroke-width="3" stroke-linejoin="round"/><path d="M-28 -9q14-7 28 0v22q-14-7-28 0z" fill="#1e8bff"/><path d="M28 -9q-14-7-28 0v22q14-7 28 0z" fill="#1e8bff"/><path d="M0 -9v22" stroke="#15171c" stroke-width="2.6"/><path d="M-21 -2h13M-21 4h13M8 -2h13M8 4h13" stroke="#15171c" stroke-width="2.6" stroke-linecap="round"/></g>', 'play': '<g transform="translate(60 102)"><rect x="-28" y="-17" width="56" height="34" rx="8" fill="#ff3b30" stroke="#fff" stroke-width="3.2"/><circle cx="-18" cy="-8" r="2.4" fill="#ffd23f"/><path d="M-5.5 -7v16l13.5-8z" fill="#fff"/></g>'}[pr]||''}</svg>`};
 const avCrop=(k,px)=>`<svg class=avb viewBox="10 27 100 100" width="${px}" height="${px}" aria-hidden="true">${(AVL[k]||AVL.box)[1]}</svg>`;
 const avBare=(k,px)=>`<svg class=avb viewBox="0 0 120 120" width="${px}" height="${px}" aria-hidden="true">${(AVL[k]||AVL.box)[1]}</svg>`;
 const pfCv=a=>`radial-gradient(circle at 85% 0,rgba(255,255,255,.32),transparent 55%),${(AVL[a]||AVL.box)[0]}`;
