@@ -3965,7 +3965,7 @@ class YTShim{constructor(el,id){this.h={};this.tm=0;this.rd=new Promise(res=>{th
  setCurrentTime(s){return this.rd.then(()=>{this.p.seekTo(s,true);return s})}
  getCurrentTime(){return this.rd.then(()=>this.p.getCurrentTime())}
  getDuration(){return this.rd.then(()=>this.p.getDuration())}
- getPaused(){return this.rd.then(()=>this.p.getPlayerState()!==1)}
+ getPaused(){return this.rd.then(()=>{const t=this.p.getPlayerState();return t!==1&&t!==3})}
  play(){return this.rd.then(()=>this.p.playVideo())}
  pause(){return this.rd.then(()=>this.p.pauseVideo())}
  setMuted(m){return this.rd.then(()=>m?this.p.mute():this.p.unMute())}
@@ -4079,7 +4079,8 @@ async function playVideo0(v){try{histAdd('v',v.id,v.title,v.thumb||'')}catch{}
  $('#vrs').onclick=()=>{pl.setCurrentTime(0).catch(()=>{});$('#vrs').hidden=true};
  const kick=()=>{el.classList.remove('hide');clearTimeout(vhide);if(el.classList.contains('playing'))vhide=setTimeout(()=>el.classList.add('hide'),2800)};
  const spn=on=>{const b=$('#vspin');if(b)b.hidden=!on;el.classList.toggle('vload',!!on)};
- const tg=()=>pl.getPaused().then(p=>{if(p){spn(true);setTimeout(()=>pl.getPaused().then(q=>{if(q)spn(false)}).catch(()=>{}),8000);return pl.play()}return pl.pause()}).catch(()=>{});
+ const setUI=on=>{el.classList.toggle('playing',on);$('#vpp').innerHTML=ic(on?'pause':'tri');kick()};
+ const tg=()=>pl.getPaused().then(p=>{if(p){spn(true);setUI(true);setTimeout(()=>pl.getPaused().then(q=>{if(q){spn(false);setUI(false)}}).catch(()=>{}),8000);return pl.play()}setUI(false);spn(false);return pl.pause()}).catch(()=>{});
  const paint=(a,b)=>{$('#vtm').textContent=vFmt(a)+' / '+vFmt(b)};
   pl.on('play',()=>{el.classList.add('playing');$('#vpp').innerHTML=ic('pause');kick()});
  pl.on('pause',()=>{last=null;vSavePos(v.id,cur,dur);el.classList.remove('playing');$('#vpp').innerHTML=ic('tri');kick()});
