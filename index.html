@@ -3242,9 +3242,9 @@ html body .cr .cr-upt{flex:1;min-width:0}
 html body .cr .cr-upt b{display:block;font-size:15.5px;font-weight:600;color:#111}
 html body .cr .cr-upt small{display:block;font-size:13px;color:#8a8a90!important;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body .cr .cr-upv{width:100%;max-height:190px;object-fit:cover;border-radius:16px;margin-top:6px;display:block}
-html body .qsn-i{color:#FF8FCB!important}
-html body .dq-i svg.fl{color:#FF8FCB!important}
-html body .qst-ri svg.fl{color:#FF8FCB!important}
+html body .qsn-i{color:#6EC6FF!important}
+html body .dq-i svg.fl{color:#6EC6FF!important}
+html body .qst-ri svg.fl{color:#6EC6FF!important}
 html body .qst-tm svg.ct,html body .qst-sb svg.ct{width:20px;height:20px;flex:none}
 html body .qst-tm{gap:6px;align-items:center}
 
@@ -3276,11 +3276,37 @@ html body .qfc .qst-ch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 html body .qfc .qp-ch{background:#f2f2f5}
 html body .qfc .qs-d{margin:0 0 12px;line-height:1.6}
 html body .qfc .qst-ar{margin-top:14px}
-html body .nw.qst{border-radius:28px;box-shadow:0 18px 44px -26px rgba(0,0,0,.34)}
+html body .nw.qst,html body .nw.qst:active,html body .nw.qst.hl{border-radius:28px;box-shadow:none!important;border-bottom-width:0!important;filter:none!important}
 html body .qst-b h2{font-size:21px;letter-spacing:-.015em}
 html body .qst-ch{display:flex;flex-wrap:wrap;gap:8px}
 html body .qst-tm{padding:7px 13px 7px 9px;border-radius:999px;font-weight:600}
-html body .qst-ri{background:#FFF0F8!important}
+html body .qst-ri{background:#E8F5FF!important}
+html body .pfx-tm{display:none!important}
+
+/* ===== compact pill buttons (like Confirm & Pay) ===== */
+html body .cr .cr-go,html body .cr .cr-go.cr-wide{width:min(70%,290px)!important;margin:16px auto 0!important;padding:13px 22px!important;font-size:15.5px!important;font-weight:600!important;background:#1c1c1e!important;border-radius:999px!important}
+html body .cr .cr-cn{margin:6px auto 0!important;font-size:14.5px!important;padding:8px 16px!important}
+html body .cr .cr-ln{font-size:14.5px!important;padding:12px 0 0!important}
+html body .pw .pw-form .pw-sub,html body .pw .pw-sub{display:block!important;width:min(72%,300px)!important;margin:18px auto 0!important;padding:13px 22px!important;font-size:15.5px!important;font-weight:600!important;background:#1c1c1e!important;border-radius:999px!important}
+html body .pw .pw-go2{width:min(72%,300px)!important;margin-left:auto!important;margin-right:auto!important;padding:13px 22px!important;font-size:15.5px!important;border-radius:999px!important}
+html body .qfc .qbtn:not(.qp-go){width:min(72%,300px)!important;margin:16px auto 0!important;padding:13px 22px!important;font-size:15.5px!important;border-radius:999px!important}
+html body .pw .pw-pass button{width:auto!important;padding:12px 26px!important;border-radius:999px!important}
+/* ===== comics + watch: softer modern look ===== */
+html body .card img{border-radius:22px!important;box-shadow:none!important;background:#eeeef2!important;transition:transform .25s}
+html body .card:active img{transform:scale(.98)}
+html body .card b{font-weight:650!important;letter-spacing:-.01em}
+html body .card .mt{color:#8a8a92!important}
+html body .card .mt .ic{color:#9a9aa2}
+html body .vc .th{border-radius:22px!important;background:#1c1c1e!important}
+html body .vc .pl,html body .vc .pl.lk{width:54px!important;height:54px!important;background:rgba(255,255,255,.88)!important;border:0!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 22px -8px rgba(0,0,0,.45)}
+html body .vc .pl .ic{width:26px!important;height:26px!important;color:#111!important}
+html body .vc em{background:rgba(255,255,255,.88)!important;color:#111!important;border-radius:999px!important;padding:3px 9px!important;font-weight:600}
+html body .vc .vpr,html body .vc .vpr.own{background:#fff!important;color:#111!important;border-radius:999px!important;padding:3px 10px!important;font-weight:600}
+html body .vc .vpg{height:4px!important;background:#FFCE54!important}
+html body .vc b{font-weight:650!important;letter-spacing:-.01em!important}
+html body .vc .mt2{color:#8a8a92!important}
+html body .seg{background:#f1f1f4!important}
+html body .sx h2 .ic{border-radius:14px!important}
 </style>
 </head>
 <body>
@@ -3830,8 +3856,8 @@ function viewSubmit(){
     chg:(cr,d)=>cr.querySelector('#rv2').classList.toggle('on',d.model==='earn'),
     ok:d=>!d.model?T('প্রকাশের ধরন বাছাই করুন।','Choose how to publish.'):d.model==='earn'&&!d.method?T('পেমেন্টের মাধ্যম বাছাই করুন।','Choose a payment method.'):d.model==='earn'&&d.acct.length<4?T('পেমেন্ট নম্বর বা ইমেইল দিন।','Enter your payment number or email.'):!d.rights?T('অধিকারের ঘরে টিক দিন।','Please confirm you have the rights.'):''}],
   finish:async d=>{const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';d.ref='SB'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>al[x%32]).join('');d.em=em;akCtSave({email:d.email,wa:d.wa,...(akPfName()?{}:{name:d.name})});
-   d.msg=['Reference: '+d.ref,'Category: '+d.cat,'Publish: '+(d.model==='earn'?'50% earn':'Free'),'Title: '+d.title,'Work link: '+d.link,'Description: '+d.desc,'','Creator name: '+d.name,'Email: '+d.email,'WhatsApp: '+d.wa,'','Payment method: '+(d.method||'-'),'Payment account: '+(d.acct||'-'),d.coverFile?'Cover image: attached ('+d.coverFile.name+')':''].join('\n');return''},
-  done:d=>`<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div>${d.coverFile&&navigator.canShare&&navigator.canShare({files:[d.coverFile]})?`<button type=button class="cr-go cr-wide" data-share>${T('ছবিসহ Gmail-এ পাঠান','Send with image via Gmail')}</button>`:''}${d.coverFile&&!(navigator.canShare&&navigator.canShare({files:[d.coverFile]}))?`<a class=cr-ln download="${esc(d.coverFile.name)}" href="${d.coverUrl}">${T('কভার ছবি সেভ করুন (Gmail-এ সংযুক্ত করবেন)','Save cover image (attach it in Gmail)')}</a>`:''}<a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Submission '+d.ref)}&body=${encodeURIComponent(d.msg)}">${T('Gmail-এ পাঠান','Send by Gmail')}</a><button type=button class=cr-ln data-copy=msg>${T('লেখা কপি করুন','Copy text')}</button><button type=button class=cr-ln data-copy=em>${T('ইমেইল কপি করুন','Copy email')}</button>`})}
+   d.msg=['Reference: '+d.ref,'Category: '+d.cat,'Publish: '+(d.model==='earn'?'50% earn':'Free'),'Title: '+d.title,'Work link: '+d.link,'Description: '+d.desc,'','Creator name: '+d.name,'Email: '+d.email,'WhatsApp: '+d.wa,'','Payment method: '+(d.method||'-'),'Payment account: '+(d.acct||'-'),d.coverFile?'Cover image: attached ('+d.coverFile.name+')':''].join('\n');try{if(d.coverFile&&navigator.canShare&&navigator.canShare({files:[d.coverFile]}))navigator.share({files:[d.coverFile],title:'Akano Submission '+d.ref,text:d.msg+'\n\nTo: '+em}).catch(()=>{});else location.href='mailto:'+em+'?subject='+encodeURIComponent('Akano Submission '+d.ref)+'&body='+encodeURIComponent(d.msg)}catch{}return''},
+  done:d=>{const cs=d.coverFile&&navigator.canShare&&navigator.canShare({files:[d.coverFile]});return `<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div>${cs?`<button type=button class="cr-go cr-wide" data-share>${T('Gmail-এ পাঠান','Send by Gmail')}</button>`:`<a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Submission '+d.ref)}&body=${encodeURIComponent(d.msg)}">${T('Gmail-এ পাঠান','Send by Gmail')}</a>`}${d.coverFile&&!cs?`<a class=cr-ln download="${esc(d.coverFile.name)}" href="${d.coverUrl}">${T('কভার ছবি সেভ করুন (Gmail-এ সংযুক্ত করবেন)','Save cover image (attach it in Gmail)')}</a>`:''}`}})}
 async function viewHistory(){
  const p2=n=>String(n).padStart(2,'0'),fm=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),c=t%60;return bn((h?h+':'+p2(m):m)+':'+p2(c))};
  let vl=(lsRead('videos')||{}).list||[];
