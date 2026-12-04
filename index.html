@@ -3229,6 +3229,22 @@ html body #bn{left:0!important;right:0!important;margin-left:auto!important;marg
 html body #bn button{height:56px!important;transform:none!important;transition:background .2s,color .2s}
 html body #bn button .ic,html body #bn [data-go=videos] .ic,html body #bn [data-go=comics] .ic{width:28px!important;height:28px!important;transform:none!important;image-rendering:auto;shape-rendering:geometricPrecision;-webkit-font-smoothing:antialiased}
 html body #bn button:active .ic{transform:none!important}
+
+/* ===== creator/support pages like Upgrade; cover picker; colourful quest chips ===== */
+html:has(.cr),html:has(.cr) body{background:#fff!important}
+html body .cr .cr-card{background:transparent!important;box-shadow:none!important;border:0!important}
+html body .cr .cr-bar{flex-direction:column;align-items:flex-start;height:auto;gap:16px;margin:8px 0 6px}
+html body .cr .cr-bk{width:46px;height:46px;border-radius:16px!important;background:#efeff2!important}
+html body .cr .cr-bar span{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+html body .cr .cr-up{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 16px;margin-top:10px;border-radius:22px;background:#f4f4f6;cursor:pointer}
+html body .cr .cr-upi svg{width:32px;height:32px;display:block}
+html body .cr .cr-upt{flex:1;min-width:0}
+html body .cr .cr-upt b{display:block;font-size:15.5px;font-weight:600;color:#111}
+html body .cr .cr-upt small{display:block;font-size:13px;color:#8a8a90!important;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .cr .cr-upv{width:100%;max-height:190px;object-fit:cover;border-radius:16px;margin-top:6px;display:block}
+html body .qsn-i{color:#1565D8!important}
+html body .qst-tm svg.ct,html body .qst-sb svg.ct{width:20px;height:20px;flex:none}
+html body .qst-tm{gap:6px;align-items:center}
 </style>
 </head>
 <body>
@@ -3340,6 +3356,8 @@ chat:`<circle cx="12" cy="11.2" r="8.8" fill="${LG}"/><path d="M5.6 17.2L3.8 21.
 gift:`<rect x="3.6" y="10.4" width="16.8" height="10.2" rx="2.8" fill="${LP}"/><rect x="2.8" y="7" width="18.4" height="4.8" rx="2.2" fill="#FF8FCB"/><rect x="10.7" y="7" width="2.6" height="13.6" fill="${LY}"/><path d="M12 7c-.8-2.8-4.3-3.5-4.6-1.5-.2 1.6 2.4 1.5 4.6 1.5zM12 7c.8-2.8 4.3-3.5 4.6-1.5.2 1.6-2.4 1.5-4.6 1.5z" fill="${LY}"/>`,
 check:`<circle cx="12" cy="12" r="9.4" fill="${LG}"/><path d="M7.6 12.4l3.1 3.1 5.8-6.6" fill="none" stroke="${DG}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
 calendar:`<rect x="3" y="5" width="18" height="16" rx="3.6" fill="${LY}"/><path d="M3 8.6A3.6 3.6 0 016.6 5h10.8A3.6 3.6 0 0121 8.6v1.2H3z" fill="${DY}"/><rect x="7.2" y="2.8" width="2.2" height="4.2" rx="1.1" fill="${DY}"/><rect x="14.6" y="2.8" width="2.2" height="4.2" rx="1.1" fill="${DY}"/>`,
+people:`<circle cx="16.4" cy="7.8" r="3.2" fill="${LY}"/><path d="M11 19.6a5.4 5.4 0 0110.8 0z" fill="${LY}"/><circle cx="8.4" cy="8.6" r="3.9" fill="${LB}"/><path d="M1.4 20.6a7 7 0 0114 0z" fill="${DB}"/>`,
+share:`<path d="M21.4 3.2L3.4 10.2q-1.3.6-.1 1.3l5.3 3.3 4 5.5q.8 1.2 1.3-.2z" fill="${LP}"/><path d="M8.6 14.8L21.2 3.4" stroke="${HP}" stroke-width="1.8" stroke-linecap="round"/>`,
 picture:`<rect x="3" y="3" width="18" height="18" rx="5" fill="${LY}"/><path d="M3 15.2c3.8-3.4 9.2-2.6 11.6 1.4l.8 1.4A3.6 3.6 0 0112.2 21H8a5 5 0 01-5-5z" fill="${DY}"/><circle cx="16.4" cy="8" r="2.3" fill="${DY}"/>`,plug:`<g transform="rotate(40 12 12)"><rect x="8.6" y="1.8" width="2.2" height="5.4" rx="1.1" fill="${DK}"/><rect x="13.2" y="1.8" width="2.2" height="5.4" rx="1.1" fill="${DK}"/><rect x="6.4" y="6" width="11.2" height="8" rx="3.6" fill="${LG}"/><rect x="9.6" y="13" width="4.8" height="3.2" rx="1" fill="${LG}"/><path d="M12 15.5v1.6c0 1.7-1.5 2.2-3.2 2.2-1.5 0-2 .8-2 2.2" fill="none" stroke="${DG}" stroke-width="2.3" stroke-linecap="round"/></g>`};return{...CT0,
 contact:`${CT0.headset}`,
 mail:`<rect x="2.6" y="5" width="18.8" height="14" rx="3.4" fill="${LY}"/><path d="M3.4 7.4L12 13.4l8.6-6" fill="none" stroke="${DY}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
@@ -3612,7 +3630,7 @@ async function premOpen(id){
 async function viewPremium(){
  const q2=n=>String(n).padStart(2,'0'),dd=t=>{const d=new Date(t);return q2(d.getDate())+'/'+q2(d.getMonth()+1)+'/'+d.getFullYear()};
  const guessBD=()=>{try{return /Dhaka/i.test(Intl.DateTimeFormat().resolvedOptions().timeZone)||/-BD$/i.test(navigator.language||'')}catch{return true}};
- let reg=(()=>{try{return localStorage.akPreReg}catch{return''}})()||(guessBD()?'BD':'INT'),step=isPrem()?'on':'pay',cp={},ref='',pi=0;const sv={};let CPX=null;
+ let reg=(()=>{try{return localStorage.akPreReg}catch{return''}})()||(guessBD()?'BD':'INT'),step=isPrem()?'on':'pay',cp={},ref='',pi=0;const sv={name:akName(),email:akCt().email||'',phone:akCt().phone||'',whatsapp:akCt().wa||''};let CPX=null;
  try{ref=localStorage.akPreRef||''}catch{}
  $('#app').innerHTML=`<div class=pw><div id=prm><div class=pw-dk></div></div></div>`;
  const _pc=cache('prem',async()=>(await dat('site','premium'))||{});try{cp=(await Promise.race([_pc,new Promise(r=>setTimeout(()=>r(null),200))]))||{}}catch{}
@@ -3666,7 +3684,7 @@ ${crDD('method',T('পেমেন্টের মাধ্যম','Payment meth
    const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='AK'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>al[b%32]).join('');
    try{await setDoc(doc(db,'subapps',r),{name:name.slice(0,60),email:String(f.email||'').trim().toLowerCase().slice(0,120),phone:String(f.phone||'').trim().slice(0,30),whatsapp:String(f.whatsapp||'').trim().slice(0,30),cur:P.cur,amount:fin,method:String(f.method||'').slice(0,20),trx:(tag+String(f.trx||'').trim()).slice(0,100),ref:r,status:'pending',t:Date.now(),days:PL().d});
      if(CPX&&CPX.k0){try{await updateDoc(doc(db,'coupons',CPX.code),{used:(CPX.k0.used||0)+1});const u=JSON.parse(localStorage.akCpU||'[]');u.push(CPX.code);localStorage.akCpU=JSON.stringify(u.slice(-50))}catch{}}
-    ref=r;try{localStorage.akPreRef=r;localStorage.akPreT=Date.now()}catch{}step='done';draw();window.scrollTo(0,0)}
+    ref=r;akCtSave({email:String(f.email||'').trim(),phone:String(f.phone||'').trim(),wa:String(f.whatsapp||'').trim(),...(akPfName()?{}:{name})});try{localStorage.akPreRef=r;localStorage.akPreT=Date.now()}catch{}step='done';draw();window.scrollTo(0,0)}
    catch(er){msg(er&&er.code==='permission-denied'?T('সার্ভারের অনুমতি নেই—Firestore Rules-এ subapps অংশ যোগ করতে হবে।','Permission denied — the subapps rules must be published.'):T('সংযোগে সমস্যা, আবার চেষ্টা করুন','Connection problem, please try again'));busy(false)}};
   const cf=$('#cf');if(cf)cf.onsubmit=async e=>{e.preventDefault();busy(true);msg(T('যাচাই হচ্ছে...','Checking...'));const r=await activatePrem(fd(cf).code);if(r){msg(r);busy(false);return}step='on';draw();window.scrollTo(0,0)};
   box.onclick=async e=>{
@@ -3711,7 +3729,9 @@ function crView(o){
  const draw=()=>{const st=o.steps[i],pc=Math.round((i+1)/n*100);
   $('#app').innerHTML=`<div class=cr id=cr><div class=cr-card><div class=cr-bar><button type=button class=cr-bk data-bk aria-label="${T('ফিরে যান','Back')}">${AW}</button><span>${fin?o.dt:st.t}</span></div>${fin?`<div class=cr-bd>${o.done(d)}</div>`:`<div class=cr-bd>${st.h(d)}</div><div class=cr-ft><p class=cr-er id=cre></p><button type=button class=cr-go id=crg>${i===n-1?o.last:T('পরবর্তী','Next')}</button><button type=button class=cr-cn data-x>${T('বাতিল','Cancel')}</button></div>`}</div></div>`;
   const cr=$('#cr');cr.scrollTop=0;cr.scrollLeft=0;cr.addEventListener('scroll',()=>{if(cr.scrollLeft)cr.scrollLeft=0});
+  cr.onchange=async e=>{const fi=e.target.closest('[data-file]');if(fi&&o.file)await o.file(fi,cr,d)};
   cr.onclick=async e=>{
+   const shb=e.target.closest('[data-share]');if(shb&&o.share){o.share(d);return}
    if(e.target.closest('[data-x]')){go(o.exit||'home');return}
    if(e.target.closest('[data-bk]')){rd();if(fin||i===0)go(o.exit||'home');else{i--;draw()}return}
    const ac=e.target.closest('[data-ac]');if(ac){ac.parentNode.classList.toggle('open');return}
@@ -3725,10 +3745,15 @@ function crView(o){
     fin=true;draw()}};
  };
  draw()}
+const akCt=()=>{try{return JSON.parse(localStorage.akCt||'{}')||{}}catch{return{}}};
+const akCtSave=o=>{try{localStorage.akCt=JSON.stringify({...akCt(),...o})}catch{}};
+const akPfName=()=>{try{return pfHas()?((LS.get('akProf',{})||{}).u||''):''}catch{return''}};
+const akName=()=>akPfName()||akCt().name||'';
+const crImg=(f,mx=1280)=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const r=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
 function viewSupport(){
  const bd=(()=>{try{return /Dhaka/i.test(Intl.DateTimeFormat().resolvedOptions().timeZone)||/-BD$/i.test(navigator.language||'')}catch{return true}})();
  let reg0='';try{reg0=localStorage.akPreReg||''}catch{}
- const d={name:'',email:'',wa:'',reg:reg0||(bd?'BD':'INT'),amt:'',amt2:'',method:''};
+ const d={name:akName(),email:akCt().email||'',wa:akCt().wa||'',reg:reg0||(bd?'BD':'INT'),amt:'',amt2:'',method:''};
  const P=()=>d.reg==='BD'?{cur:'BDT',sym:'৳',a:[50,100,200,500],m:[['bKash','বিকাশ'],['Nagad','নগদ'],['Rocket','রকেট'],['Bank','ব্যাংক'],['Other','অন্যান্য']]}:{cur:'USD',sym:'$',a:[1,3,5,10],m:[['PayPal','PayPal'],['Wise','Wise'],['Bank','Bank'],['Other','Other']]};
  const em='help.akano@gmail.com';
  crView({d,exit:'settings',name:T('আমাদের সাপোর্ট করুন','Support us'),dt:T('ধন্যবাদ','Thank you'),last:T('জমা দিন','Submit'),
@@ -3744,29 +3769,32 @@ function viewSupport(){
    try{if(Date.now()-(+localStorage.akSupT||0)<12e4)return T('একটু পরে আবার চেষ্টা করুন।','Please wait a moment and try again.')}catch{}
    const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='SP'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>al[x%32]).join('');
    try{await setDoc(doc(db,'subapps',r),{name:d.name.slice(0,60),email:d.email.toLowerCase().slice(0,120),phone:d.wa.slice(0,30),whatsapp:d.wa.slice(0,30),cur:p.cur,amount:Math.round(amt*100)/100,method:String(d.method).slice(0,20),trx:'',ref:r,status:'pending',t:Date.now(),days:0});
-    d.ref=r;try{localStorage.akSupT=Date.now();localStorage.akSupRef=r}catch{}return''}
+    d.ref=r;akCtSave({email:d.email,wa:d.wa,...(akPfName()?{}:{name:d.name})});try{localStorage.akSupT=Date.now();localStorage.akSupRef=r}catch{}return''}
    catch(er){return er&&er.code==='permission-denied'?T('সার্ভারের অনুমতি নেই—Firestore Rules-এ subapps অংশ পরীক্ষা করতে হবে।','Permission denied \u2014 the subapps rules must be published.'):T('সংযোগে সমস্যা, আবার চেষ্টা করুন','Connection problem, please try again')}},
   done:d=>`<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Support - '+d.ref)}&body=${encodeURIComponent('Reference pass: '+d.ref)}">${T('Gmail-এ যোগাযোগ করুন','Contact us on Gmail')}</a>`})}
 function viewSubmit(){
  const em='help.akano@gmail.com',pu=(()=>{try{return pfHas()?(LS.get('akProf',{})||{}).u||'':''}catch{return''}})();
- const d={name:pu,email:'',wa:'',cat:'',title:'',link:'',desc:'',model:'',method:'',acct:'',rights:false};
+ const d={name:akName(),email:akCt().email||'',wa:akCt().wa||'',cat:'',title:'',link:'',desc:'',model:'',method:'',acct:'',rights:false,coverFile:null,coverUrl:''};
+ const cvH=d=>`<label class=cr-up><input type=file accept="image/*" data-file hidden><span class=cr-upi>${ctile('picture')}</span><span class=cr-upt><b>${T('কভার / থাম্বনেইল','Cover / thumbnail')}</b><small id=cvn>${d.coverFile?esc(d.coverFile.name):T('ছবি বাছাই করুন (ঐচ্ছিক)','Choose an image (optional)')}</small></span>${d.coverUrl?`<img class=cr-upv src="${d.coverUrl}" alt="">`:''}</label>`;
  const CT=[['Animation',T('অ্যানিমেশন','Animation')],['Comic',T('কমিক','Comic')],['Other',T('অন্যান্য','Other')]],PM=[['bKash','বিকাশ'],['Nagad','নগদ'],['Rocket','রকেট'],['Bank','ব্যাংক'],['PayPal','PayPal'],['Other',T('অন্যান্য','Other')]];
- crView({d,exit:'home',name:T('ক্রিয়েটর হোন','Be a creator'),dt:T('প্রায় শেষ','Almost done'),last:T('আবেদন করুন','Apply'),
+ crView({d,exit:'home',name:T('ক্রিয়েটর হোন','Be a creator'),
+  file:async(inp,cr,d)=>{const f=inp.files&&inp.files[0];if(!f)return;try{const b=await crImg(f),nf=new File([b],'cover-'+Date.now()+'.jpg',{type:'image/jpeg'});if(d.coverUrl)URL.revokeObjectURL(d.coverUrl);d.coverFile=nf;d.coverUrl=URL.createObjectURL(nf);const lb=inp.closest('.cr-up');lb.querySelector('#cvn').textContent=nf.name;let im=lb.querySelector('img');if(!im){im=document.createElement('img');im.className='cr-upv';lb.appendChild(im)}im.src=d.coverUrl}catch{const n=cr.querySelector('#cvn');if(n)n.textContent=T('ছবিটি পড়া যায়নি, অন্য ছবি দিন।','Could not read that image, try another.')}},
+  share:async d=>{try{await navigator.share({files:[d.coverFile],title:'Akano Submission '+d.ref,text:d.msg+'\n\nTo: '+d.em})}catch{}},dt:T('প্রায় শেষ','Almost done'),last:T('আবেদন করুন','Apply'),
   steps:[
    {t:T('ক্রিয়েটরের তথ্য','Creator details'),p:T('আপনার পরিচয় দিন। নাম আপনি বদলাতে পারবেন।','Tell us who you are. You can edit the name.'),
     h:d=>crIn('name',T('ক্রিয়েটরের নাম','Creator name'),d,'maxlength=60 autocomplete=name','creator')+crIn('email','Gmail',d,'type=email maxlength=120 autocomplete=email inputmode=email')+crIn('wa',T('হোয়াটসঅ্যাপ নম্বর','WhatsApp number'),d,'type=tel inputmode=tel maxlength=30 autocomplete=tel'),
     ok:d=>d.name.length<2?T('নাম লিখুন।','Enter your creator name.'):!/^\S+@\S+\.\S+$/.test(d.email)?T('সঠিক Gmail দিন।','Enter a valid Gmail.'):d.wa.replace(/\D/g,'').length<7?T('সঠিক হোয়াটসঅ্যাপ নম্বর দিন।','Enter a valid WhatsApp number.'):''},
    {t:T('আপনার কাজ','Your work'),p:T('কোন ধরনের কাজ, আর কোথায় দেখা যাবে তা জানান।','Tell us what you made and where we can see it.'),
-    h:d=>crDD('cat',T('ক্যাটাগরি','Category'),CT,d)+`<div class="cr-rv${d.cat?' on':''}" id=rv1>${crIn('title',T('শিরোনাম','Title'),d,'maxlength=100')+crIn('link',T('কাজের লিংক','Work link'),d,'type=url inputmode=url maxlength=300')+crTa('desc',T('সংক্ষিপ্ত বিবরণ','Short description'),d)}</div>`,
+    h:d=>crDD('cat',T('ক্যাটাগরি','Category'),CT,d)+`<div class="cr-rv${d.cat?' on':''}" id=rv1>${crIn('title',T('শিরোনাম','Title'),d,'maxlength=100')+crIn('link',T('কাজের লিংক','Work link'),d,'type=url inputmode=url maxlength=300')+crTa('desc',T('সংক্ষিপ্ত বিবরণ','Short description'),d)}${cvH(d)}</div>`,
     chg:cr=>cr.querySelector('#rv1').classList.add('on'),
     ok:d=>!d.cat?T('ক্যাটাগরি বাছাই করুন।','Choose a category.'):d.title.length<2?T('শিরোনাম লিখুন।','Enter a title.'):!/^https?:\/\//i.test(d.link)?T('সঠিক লিংক দিন (https://...)','Enter a valid link (https://...)'):d.desc.length<5?T('সংক্ষিপ্ত বিবরণ লিখুন।','Add a short description.'):''},
    {t:T('প্রকাশ ও পেমেন্ট','Publish & payment'),p:T('৫০% আয় বেছে নিলে প্রতিটি বিক্রি থেকে আপনি ৫০% পাবেন।','With 50% earn you get 50% of every sale.'),
     h:d=>crDD('model',T('প্রকাশের ধরন','Publish type'),[['earn',T('৫০% আয়','50% earn')],['free',T('ফ্রি','Free')]],d)+`<div class="cr-rv${d.model==='earn'?' on':''}" id=rv2>${crDD('method',T('পেমেন্টের মাধ্যম','Payment method'),PM,d)+crIn('acct',T('বিকাশ/নগদ নম্বর বা PayPal ইমেইল','bKash/Nagad number or PayPal email'),d,'maxlength=80')}</div>`+crCk('rights',T('এটি আমার নিজের তৈরি বা আমার অধিকার আছে','This is my own work or I have the rights to it'),d),
     chg:(cr,d)=>cr.querySelector('#rv2').classList.toggle('on',d.model==='earn'),
     ok:d=>!d.model?T('প্রকাশের ধরন বাছাই করুন।','Choose how to publish.'):d.model==='earn'&&!d.method?T('পেমেন্টের মাধ্যম বাছাই করুন।','Choose a payment method.'):d.model==='earn'&&d.acct.length<4?T('পেমেন্ট নম্বর বা ইমেইল দিন।','Enter your payment number or email.'):!d.rights?T('অধিকারের ঘরে টিক দিন।','Please confirm you have the rights.'):''}],
-  finish:async d=>{const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';d.ref='SB'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>al[x%32]).join('');d.em=em;
-   d.msg=['Reference: '+d.ref,'Category: '+d.cat,'Publish: '+(d.model==='earn'?'50% earn':'Free'),'Title: '+d.title,'Work link: '+d.link,'Description: '+d.desc,'','Creator name: '+d.name,'Email: '+d.email,'WhatsApp: '+d.wa,'','Payment method: '+(d.method||'-'),'Payment account: '+(d.acct||'-')].join('\n');return''},
-  done:d=>`<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Submission '+d.ref)}&body=${encodeURIComponent(d.msg)}">${T('Gmail-এ পাঠান','Send by Gmail')}</a><button type=button class=cr-ln data-copy=msg>${T('লেখা কপি করুন','Copy text')}</button><button type=button class=cr-ln data-copy=em>${T('ইমেইল কপি করুন','Copy email')}</button>`})}
+  finish:async d=>{const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';d.ref='SB'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>al[x%32]).join('');d.em=em;akCtSave({email:d.email,wa:d.wa,...(akPfName()?{}:{name:d.name})});
+   d.msg=['Reference: '+d.ref,'Category: '+d.cat,'Publish: '+(d.model==='earn'?'50% earn':'Free'),'Title: '+d.title,'Work link: '+d.link,'Description: '+d.desc,'','Creator name: '+d.name,'Email: '+d.email,'WhatsApp: '+d.wa,'','Payment method: '+(d.method||'-'),'Payment account: '+(d.acct||'-'),d.coverFile?'Cover image: attached ('+d.coverFile.name+')':''].join('\n');return''},
+  done:d=>`<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div>${d.coverFile&&navigator.canShare&&navigator.canShare({files:[d.coverFile]})?`<button type=button class="cr-go cr-wide" data-share>${T('ছবিসহ Gmail-এ পাঠান','Send with image via Gmail')}</button>`:''}${d.coverFile&&!(navigator.canShare&&navigator.canShare({files:[d.coverFile]}))?`<a class=cr-ln download="${esc(d.coverFile.name)}" href="${d.coverUrl}">${T('কভার ছবি সেভ করুন (Gmail-এ সংযুক্ত করবেন)','Save cover image (attach it in Gmail)')}</a>`:''}<a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Submission '+d.ref)}&body=${encodeURIComponent(d.msg)}">${T('Gmail-এ পাঠান','Send by Gmail')}</a><button type=button class=cr-ln data-copy=msg>${T('লেখা কপি করুন','Copy text')}</button><button type=button class=cr-ln data-copy=em>${T('ইমেইল কপি করুন','Copy email')}</button>`})}
 async function viewHistory(){
  const p2=n=>String(n).padStart(2,'0'),fm=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),c=t%60;return bn((h?h+':'+p2(m):m)+':'+p2(c))};
  let vl=(lsRead('videos')||{}).list||[];
@@ -3969,7 +3997,7 @@ async function news(){
  const card=x=>{const q=x.type!=='ঘোষণা',r=qJoined()[x.id],lf=left(x),id=esc(x.id);
   const act=!q?'':r?`<div class=qst-ok>${T('অংশ নিয়েছেন · ২৪ ঘণ্টা বিজ্ঞাপনমুক্ত','Joined · 24 hours ad-free')}</div>`:`<div class=qst-ar><div class=qst-act><button type=button class=qst-ap data-qap="${id}">${T('অ্যাপ্লাই করুন','Apply')}</button><button type=button class="qst-ap qst-i" data-qi="${id}" aria-label="${T('নিয়ম','Rules')}">${IN}</button></div><div class=qst-cd><input data-qin="${id}" placeholder="${T('পার্টিসিপেন্ট কোড','Participant code')}" autocomplete=off autocapitalize=characters><button type=button class=qst-ap data-qc="${id}">${T('নিশ্চিত','Confirm')}</button></div><p class=qst-er data-qe="${id}"></p>`;
   const su=location.host+location.pathname.replace(/\/$/,'')+'?quest='+x.id;
-  return `<article class="nw qst" data-qid="${id}">${x.img?`<div class=qst-im><img src="${esc(x.img)}"${/^[1-4]\/[1-4]$/.test(x.cr||'')?` style="aspect-ratio:${x.cr};max-height:none"`:''} loading=lazy alt=""></div>`:''}<div class=qst-b><h2>${esc(x.title)}</h2><div class=dt>${dateLabel(x.t)}</div>${q?`<div class=qst-ch>${lf?`<span class=qst-tm>${CK}${lf}</span>`:''}<span class=qst-tm>${PPL}<span class=qst-n>${jt(+x.joins||0)}</span></span></div>`:''}${x.text?`<p class=qst-d data-qd>${lkf(x.text)}</p><button type=button class=qst-mo data-qmo hidden>${T('আরও দেখুন','See more')}</button>`:''}${q&&x.ra&&AVN[x.ra]?`<div class=qst-av><span>${icf('bolt')}</span><b>${T('অংশগ্রহণকারী অবতার: ','Participant avatar: ')}${T(AVN[x.ra][0],AVN[x.ra][1])}</b></div>`:''}${q&&x.reward?`<div class=qst-rw><span class=qst-ri>${icf('bolt')}</span><div><small>${T('বিজয়ীর পুরস্কার','Winner reward')}</small><b>${esc(x.reward)}</b></div></div>`:''}${act}<div class=qst-sl><span class=qst-su>${esc(su)}</span><button type=button class=qst-sb data-qsh="${id}">${SH}${T('শেয়ার','Share')}</button></div></div></article>`};
+  return `<article class="nw qst" data-qid="${id}">${x.img?`<div class=qst-im><img src="${esc(x.img)}"${/^[1-4]\/[1-4]$/.test(x.cr||'')?` style="aspect-ratio:${x.cr};max-height:none"`:''} loading=lazy alt=""></div>`:''}<div class=qst-b><h2>${esc(x.title)}</h2><div class=dt>${dateLabel(x.t)}</div>${q?`<div class=qst-ch>${lf?`<span class=qst-tm>${ctile('calendar')}${lf}</span>`:''}<span class=qst-tm>${ctile('people')}<span class=qst-n>${jt(+x.joins||0)}</span></span></div>`:''}${x.text?`<p class=qst-d data-qd>${lkf(x.text)}</p><button type=button class=qst-mo data-qmo hidden>${T('আরও দেখুন','See more')}</button>`:''}${q&&x.ra&&AVN[x.ra]?`<div class=qst-av><span>${icf('bolt')}</span><b>${T('অংশগ্রহণকারী অবতার: ','Participant avatar: ')}${T(AVN[x.ra][0],AVN[x.ra][1])}</b></div>`:''}${q&&x.reward?`<div class=qst-rw><span class=qst-ri>${icf('bolt')}</span><div><small>${T('বিজয়ীর পুরস্কার','Winner reward')}</small><b>${esc(x.reward)}</b></div></div>`:''}${act}<div class=qst-sl><span class=qst-su>${esc(su)}</span><button type=button class=qst-sb data-qsh="${id}">${ctile('share')}${T('শেয়ার','Share')}</button></div></div></article>`};
  const TABS=[['art',T('আর্ট কোয়েস্ট','Art Quest'),1],['app',T('ডেইলি কোয়েস্ট','Daily Quests'),1],['other',T('অন্যান্য','Others'),0]];
  const SOON={other:[T('অন্যান্য','Others'),T('আরও নতুন ধরনের কোয়েস্ট — শীঘ্রই আসছে।','More new kinds of quests — coming soon.')]};
  
