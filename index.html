@@ -3427,7 +3427,8 @@ check:`<circle cx="12" cy="12" r="9.4" fill="${LG}"/><path d="M7.6 12.4l3.1 3.1 
 calendar:`<rect x="3" y="5" width="18" height="16" rx="3.6" fill="${LY}"/><path d="M3 8.6A3.6 3.6 0 016.6 5h10.8A3.6 3.6 0 0121 8.6v1.2H3z" fill="${DY}"/><rect x="7.2" y="2.8" width="2.2" height="4.2" rx="1.1" fill="${DY}"/><rect x="14.6" y="2.8" width="2.2" height="4.2" rx="1.1" fill="${DY}"/>`,
 bookmark:`<path d="M6.6 3.2h10.8a1.9 1.9 0 011.9 1.9v15.2a.6.6 0 01-.95.5L12 16.5l-6.35 4.3a.6.6 0 01-.95-.5V5.1a1.9 1.9 0 011.9-1.9z" fill="#FF7A45"/><path d="M8.6 7.4h6.8" stroke="#FFD2BD" stroke-width="1.8" stroke-linecap="round"/>`,
 saver:`<path d="M12 21.2c-4.4 0-7.6-3-7.6-7C4.4 9 12 2.6 12 2.6s7.6 6.4 7.6 11.6c0 4-3.2 7-7.6 7z" fill="${LG}"/><path d="M12 9.4v8.4M12 14.4l3.1-2.7" stroke="${DG}" stroke-width="1.9" stroke-linecap="round"/>`,
-autoplay:`<rect x="3" y="3.6" width="18" height="16.8" rx="5.4" fill="#3DB8FF"/><path d="M10.2 8.8v6.4l5.2-3.2z" fill="${DK}" stroke="${DK}" stroke-width="1.6" stroke-linejoin="round"/>`,
+autoplay:`<path d="M7.2 4.8v14.4a1.3 1.3 0 002 1.1l11-7.2a1.3 1.3 0 000-2.2l-11-7.2a1.3 1.3 0 00-2 1.1z" fill="#3DB8FF" stroke="#3DB8FF" stroke-width="2" stroke-linejoin="round"/><circle cx="10.4" cy="10.4" r="1.2" fill="#fff" opacity=".7"/>`,
+info:`<circle cx="12" cy="12" r="9.6" fill="${LB}"/><circle cx="12" cy="7.8" r="1.35" fill="${DB}"/><rect x="10.8" y="10.6" width="2.4" height="6.6" rx="1.2" fill="${DB}"/>`,
 cactus:`<path d="M12 5v14" stroke="#FF7A45" stroke-width="5" stroke-linecap="round"/><path d="M12 14.4H7.8q-1.4 0-1.4-1.4V9.6" fill="none" stroke="#FF7A45" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12.2h4.2q1.4 0 1.4-1.4V7.4" fill="none" stroke="#FF7A45" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4.6" y="20" width="14.8" height="2" rx="1" fill="${DK}"/>`,
 people:`<circle cx="16.4" cy="7.8" r="3.2" fill="${LY}"/><path d="M11 19.6a5.4 5.4 0 0110.8 0z" fill="${LY}"/><circle cx="8.4" cy="8.6" r="3.9" fill="${LB}"/><path d="M1.4 20.6a7 7 0 0114 0z" fill="${DB}"/>`,
 share:`<path d="M21.4 3.2L3.4 10.2q-1.3.6-.1 1.3l5.3 3.3 4 5.5q.8 1.2 1.3-.2z" fill="${LP}"/><path d="M8.6 14.8L21.2 3.4" stroke="${HP}" stroke-width="1.8" stroke-linecap="round"/>`,
@@ -3658,13 +3659,13 @@ async function settings(){
   <div class=st-g>
    ${lnk(FBX,T('ফেসবুক পেজ','Facebook Page'),'https://www.facebook.com/share/1Dakj9PjWA/')}
    ${lnk(FBX,T('ফেসবুক গ্রুপ','Facebook Group'),FBG)}
-   ${lnk(ic('mail'),T('ইমেইল','Email'),'mailto:help.akano@gmail.com')}
+   ${lnk(ctile('mail'),T('ইমেইল','Email'),'mailto:help.akano@gmail.com')}
   </div>
   <div class=st-g>
    ${pwaBtn()?(pwaInst()?`<button class=st-row id=pwaO type=button>${ic('arrow')}<span>Open in the app</span>${ic('chev')}</button>`:`<button class=st-row id=pwaI type=button>${ic('dl')}<span>${T('অ্যাপ ইনস্টল করুন','Install app')}</span>${ic('chev')}</button>`):''}
   </div>
   <div class=st-g>
-   ${row('help',T('Akano সম্পর্কে','About Akano'),'about')}
+   ${row('ct:info',T('Akano সম্পর্কে','About Akano'),'about')}
   </div>
  </div>`;
  $('#stLangW').onclick=e=>{const o=e.target.closest('[data-l]');if(o){setLanguage(o.dataset.l);return}if(e.target.closest('#stLang'))$('#stLangW').classList.toggle('open')};if(!window.__lgDoc){window.__lgDoc=1;document.addEventListener('click',e=>{const w=document.getElementById('stLangW');if(w&&!w.contains(e.target))w.classList.remove('open')})};
