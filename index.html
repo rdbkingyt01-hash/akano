@@ -3047,11 +3047,14 @@ html #vp:not(.started) .vsh{background-color:#000}
 html #vp.started .vsh{background-image:none!important;background-color:transparent}
 /* ===== creator + support: flat white pages ===== */
 .cr{position:fixed;inset:0;z-index:9999;background:#fff;color:#111;overflow:auto;-webkit-overflow-scrolling:touch}
-.cr-card{max-width:480px;margin:0 auto;padding:calc(6px + env(safe-area-inset-top,0px)) 20px 48px;box-sizing:border-box}
+.cr-card{max-width:480px;min-height:100%;margin:0 auto;padding:calc(6px + env(safe-area-inset-top,0px)) 20px calc(22px + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:flex;flex-direction:column}
+.cr-bd{flex:none;padding-top:10px}
+.cr-ft{margin-top:auto;padding-top:28px}
 .cr-bar{display:flex;align-items:center;gap:4px;height:52px;margin:0 -10px 4px}
 html body .cr .cr-bk{width:44px;height:44px;border:0!important;background:none!important;box-shadow:none!important;border-radius:50%;display:grid;place-items:center;color:#111;padding:0}
 .cr-bk svg{width:22px;height:22px}
 .cr-bar span{font-size:16px;font-weight:600;color:#111}
+.cr-f{margin:0 0 8px}
 .cr-h{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:14px 0 6px;color:#111}
 .cr-p{font-size:14.5px;line-height:1.55;color:#8a8a90;margin:0 0 16px}
 .cr-pb{height:4px;border-radius:99px;background:#f0f0f2;overflow:hidden;margin:0 0 22px}
@@ -3075,10 +3078,9 @@ html body .cr .cr-bk{width:44px;height:44px;border:0!important;background:none!i
 .cr-dl{display:flex;flex-direction:column;align-items:flex-start;gap:10px;overflow:hidden;max-height:0;opacity:0;padding:0;transition:max-height .35s ease,opacity .22s ease,padding .3s ease}
 .cr-dd.open .cr-dl{max-height:520px;opacity:1;padding:14px 0 6px}
 html body .cr .cr-dl button{display:inline-flex;align-items:center;gap:9px;border:0!important;background:#f5f5f6!important;box-shadow:none!important;border-radius:999px!important;padding:11px 16px;font:inherit;font-size:15px;font-weight:500;color:#111;text-align:left}
-.cr-dl button svg{width:18px;height:18px;flex:none}
-.cr-dl button svg:last-child{display:none;margin-left:2px}
+.cr-dl button svg{display:none;width:18px;height:18px;flex:none;margin-left:2px}
 html body .cr .cr-dl button.on{background:#111!important;color:#fff}
-.cr-dl button.on svg:last-child{display:block}
+.cr-dl button.on svg{display:block}
 .cr-rv{overflow:hidden;max-height:0;opacity:0;visibility:hidden;transition:max-height .4s ease,opacity .3s ease,visibility 0s .4s}
 .cr-rv.on{max-height:1100px;opacity:1;visibility:visible;transition:max-height .4s ease,opacity .3s ease}
 .cr-dz{background:#f5f5f6;border-radius:16px;padding:18px 14px 14px;text-align:center;margin:0 0 10px}
@@ -3100,7 +3102,7 @@ html body .cr .cr-ah{display:flex;align-items:center;justify-content:space-betwe
 .cr-ck i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#ececef;color:transparent;transition:background .15s,color .15s}
 .cr-ck i svg{width:15px;height:15px}
 .cr-ck input:checked+i{background:#111;color:#fff}
-.cr-er{min-height:18px;margin:8px 0 0;font-size:13px;color:#d93025}
+.cr-er{min-height:18px;margin:0 0 4px;text-align:center;font-size:13px;color:#d93025}
 html body .cr .cr-go{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;text-decoration:none;border:0!important;border-radius:999px!important;background:#1f1f1f!important;color:#fff!important;-webkit-text-fill-color:#fff;font:inherit;font-size:16px;font-weight:600;padding:16px 20px;margin-top:14px;box-shadow:none!important}
 .cr-go svg{width:19px;height:19px}
 html body .cr .cr-go:active{background:#3a3a3a!important}
@@ -3571,7 +3573,7 @@ const CRM={name:'user',email:'mail',wa:'phone',title:'pen',link:'link',acct:'wal
 const CRO={Animation:'film',Comic:'book',Other:'dots',earn:'coin',free:'heart',bKash:'phone',Nagad:'phone',Rocket:'phone',Bank:'bank',PayPal:'card',Wise:'card',BD:'globe',INT:'globe'};
 const crIn=(k,l,d,a='')=>`<div class=cr-f><div class=cr-fi>${crSv(CRP[CRM[k]]||CRP.pen)}<div><label>${l}</label><input data-k=${k} value="${esc(d[k]||'')}" placeholder="${T('লিখুন','Type here')}" ${a}></div></div></div>`;
 const crTa=(k,l,d)=>`<div class=cr-f><div class=cr-fi>${crSv(CRP.pen)}<div><label>${l}</label><textarea data-k=${k} rows=3 maxlength=600 placeholder="${T('লিখুন','Type here')}">${esc(d[k]||'')}</textarea></div></div></div>`;
-const crDD=(k,l,o,d)=>`<div class=cr-f><div class=cr-dd data-dd=${k}><button type=button class="cr-dv${d[k]?'':' ph'}"><span class=cr-dvt><small>${l}</small><b>${d[k]?esc((o.find(x=>x[0]===d[k])||['',d[k]])[1]):T('বাছাই করুন','Select')}</b></span>${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-dl>${o.map(x=>`<button type=button data-v="${esc(x[0])}" class="${d[k]===x[0]?'on':''}">${crSv(CRP[CRO[x[0]]||'coin'])}<span>${esc(x[1])}</span>${CHK}</button>`).join('')}</div></div></div>`;
+const crDD=(k,l,o,d)=>`<div class=cr-f><div class=cr-dd data-dd=${k}><button type=button class="cr-dv${d[k]?'':' ph'}"><span class=cr-dvt><small>${l}</small><b>${d[k]?esc((o.find(x=>x[0]===d[k])||['',d[k]])[1]):T('বাছাই করুন','Select')}</b></span>${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-dl>${o.map(x=>`<button type=button data-v="${esc(x[0])}" class="${d[k]===x[0]?'on':''}"><span>${esc(x[1])}</span>${CHK}</button>`).join('')}</div></div></div>`;
 const crDz=d=>`<div class=cr-dz><span class=cr-dzi>${crSv(CRP.link)}</span><b>${T('আপনার কাজের লিংক দিন','Paste the link to your work')}</b><small>${T('Google Drive, Vimeo, YouTube ইত্যাদি','Google Drive, Vimeo, YouTube, etc.')}</small><div class=cr-fi>${crSv(CRP.link)}<div><input data-k=link type=url inputmode=url maxlength=300 value="${esc(d.link||'')}" placeholder="https://"></div></div></div>`;
 const crAc=(t,b)=>`<div class=cr-ac><button type=button class=cr-ah data-ac>${t}${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-ab><div>${b}</div></div></div>`;
 const crCk=(k,t,d)=>`<label class=cr-ck><input type=checkbox data-ck=${k}${d[k]?' checked':''}><i>${CHK}</i><span>${t}</span></label>`;
@@ -3580,7 +3582,7 @@ function crView(o){
  const rd=()=>{document.querySelectorAll('#cr [data-k]').forEach(e=>{d[e.dataset.k]=(e.value||'').trim()});document.querySelectorAll('#cr [data-ck]').forEach(e=>{d[e.dataset.ck]=e.checked})};
  const AW=crSv('<path d="M19 12H5M11 6l-6 6 6 6"/>'),AR=crSv('<path d="M5 12h14M13 6l6 6-6 6"/>');
  const draw=()=>{const st=o.steps[i],pc=Math.round((i+1)/n*100);
-  $('#app').innerHTML=`<div class=cr id=cr><div class=cr-card><div class=cr-bar><button type=button class=cr-bk data-bk aria-label="${T('ফিরে যান','Back')}">${AW}</button><span>${o.name}</span></div>${fin?o.done(d):`<h1 class=cr-h>${st.t}</h1><p class=cr-p>${st.p}</p><div class=cr-pb><i style="width:${pc}%"></i></div>${st.h(d)}<p class=cr-er id=cre></p><button type=button class=cr-go id=crg>${i===n-1?o.last:T('পরবর্তী','Next')}${i===n-1?'':AR}</button><button type=button class=cr-cn data-x>${T('বাতিল','Cancel')}</button>`}</div></div>`;
+  $('#app').innerHTML=`<div class=cr id=cr><div class=cr-card><div class=cr-bar><button type=button class=cr-bk data-bk aria-label="${T('ফিরে যান','Back')}">${AW}</button><span>${fin?o.dt:st.t}</span></div>${fin?`<div class=cr-bd>${o.done(d)}</div>`:`<div class=cr-bd>${st.h(d)}</div><div class=cr-ft><p class=cr-er id=cre></p><button type=button class=cr-go id=crg>${i===n-1?o.last:T('পরবর্তী','Next')}</button><button type=button class=cr-cn data-x>${T('বাতিল','Cancel')}</button></div>`}</div></div>`;
   const cr=$('#cr');cr.scrollTop=0;
   cr.onclick=async e=>{
    if(e.target.closest('[data-x]')){go(o.exit||'home');return}
@@ -3602,7 +3604,7 @@ function viewSupport(){
  const d={name:'',email:'',wa:'',reg:reg0||(bd?'BD':'INT'),amt:'',amt2:'',method:''};
  const P=()=>d.reg==='BD'?{cur:'BDT',sym:'৳',a:[50,100,200,500],m:[['bKash','বিকাশ'],['Nagad','নগদ'],['Rocket','রকেট'],['Bank','ব্যাংক'],['Other','অন্যান্য']]}:{cur:'USD',sym:'$',a:[1,3,5,10],m:[['PayPal','PayPal'],['Wise','Wise'],['Bank','Bank'],['Other','Other']]};
  const em='help.akano@gmail.com';
- crView({d,exit:'settings',name:T('আমাদের সাপোর্ট করুন','Support us'),last:T('জমা দিন','Submit'),
+ crView({d,exit:'settings',name:T('আমাদের সাপোর্ট করুন','Support us'),dt:T('ধন্যবাদ','Thank you'),last:T('জমা দিন','Submit'),
   steps:[
    {t:T('আপনার তথ্য','Your details'),p:T('আপনার সহযোগিতা Akano ও Frangowst-এর নতুন পণ্য তৈরিতে সাহায্য করে।','Your support helps Akano and Frangowst build new products.'),
     h:d=>crIn('name',T('আপনার নাম','Your name'),d,'maxlength=60 autocomplete=name')+crIn('email','Gmail',d,'type=email maxlength=120 autocomplete=email inputmode=email')+crIn('wa',T('হোয়াটসঅ্যাপ নম্বর','WhatsApp number'),d,'type=tel inputmode=tel maxlength=30 autocomplete=tel'),
@@ -3617,27 +3619,27 @@ function viewSupport(){
    try{await setDoc(doc(db,'subapps',r),{name:d.name.slice(0,60),email:d.email.toLowerCase().slice(0,120),phone:d.wa.slice(0,30),whatsapp:d.wa.slice(0,30),cur:p.cur,amount:Math.round(amt*100)/100,method:String(d.method).slice(0,20),trx:'',ref:r,status:'pending',t:Date.now(),days:0});
     d.ref=r;try{localStorage.akSupT=Date.now();localStorage.akSupRef=r}catch{}return''}
    catch(er){return er&&er.code==='permission-denied'?T('সার্ভারের অনুমতি নেই—Firestore Rules-এ subapps অংশ পরীক্ষা করতে হবে।','Permission denied \u2014 the subapps rules must be published.'):T('সংযোগে সমস্যা, আবার চেষ্টা করুন','Connection problem, please try again')}},
-  done:d=>`<h1 class=cr-h>${T('ধন্যবাদ!','Thank you!')}</h1><p class=cr-p>${T('আপনার সাপোর্ট আবেদন জমা হয়েছে। এটি আপনার রেফারেন্স পাস, সংরক্ষণ করে রাখুন।','Your support request is in. This is your reference pass, keep it safe.')}</p><div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><p class=cr-p>${T('পেমেন্ট সম্পন্ন করতে এখনই আমাদের Gmail-এ যোগাযোগ করুন। যোগাযোগের সময় এই পাস জানাবেন।','To complete the payment, contact us on Gmail now and quote this pass.')}</p><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Support - '+d.ref)}&body=${encodeURIComponent('Reference pass: '+d.ref)}">${T('Gmail-এ যোগাযোগ করুন','Contact us on Gmail')}</a>`})}
+  done:d=>`<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Support - '+d.ref)}&body=${encodeURIComponent('Reference pass: '+d.ref)}">${T('Gmail-এ যোগাযোগ করুন','Contact us on Gmail')}</a>`})}
 function viewSubmit(){
  const em='help.akano@gmail.com',pu=(()=>{try{return pfHas()?(LS.get('akProf',{})||{}).u||'':''}catch{return''}})();
  const d={name:pu,email:'',wa:'',cat:'',title:'',link:'',desc:'',model:'',method:'',acct:'',rights:false};
  const CT=[['Animation',T('অ্যানিমেশন','Animation')],['Comic',T('কমিক','Comic')],['Other',T('অন্যান্য','Other')]],PM=[['bKash','বিকাশ'],['Nagad','নগদ'],['Rocket','রকেট'],['Bank','ব্যাংক'],['PayPal','PayPal'],['Other',T('অন্যান্য','Other')]];
- crView({d,exit:'home',name:T('ক্রিয়েটর হোন','Be a creator'),last:T('আবেদন করুন','Apply'),
+ crView({d,exit:'home',name:T('ক্রিয়েটর হোন','Be a creator'),dt:T('প্রায় শেষ','Almost done'),last:T('আবেদন করুন','Apply'),
   steps:[
-   {t:T('আপনার তথ্য','Your details'),p:T('আপনার পরিচয় দিন। নাম আপনি বদলাতে পারবেন।','Tell us who you are. You can edit the name.'),
-    h:d=>crIn('name',T('ক্রিয়েটরের নাম','Creator name'),d,'maxlength=60 autocomplete=name')+crIn('email','Gmail',d,'type=email maxlength=120 autocomplete=email inputmode=email')+crIn('wa',T('হোয়াটসঅ্যাপ নম্বর','WhatsApp number'),d,'type=tel inputmode=tel maxlength=30 autocomplete=tel')+crAc(T('কীভাবে কাজ করে','How it works'),T('১. আবেদন করুন। ২. আমরা আপনার কাজ দেখে অ্যাপ্রুভ করব। ৩. প্রকাশ হলে ৫০% আয় বেছে নিলে প্রতিটি বিক্রি থেকে ৫০% আপনার।','1. Apply. 2. We review and approve your work. 3. Once published, with 50% earn you get 50% of every sale.')),
+   {t:T('ক্রিয়েটরের তথ্য','Creator details'),p:T('আপনার পরিচয় দিন। নাম আপনি বদলাতে পারবেন।','Tell us who you are. You can edit the name.'),
+    h:d=>crIn('name',T('ক্রিয়েটরের নাম','Creator name'),d,'maxlength=60 autocomplete=name')+crIn('email','Gmail',d,'type=email maxlength=120 autocomplete=email inputmode=email')+crIn('wa',T('হোয়াটসঅ্যাপ নম্বর','WhatsApp number'),d,'type=tel inputmode=tel maxlength=30 autocomplete=tel'),
     ok:d=>d.name.length<2?T('নাম লিখুন।','Enter your creator name.'):!/^\S+@\S+\.\S+$/.test(d.email)?T('সঠিক Gmail দিন।','Enter a valid Gmail.'):d.wa.replace(/\D/g,'').length<7?T('সঠিক হোয়াটসঅ্যাপ নম্বর দিন।','Enter a valid WhatsApp number.'):''},
    {t:T('আপনার কাজ','Your work'),p:T('কোন ধরনের কাজ, আর কোথায় দেখা যাবে তা জানান।','Tell us what you made and where we can see it.'),
-    h:d=>crDD('cat',T('ক্যাটাগরি','Category'),CT,d)+`<div class="cr-rv${d.cat?' on':''}" id=rv1>${crIn('title',T('শিরোনাম','Title'),d,'maxlength=100')+crDz(d)+crTa('desc',T('সংক্ষিপ্ত বিবরণ','Short description'),d)}</div>`,
+    h:d=>crDD('cat',T('ক্যাটাগরি','Category'),CT,d)+`<div class="cr-rv${d.cat?' on':''}" id=rv1>${crIn('title',T('শিরোনাম','Title'),d,'maxlength=100')+crIn('link',T('কাজের লিংক','Work link'),d,'type=url inputmode=url maxlength=300')+crTa('desc',T('সংক্ষিপ্ত বিবরণ','Short description'),d)}</div>`,
     chg:cr=>cr.querySelector('#rv1').classList.add('on'),
     ok:d=>!d.cat?T('ক্যাটাগরি বাছাই করুন।','Choose a category.'):d.title.length<2?T('শিরোনাম লিখুন।','Enter a title.'):!/^https?:\/\//i.test(d.link)?T('সঠিক লিংক দিন (https://...)','Enter a valid link (https://...)'):d.desc.length<5?T('সংক্ষিপ্ত বিবরণ লিখুন।','Add a short description.'):''},
-   {t:T('কীভাবে প্রকাশ করবেন','How to publish'),p:T('৫০% আয় বেছে নিলে প্রতিটি বিক্রি থেকে আপনি ৫০% পাবেন।','With 50% earn you get 50% of every sale.'),
+   {t:T('প্রকাশ ও পেমেন্ট','Publish & payment'),p:T('৫০% আয় বেছে নিলে প্রতিটি বিক্রি থেকে আপনি ৫০% পাবেন।','With 50% earn you get 50% of every sale.'),
     h:d=>crDD('model',T('প্রকাশের ধরন','Publish type'),[['earn',T('৫০% আয়','50% earn')],['free',T('ফ্রি','Free')]],d)+`<div class="cr-rv${d.model==='earn'?' on':''}" id=rv2>${crDD('method',T('পেমেন্টের মাধ্যম','Payment method'),PM,d)+crIn('acct',T('বিকাশ/নগদ নম্বর বা PayPal ইমেইল','bKash/Nagad number or PayPal email'),d,'maxlength=80')}</div>`+crCk('rights',T('এটি আমার নিজের তৈরি বা আমার অধিকার আছে','This is my own work or I have the rights to it'),d),
     chg:(cr,d)=>cr.querySelector('#rv2').classList.toggle('on',d.model==='earn'),
     ok:d=>!d.model?T('প্রকাশের ধরন বাছাই করুন।','Choose how to publish.'):d.model==='earn'&&!d.method?T('পেমেন্টের মাধ্যম বাছাই করুন।','Choose a payment method.'):d.model==='earn'&&d.acct.length<4?T('পেমেন্ট নম্বর বা ইমেইল দিন।','Enter your payment number or email.'):!d.rights?T('অধিকারের ঘরে টিক দিন।','Please confirm you have the rights.'):''}],
   finish:async d=>{const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';d.ref='SB'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>al[x%32]).join('');d.em=em;
    d.msg=['Reference: '+d.ref,'Category: '+d.cat,'Publish: '+(d.model==='earn'?'50% earn':'Free'),'Title: '+d.title,'Work link: '+d.link,'Description: '+d.desc,'','Creator name: '+d.name,'Email: '+d.email,'WhatsApp: '+d.wa,'','Payment method: '+(d.method||'-'),'Payment account: '+(d.acct||'-')].join('\n');return''},
-  done:d=>`<h1 class=cr-h>${T('প্রায় শেষ!','Almost done!')}</h1><p class=cr-p>${T('জমা দিতে আপনার তথ্য আমাদের ইমেইলে পাঠাতে হবে। নিচের বাটনে চাপলে মেইল অ্যাপ খুলবে, শুধু সেন্ড চাপুন।','Your details must be emailed to us. Tap the button and press send in your mail app.')}</p><div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Submission '+d.ref)}&body=${encodeURIComponent(d.msg)}">${T('Gmail-এ পাঠান','Send by Gmail')}</a><button type=button class=cr-ln data-copy=msg>${T('লেখা কপি করুন','Copy text')}</button><button type=button class=cr-ln data-copy=em>${T('ইমেইল কপি করুন','Copy email')}</button><p class=cr-p style="margin-top:18px">${T('অ্যাপ্রুভ হলে আপনার কাজ Akano-তে প্রকাশ হবে। অ্যাপ্রুভের খবর ইমেইলেই জানানো হবে।','Once approved your work is published on Akano. We will tell you by email.')}</p>`})}
+  done:d=>`<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Submission '+d.ref)}&body=${encodeURIComponent(d.msg)}">${T('Gmail-এ পাঠান','Send by Gmail')}</a><button type=button class=cr-ln data-copy=msg>${T('লেখা কপি করুন','Copy text')}</button><button type=button class=cr-ln data-copy=em>${T('ইমেইল কপি করুন','Copy email')}</button>`})}
 async function viewHistory(){
  const p2=n=>String(n).padStart(2,'0'),fm=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),c=t%60;return bn((h?h+':'+p2(m):m)+':'+p2(c))};
  let vl=(lsRead('videos')||{}).list||[];
