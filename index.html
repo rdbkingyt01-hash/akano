@@ -3242,9 +3242,9 @@ html body .cr .cr-upt{flex:1;min-width:0}
 html body .cr .cr-upt b{display:block;font-size:15.5px;font-weight:600;color:#111}
 html body .cr .cr-upt small{display:block;font-size:13px;color:#8a8a90!important;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body .cr .cr-upv{width:100%;max-height:190px;object-fit:cover;border-radius:16px;margin-top:6px;display:block}
-html body .qsn-i{color:#6EC6FF!important}
-html body .dq-i svg.fl{color:#6EC6FF!important}
-html body .qst-ri svg.fl{color:#6EC6FF!important}
+html body .qsn-i{color:#111!important}
+html body .dq-i svg.fl{color:#111!important}
+html body .qst-ri svg.fl{color:#111!important}
 html body .qst-tm svg.ct,html body .qst-sb svg.ct{width:20px;height:20px;flex:none}
 html body .qst-tm{gap:6px;align-items:center}
 
@@ -3280,7 +3280,7 @@ html body .nw.qst,html body .nw.qst:active,html body .nw.qst.hl{border-radius:28
 html body .qst-b h2{font-size:21px;letter-spacing:-.015em}
 html body .qst-ch{display:flex;flex-wrap:wrap;gap:8px}
 html body .qst-tm{padding:7px 13px 7px 9px;border-radius:999px;font-weight:600}
-html body .qst-ri{background:#E8F5FF!important}
+html body .qst-ri{background:#FFCE54!important}
 html body .pfx-tm{display:none!important}
 
 /* ===== compact pill buttons (like Confirm & Pay) ===== */
@@ -3307,6 +3307,13 @@ html body .vc b{font-weight:650!important;letter-spacing:-.01em!important}
 html body .vc .mt2{color:#8a8a92!important}
 html body .seg{background:#f1f1f4!important}
 html body .sx h2 .ic{border-radius:14px!important}
+
+/* ===== empty-state illustrations ===== */
+html body .ld.emp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:34px 24px}
+html body .ld.emp::before{content:"";display:block;width:104px;height:104px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%223.6%22 y=%229%22 width=%2216.8%22 height=%2211.4%22 rx=%223%22 fill=%22%23FFB066%22/%3E%3Cpath d=%22M2.8 9.4l3-4.9h12.4l3 4.9z%22 fill=%22%23FF8A55%22/%3E%3Crect x=%229.2%22 y=%2212.2%22 width=%225.6%22 height=%222.1%22 rx=%221.05%22 fill=%22%2314141A%22/%3E%3Cpath d=%22M19.2 1.6l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z%22 fill=%22%23FFCE54%22/%3E%3C/svg%3E") center/contain no-repeat}
+html body .ld.emp.e-fav::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M6.6 3.2h10.8a1.9 1.9 0 011.9 1.9v15.2a.6.6 0 01-.95.5L12 16.5l-6.35 4.3a.6.6 0 01-.95-.5V5.1a1.9 1.9 0 011.9-1.9z%22 fill=%22%23FF7A45%22/%3E%3Cpath d=%22M8.6 7.4h6.8%22 stroke=%22%23FFD2BD%22 stroke-width=%221.8%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M19.4 1.8l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z%22 fill=%22%23FFCE54%22/%3E%3C/svg%3E")}
+html body .ld.emp.e-news::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%223%22 y=%223%22 width=%2218%22 height=%2218%22 rx=%225%22 fill=%22%23FFCE54%22/%3E%3Cpath d=%22M3 15.2c3.8-3.4 9.2-2.6 11.6 1.4l.8 1.4A3.6 3.6 0 0112.2 21H8a5 5 0 01-5-5z%22 fill=%22%23D9820F%22/%3E%3Ccircle cx=%2216.4%22 cy=%228%22 r=%222.3%22 fill=%22%23D9820F%22/%3E%3C/svg%3E")}
+html body .ld.emp.e-search::before,html body .ld.emp.e-sr::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cellipse cx=%227.8%22 cy=%2212%22 rx=%224.2%22 ry=%225.6%22 fill=%22%23FFCE54%22/%3E%3Cellipse cx=%2216.2%22 cy=%2212%22 rx=%224.2%22 ry=%225.6%22 fill=%22%23FFCE54%22/%3E%3Cellipse cx=%228.6%22 cy=%2213%22 rx=%221.5%22 ry=%222.2%22 fill=%22%2314141A%22/%3E%3Cellipse cx=%2215.4%22 cy=%2213%22 rx=%221.5%22 ry=%222.2%22 fill=%22%2314141A%22/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
@@ -3418,6 +3425,9 @@ chat:`<circle cx="12" cy="11.2" r="8.8" fill="${LG}"/><path d="M5.6 17.2L3.8 21.
 gift:`<rect x="3.6" y="10.4" width="16.8" height="10.2" rx="2.8" fill="${LP}"/><rect x="2.8" y="7" width="18.4" height="4.8" rx="2.2" fill="#FF8FCB"/><rect x="10.7" y="7" width="2.6" height="13.6" fill="${LY}"/><path d="M12 7c-.8-2.8-4.3-3.5-4.6-1.5-.2 1.6 2.4 1.5 4.6 1.5zM12 7c.8-2.8 4.3-3.5 4.6-1.5.2 1.6-2.4 1.5-4.6 1.5z" fill="${LY}"/>`,
 check:`<circle cx="12" cy="12" r="9.4" fill="${LG}"/><path d="M7.6 12.4l3.1 3.1 5.8-6.6" fill="none" stroke="${DG}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
 calendar:`<rect x="3" y="5" width="18" height="16" rx="3.6" fill="${LY}"/><path d="M3 8.6A3.6 3.6 0 016.6 5h10.8A3.6 3.6 0 0121 8.6v1.2H3z" fill="${DY}"/><rect x="7.2" y="2.8" width="2.2" height="4.2" rx="1.1" fill="${DY}"/><rect x="14.6" y="2.8" width="2.2" height="4.2" rx="1.1" fill="${DY}"/>`,
+bookmark:`<path d="M6.6 3.2h10.8a1.9 1.9 0 011.9 1.9v15.2a.6.6 0 01-.95.5L12 16.5l-6.35 4.3a.6.6 0 01-.95-.5V5.1a1.9 1.9 0 011.9-1.9z" fill="#FF7A45"/><path d="M8.6 7.4h6.8" stroke="#FFD2BD" stroke-width="1.8" stroke-linecap="round"/>`,
+saver:`<path d="M12 21.2c-4.4 0-7.6-3-7.6-7C4.4 9 12 2.6 12 2.6s7.6 6.4 7.6 11.6c0 4-3.2 7-7.6 7z" fill="${LG}"/><path d="M12 9.4v8.4M12 14.4l3.1-2.7" stroke="${DG}" stroke-width="1.9" stroke-linecap="round"/>`,
+autoplay:`<rect x="3" y="3.6" width="18" height="16.8" rx="5.4" fill="#3DB8FF"/><path d="M10.2 8.8v6.4l5.2-3.2z" fill="${DK}" stroke="${DK}" stroke-width="1.6" stroke-linejoin="round"/>`,
 cactus:`<path d="M12 5v14" stroke="#FF7A45" stroke-width="5" stroke-linecap="round"/><path d="M12 14.4H7.8q-1.4 0-1.4-1.4V9.6" fill="none" stroke="#FF7A45" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12.2h4.2q1.4 0 1.4-1.4V7.4" fill="none" stroke="#FF7A45" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4.6" y="20" width="14.8" height="2" rx="1" fill="${DK}"/>`,
 people:`<circle cx="16.4" cy="7.8" r="3.2" fill="${LY}"/><path d="M11 19.6a5.4 5.4 0 0110.8 0z" fill="${LY}"/><circle cx="8.4" cy="8.6" r="3.9" fill="${LB}"/><path d="M1.4 20.6a7 7 0 0114 0z" fill="${DB}"/>`,
 share:`<path d="M21.4 3.2L3.4 10.2q-1.3.6-.1 1.3l5.3 3.3 4 5.5q.8 1.2 1.3-.2z" fill="${LP}"/><path d="M8.6 14.8L21.2 3.4" stroke="${HP}" stroke-width="1.8" stroke-linecap="round"/>`,
@@ -3633,12 +3643,12 @@ async function settings(){
   <div class=st-g>
    <div class=st-row id=stLangW>${ic('globe')}<span>${T('ভাষা','Language')}</span><button type=button id=stLang class=lg-v>${en?'English':'বাংলা'}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class=lg-m><button type=button data-l=bn class="${en?'':'on'}">বাংলা<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type=button data-l=en class="${en?'on':''}">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>
    <button type=button class=st-up data-go=premium><span class=st-upi>${ic('spark')}</span><span class=st-upt><b>Akano Plus</b><small>${isPrem()?(dl()<=5?T(bn(dl())+' দিন বাকি · নবায়ন করুন',dl()+' days left · renew'):T('সক্রিয় · ধন্যবাদ!','Active · thank you!')):T('বিজ্ঞাপনমুক্ত · সব পেইড অ্যানিমেশন ও কমিকস','Ad-free · all paid animation & comics')}</small></span><span class=st-upb><i><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 19V6M6 11l6-6 6 6"/></svg></i>${isPrem()?(dl()<=5?T('নবায়ন','Renew'):T('দেখুন','View')):T('আপগ্রেড','Upgrade')}</span></button>
-   ${row('savedi','Saved','saved')}
+   ${row('ct:bookmark','Saved','saved')}
    
    ${row('flame',T('আমার ব্যাজ','My Badges'),'badges')}
    
-   <button class="st-row" id=stDs type=button>${ic('dl')}<span>${T('ডেটা সেভার','Data saver')}</span><i class="st-sw${DS()?' on':''}" role=switch aria-checked="${DS()}"></i></button>
-   <button class="st-row" id=stAp type=button>${ic('tri')}<span>${T('অটোপ্লে — পরের পর্ব নিজে চলবে','Autoplay next episode')}</span><i class="st-sw${AP()?' on':''}" role=switch aria-checked="${AP()}"></i></button>
+   <button class="st-row" id=stDs type=button>${ctile('saver')}<span>${T('ডেটা সেভার','Data saver')}</span><i class="st-sw${DS()?' on':''}" role=switch aria-checked="${DS()}"></i></button>
+   <button class="st-row" id=stAp type=button>${ctile('autoplay')}<span>${T('অটোপ্লে — পরের পর্ব নিজে চলবে','Autoplay next episode')}</span><i class="st-sw${AP()?' on':''}" role=switch aria-checked="${AP()}"></i></button>
   </div>
   <div class=st-g>
    ${row('fragiks','Fragiks','faq')}
@@ -4128,6 +4138,7 @@ async function news(){
  function bind(){
   const q=s=>document.querySelectorAll('#app '+s);
   q('[data-qbk]').forEach(b=>b.onclick=()=>go('home'));
+  const sw=document.querySelector('#app .sec');if(sw){let x0=0,y0=0;sw.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});sw.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;if(e.target.closest('.qst-tabs,input'))return;const ks=TABS.map(z=>z[0]),i=ks.indexOf(tab),j=dx<0?i+1:i-1;if(j<0||j>=ks.length)return;tab=ks[j];window.__qTab=tab;draw()},{passive:true})}
   q('[data-qtab]').forEach(b=>b.onclick=()=>{tab=b.dataset.qtab;window.__qTab=tab;draw()});
   q('[data-dqad]').forEach(b=>b.onclick=()=>dqPlay(find(b.dataset.dqad)));
   q('[data-dqfo]').forEach(b=>b.onclick=()=>{const x=find(b.dataset.dqfo),u=String(x.adurl||'').trim();if(!/^https?:\/\//i.test(u))return aToast(T('লিংক সেট করা নেই','No link is set'));LS.set('akFoP',{id:x.id,t:Date.now(),s:Math.max(3,parseInt(x.adsec)||10)});window.open(u,'_blank','noopener')});
