@@ -3045,69 +3045,69 @@ body header #langToggle:empty{min-width:42px}
 html #vp .vsh{background-color:transparent;background-size:contain;background-position:center;background-repeat:no-repeat}
 html #vp:not(.started) .vsh{background-color:#000}
 html #vp.started .vsh{background-image:none!important;background-color:transparent}
-/* ===== creator + support: card UI ===== */
-.cr{position:fixed;inset:0;z-index:9999;background:#ececee;color:#111;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start;padding:calc(14px + env(safe-area-inset-top,0px)) 12px 30px;box-sizing:border-box}
-.cr-card{position:relative;width:100%;max-width:460px;box-sizing:border-box;background:linear-gradient(180deg,#f3f3f5 0,#fff 130px);border-radius:28px;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 28px 60px -32px rgba(0,0,0,.3);padding:24px 20px 20px}
-html body .cr .cr-x{position:absolute;top:14px;right:12px;width:36px;height:36px;border:0!important;background:none!important;box-shadow:none!important;color:#777;display:grid;place-items:center;padding:0;border-radius:50%}
-.cr-x svg{width:20px;height:20px}
-.cr-hd{display:flex;align-items:center;gap:10px;padding-right:36px}
-.cr-hd svg{width:22px;height:22px;flex:none;color:#111}
-.cr h1{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0;color:#111}
-.cr-p{font-size:14px;line-height:1.55;color:#8a8a90;margin:7px 0 16px}
-.cr-pg{display:flex;justify-content:space-between;font-size:12.5px;color:#7a7a80;margin:0 0 7px}
-.cr-pg b{font-weight:600;color:#111}
-.cr-pb{height:6px;border-radius:99px;background:#ececee;overflow:hidden;margin:0 0 20px}
+/* ===== creator + support: flat white pages ===== */
+.cr{position:fixed;inset:0;z-index:9999;background:#fff;color:#111;overflow:auto;-webkit-overflow-scrolling:touch}
+.cr-card{max-width:480px;margin:0 auto;padding:calc(6px + env(safe-area-inset-top,0px)) 20px 48px;box-sizing:border-box}
+.cr-bar{display:flex;align-items:center;gap:4px;height:52px;margin:0 -10px 4px}
+html body .cr .cr-bk{width:44px;height:44px;border:0!important;background:none!important;box-shadow:none!important;border-radius:50%;display:grid;place-items:center;color:#111;padding:0}
+.cr-bk svg{width:22px;height:22px}
+.cr-bar span{font-size:16px;font-weight:600;color:#111}
+.cr-h{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:14px 0 6px;color:#111}
+.cr-p{font-size:14.5px;line-height:1.55;color:#8a8a90;margin:0 0 16px}
+.cr-pb{height:4px;border-radius:99px;background:#f0f0f2;overflow:hidden;margin:0 0 22px}
 .cr-pb i{display:block;height:100%;background:#111;border-radius:99px;transition:width .4s ease}
-.cr-f{margin:0 0 16px}
-.cr-f label{display:block;font-size:14.5px;font-weight:500;color:#111;margin:0 0 7px}
-.cr-f label i{color:#e5322d;font-style:normal;margin-left:3px}
-.cr-fi{display:flex;align-items:center;gap:10px;background:#f5f5f6;border-radius:12px;padding:0 13px;transition:box-shadow .15s}
-.cr-fi svg{width:18px;height:18px;flex:none;color:#7a7a80}
-.cr-fi:focus-within,.cr textarea:focus{box-shadow:inset 0 0 0 1.5px #111}
-.cr .cr-fi input{flex:1;min-width:0;border:0!important;background:transparent!important;outline:0!important;box-shadow:none!important;padding:13px 0!important;margin:0!important;font:inherit;font-size:15.5px;color:#111}
-.cr textarea{display:block;width:100%;box-sizing:border-box;border:0!important;background:#f5f5f6!important;border-radius:12px!important;outline:0!important;box-shadow:none;padding:13px 14px!important;margin:0!important;font:inherit;font-size:15.5px;color:#111;resize:none}
-.cr input::placeholder,.cr textarea::placeholder{color:#a0a0a6}
-.cr-dv{display:flex;align-items:center;justify-content:space-between;width:100%;background:#f5f5f6!important;border:0!important;border-radius:12px!important;padding:13px 14px!important;font:inherit;font-size:15.5px;color:#111;text-align:left;box-shadow:none!important}
-.cr-dv.ph span{color:#a0a0a6}
-.cr-dv svg{width:20px;height:20px;flex:none;color:#7a7a80;transition:transform .25s}
-.cr-dd.open .cr-dv{box-shadow:inset 0 0 0 1.5px #111!important}
-.cr-dd.open .cr-dv svg{transform:rotate(180deg)}
-.cr-dl{overflow:hidden;max-height:0;opacity:0;border-radius:14px;background:#fff;box-shadow:0 10px 28px -12px rgba(0,0,0,.25);transition:max-height .3s ease,opacity .2s ease,margin .3s ease}
-.cr-dd.open .cr-dl{max-height:360px;opacity:1;margin-top:8px}
-html body .cr .cr-dl button{display:flex;align-items:center;justify-content:space-between;width:100%;border:0!important;background:none!important;box-shadow:none!important;border-radius:0;padding:13px 14px;font:inherit;font-size:15px;color:#333;text-align:left}
-html body .cr .cr-dl button.on{font-weight:700;color:#111;background:#f5f5f6!important}
-.cr-dl button.on::after{content:'\2713';font-weight:700}
+.cr-f{margin:0 0 10px}
+.cr-fi{display:flex;align-items:center;gap:12px;background:#f5f5f6;border-radius:16px;padding:12px 16px;transition:background .15s}
+.cr-fi:focus-within{background:#efeff1}
+.cr-fi>svg{width:22px;height:22px;flex:none;color:#6b6b72}
+.cr-fi>div{flex:1;min-width:0}
+.cr-fi label{display:block;font-size:12.5px;font-weight:500;color:#8a8a90;margin:0 0 2px}
+.cr .cr-fi input,.cr .cr-fi textarea{display:block;width:100%;box-sizing:border-box;border:0!important;background:transparent!important;outline:0!important;box-shadow:none!important;padding:2px 0!important;margin:0!important;font:inherit;font-size:16.5px;font-weight:500;color:#111;resize:none}
+.cr input::placeholder,.cr textarea::placeholder{color:#b0b0b6;font-weight:400}
+.cr-dv{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:#f5f5f6!important;border:0!important;border-radius:16px!important;padding:12px 16px!important;font:inherit;text-align:left;box-shadow:none!important;color:#111}
+.cr-dvt{display:block;min-width:0}
+.cr-dvt small{display:block;font-size:12.5px;font-weight:500;color:#8a8a90;margin:0 0 2px}
+.cr-dvt b{display:block;font-size:16.5px;font-weight:500;color:#111}
+.cr-dv.ph b{color:#b0b0b6;font-weight:400}
+.cr-dv>svg{width:20px;height:20px;flex:none;color:#6b6b72;transition:transform .25s}
+.cr-dd.open .cr-dv{background:#efeff1!important}
+.cr-dd.open .cr-dv>svg{transform:rotate(180deg)}
+.cr-dl{display:flex;flex-direction:column;align-items:flex-start;gap:10px;overflow:hidden;max-height:0;opacity:0;padding:0;transition:max-height .35s ease,opacity .22s ease,padding .3s ease}
+.cr-dd.open .cr-dl{max-height:520px;opacity:1;padding:14px 0 6px}
+html body .cr .cr-dl button{display:inline-flex;align-items:center;gap:9px;border:0!important;background:#f5f5f6!important;box-shadow:none!important;border-radius:999px!important;padding:11px 16px;font:inherit;font-size:15px;font-weight:500;color:#111;text-align:left}
+.cr-dl button svg{width:18px;height:18px;flex:none}
+.cr-dl button svg:last-child{display:none;margin-left:2px}
+html body .cr .cr-dl button.on{background:#111!important;color:#fff}
+.cr-dl button.on svg:last-child{display:block}
 .cr-rv{overflow:hidden;max-height:0;opacity:0;visibility:hidden;transition:max-height .4s ease,opacity .3s ease,visibility 0s .4s}
-.cr-rv.on{max-height:900px;opacity:1;visibility:visible;transition:max-height .4s ease,opacity .3s ease}
-.cr-dz{border:1.5px dashed #cfcfd4;border-radius:16px;padding:18px 14px 14px;text-align:center;margin:0 0 16px}
-.cr-dzi{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 10px;border-radius:14px;background:#f1f1f3;box-shadow:0 1px 3px rgba(0,0,0,.1);color:#555}
+.cr-rv.on{max-height:1100px;opacity:1;visibility:visible;transition:max-height .4s ease,opacity .3s ease}
+.cr-dz{background:#f5f5f6;border-radius:16px;padding:18px 14px 14px;text-align:center;margin:0 0 10px}
+.cr-dzi{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 10px;border-radius:14px;background:#fff;color:#555;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .cr-dzi svg{width:22px;height:22px}
-.cr-dz b{display:block;font-size:14.5px;font-weight:600;color:#111}
+.cr-dz b{display:block;font-size:15px;font-weight:600;color:#111}
 .cr-dz small{display:block;margin:3px 0 12px;font-size:12.5px;color:#8a8a90}
-.cr-dz .cr-fi{text-align:left}
-.cr-ac{background:#f5f5f6;border-radius:14px;margin:4px 0 16px}
-html body .cr .cr-ah{display:flex;align-items:center;justify-content:space-between;width:100%;border:0!important;background:none!important;box-shadow:none!important;padding:14px;font:inherit;font-size:14.5px;font-weight:600;color:#111;text-align:left}
+.cr-dz .cr-fi{background:#fff;text-align:left}
+.cr-ac{background:#f5f5f6;border-radius:16px;margin:4px 0 10px}
+html body .cr .cr-ah{display:flex;align-items:center;justify-content:space-between;width:100%;border:0!important;background:none!important;box-shadow:none!important;padding:15px 16px;font:inherit;font-size:15px;font-weight:600;color:#111;text-align:left}
 .cr-ah svg{width:20px;height:20px;transition:transform .25s}
 .cr-ac.open .cr-ah svg{transform:rotate(180deg)}
 .cr-ab{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
 .cr-ac.open .cr-ab{grid-template-rows:1fr}
-.cr-ab>div{overflow:hidden;padding:0 14px;font-size:13.5px;line-height:1.6;color:#6b6b72}
-.cr-ac.open .cr-ab>div{padding-bottom:14px}
-.cr-ck{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#444;margin:6px 0 4px;cursor:pointer}
+.cr-ab>div{overflow:hidden;padding:0 16px;font-size:13.5px;line-height:1.65;color:#6b6b72}
+.cr-ac.open .cr-ab>div{padding-bottom:15px}
+.cr-ck{display:flex;align-items:flex-start;gap:12px;font-size:14.5px;line-height:1.45;color:#444;margin:14px 0 4px;cursor:pointer}
 .cr-ck input{position:absolute;opacity:0;pointer-events:none}
-.cr-ck i{flex:none;width:19px;height:19px;border-radius:5px;border:1.5px solid #b9b9bf;background:#fff;margin-top:1px;position:relative;transition:background .15s,border-color .15s}
-.cr-ck input:checked+i{background:#111;border-color:#111}
-.cr-ck input:checked+i::after{content:'';position:absolute;left:5.5px;top:1.5px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cr-ck i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#ececef;color:transparent;transition:background .15s,color .15s}
+.cr-ck i svg{width:15px;height:15px}
+.cr-ck input:checked+i{background:#111;color:#fff}
 .cr-er{min-height:18px;margin:8px 0 0;font-size:13px;color:#d93025}
-.cr-ft{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;padding-top:16px;border-top:1px solid #ececee}
-html body .cr .cr-bt{border:1px solid #e3e3e6!important;background:#fff!important;border-radius:12px!important;padding:12px 18px;font:inherit;font-size:15px;font-weight:600;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.06)!important}
-html body .cr .cr-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;text-decoration:none;border:0!important;border-radius:12px!important;background:#111!important;color:#fff!important;-webkit-text-fill-color:#fff;font:inherit;font-size:15px;font-weight:600;padding:12px 20px;box-shadow:none!important}
-.cr-go svg{width:18px;height:18px}
-html body .cr .cr-go:active{background:#333!important}
-html body .cr .cr-go:disabled{background:#e5e5e5!important;color:#9a9a9a!important;-webkit-text-fill-color:#9a9a9a}
-html body .cr .cr-wide{display:flex;width:100%;margin-top:4px}
-html body .cr .cr-ln{display:block;width:100%;border:0!important;background:none!important;box-shadow:none!important;color:#111;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:14.5px;font-weight:600;padding:14px 0 0;text-align:center}
-.cr-ref{display:flex;align-items:center;justify-content:space-between;background:#f5f5f6;border-radius:12px;padding:12px 14px;margin:0 0 16px}
+html body .cr .cr-go{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;text-decoration:none;border:0!important;border-radius:999px!important;background:#1f1f1f!important;color:#fff!important;-webkit-text-fill-color:#fff;font:inherit;font-size:16px;font-weight:600;padding:16px 20px;margin-top:14px;box-shadow:none!important}
+.cr-go svg{width:19px;height:19px}
+html body .cr .cr-go:active{background:#3a3a3a!important}
+html body .cr .cr-go:disabled{background:#e8e8ea!important;color:#9a9a9f!important;-webkit-text-fill-color:#9a9a9f}
+html body .cr .cr-cn{display:block;margin:10px auto 0;border:0!important;background:none!important;box-shadow:none!important;color:#8a8a90;font:inherit;font-size:15px;font-weight:500;padding:10px 18px}
+html body .cr .cr-ln{display:block;width:100%;border:0!important;background:none!important;box-shadow:none!important;color:#111;text-decoration:none;font:inherit;font-size:15px;font-weight:600;padding:14px 0 0;text-align:center}
+.cr-ref{display:flex;align-items:center;justify-content:space-between;background:#f5f5f6;border-radius:16px;padding:14px 16px;margin:0 0 16px}
 .cr-ref b{font-size:22px;letter-spacing:.14em;font-weight:800}
 html body .cr .cr-ref button{border:0!important;background:none!important;box-shadow:none!important;color:#111;font:inherit;font-weight:700;font-size:14px;padding:6px 0}
 /* settings: language dropdown */
@@ -3120,7 +3120,8 @@ html body .cr .cr-ref button{border:0!important;background:none!important;box-sh
 #stLangW.open .lg-m{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .18s,transform .18s}
 #stLangW .lg-m button{display:flex;align-items:center;justify-content:space-between;width:100%;border:0!important;background:none!important;box-shadow:none!important;padding:12px;border-radius:10px;font:inherit;font-size:15px;font-weight:500;color:#333;text-align:left}
 #stLangW .lg-m button.on{font-weight:700;color:#111;background:#f4f4f6!important}
-#stLangW .lg-m button.on::after{content:'\2713'}
+#stLangW .lg-m button svg{width:18px;height:18px;opacity:0}
+#stLangW .lg-m button.on svg{opacity:1}
 .pfx-o{position:relative}
 .pfx-ltd{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);background:#e10600;color:#fff;font-size:9.5px;font-weight:700;line-height:1;border-radius:999px;padding:3px 7px;white-space:nowrap}
 </style>
@@ -3424,7 +3425,7 @@ async function settings(){
   <div class=st-top><button class=st-c data-go=home aria-label="${T('ফিরে যান','Back')}">${ic('arrow')}</button><h1>${T('সেটিংস','Settings')}</h1><span class=st-c style="visibility:hidden"></span></div>
   ${pfRow()}
   <div class=st-g>
-   <div class=st-row id=stLangW>${ic('globe')}<span>${T('ভাষা','Language')}</span><button type=button id=stLang class=lg-v>${en?'English':'বাংলা'}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class=lg-m><button type=button data-l=bn class="${en?'':'on'}">বাংলা</button><button type=button data-l=en class="${en?'on':''}">English</button></div></div>
+   <div class=st-row id=stLangW>${ic('globe')}<span>${T('ভাষা','Language')}</span><button type=button id=stLang class=lg-v>${en?'English':'বাংলা'}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class=lg-m><button type=button data-l=bn class="${en?'':'on'}">বাংলা<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type=button data-l=en class="${en?'on':''}">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>
    <button type=button class=st-up data-go=premium><span class=st-upi>${ic('spark')}</span><span class=st-upt><b>Akano Plus</b><small>${isPrem()?(dl()<=5?T(bn(dl())+' দিন বাকি · নবায়ন করুন',dl()+' days left · renew'):T('সক্রিয় · ধন্যবাদ!','Active · thank you!')):T('বিজ্ঞাপনমুক্ত · সব পেইড অ্যানিমেশন ও কমিকস','Ad-free · all paid animation & comics')}</small></span><span class=st-upb><i><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 19V6M6 11l6-6 6 6"/></svg></i>${isPrem()?(dl()<=5?T('নবায়ন','Renew'):T('দেখুন','View')):T('আপগ্রেড','Upgrade')}</span></button>
    ${row('savedi','Saved','saved')}
    
@@ -3564,26 +3565,29 @@ async function viewPremium(){
 
 const CR_BK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',CR_CH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const crSv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const CRI={name:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/>',email:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',wa:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',title:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',acct:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2"/>',amt2:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 010 3.6h-3a1.8 1.8 0 000 3.6h4"/>'};
-const crIn=(k,l,d,a='',nr)=>`<div class=cr-f><label>${l}${nr?'':'<i>*</i>'}</label><div class=cr-fi>${crSv(CRI[k]||CRI.title)}<input data-k=${k} value="${esc(d[k]||'')}" placeholder="${esc(l)}" ${a}></div></div>`;
-const crTa=(k,l,d)=>`<div class=cr-f><label>${l}<i>*</i></label><textarea data-k=${k} rows=3 maxlength=600 placeholder="${esc(l)}">${esc(d[k]||'')}</textarea></div>`;
-const crDD=(k,l,o,d)=>`<div class=cr-f><label>${l}<i>*</i></label><div class=cr-dd data-dd=${k}><button type=button class="cr-dv${d[k]?'':' ph'}"><span>${d[k]?esc((o.find(x=>x[0]===d[k])||['',d[k]])[1]):T('বাছাই করুন','Select')}</span>${CR_CH}</button><div class=cr-dl>${o.map(x=>`<button type=button data-v="${esc(x[0])}" class="${d[k]===x[0]?'on':''}">${esc(x[1])}</button>`).join('')}</div></div></div>`;
-const crDz=(d,h)=>`<div class=cr-dz><span class=cr-dzi>${crSv(CRI.link)}</span><b>${T('আপনার কাজের লিংক দিন','Paste the link to your work')}</b><small>${T('Google Drive, Vimeo, YouTube ইত্যাদি','Google Drive, Vimeo, YouTube, etc.')}</small><div class=cr-fi>${crSv(CRI.link)}<input data-k=link type=url inputmode=url maxlength=300 value="${esc(d.link||'')}" placeholder="https://"></div></div>`;
-const crAc=(t,b)=>`<div class=cr-ac><button type=button class=cr-ah data-ac>${t}${CR_CH}</button><div class=cr-ab><div>${b}</div></div></div>`;
-const crCk=(k,t,d)=>`<label class=cr-ck><input type=checkbox data-ck=${k}${d[k]?' checked':''}><i></i><span>${t}</span></label>`;
+const CHK=crSv('<path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="2.6"/>');
+const CRP={user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 010 3.6h-3a1.8 1.8 0 000 3.6h4"/>',film:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>',book:'<path d="M4 5.5q4-1.5 8 1 4-2.5 8-1V19q-4-1.5-8 1-4-2.5-8-1z"/><path d="M12 6.5V20"/>',dots:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',card:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>'};
+const CRM={name:'user',email:'mail',wa:'phone',title:'pen',link:'link',acct:'wallet',amt2:'coin',desc:'pen'};
+const CRO={Animation:'film',Comic:'book',Other:'dots',earn:'coin',free:'heart',bKash:'phone',Nagad:'phone',Rocket:'phone',Bank:'bank',PayPal:'card',Wise:'card',BD:'globe',INT:'globe'};
+const crIn=(k,l,d,a='')=>`<div class=cr-f><div class=cr-fi>${crSv(CRP[CRM[k]]||CRP.pen)}<div><label>${l}</label><input data-k=${k} value="${esc(d[k]||'')}" placeholder="${T('লিখুন','Type here')}" ${a}></div></div></div>`;
+const crTa=(k,l,d)=>`<div class=cr-f><div class=cr-fi>${crSv(CRP.pen)}<div><label>${l}</label><textarea data-k=${k} rows=3 maxlength=600 placeholder="${T('লিখুন','Type here')}">${esc(d[k]||'')}</textarea></div></div></div>`;
+const crDD=(k,l,o,d)=>`<div class=cr-f><div class=cr-dd data-dd=${k}><button type=button class="cr-dv${d[k]?'':' ph'}"><span class=cr-dvt><small>${l}</small><b>${d[k]?esc((o.find(x=>x[0]===d[k])||['',d[k]])[1]):T('বাছাই করুন','Select')}</b></span>${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-dl>${o.map(x=>`<button type=button data-v="${esc(x[0])}" class="${d[k]===x[0]?'on':''}">${crSv(CRP[CRO[x[0]]||'coin'])}<span>${esc(x[1])}</span>${CHK}</button>`).join('')}</div></div></div>`;
+const crDz=d=>`<div class=cr-dz><span class=cr-dzi>${crSv(CRP.link)}</span><b>${T('আপনার কাজের লিংক দিন','Paste the link to your work')}</b><small>${T('Google Drive, Vimeo, YouTube ইত্যাদি','Google Drive, Vimeo, YouTube, etc.')}</small><div class=cr-fi>${crSv(CRP.link)}<div><input data-k=link type=url inputmode=url maxlength=300 value="${esc(d.link||'')}" placeholder="https://"></div></div></div>`;
+const crAc=(t,b)=>`<div class=cr-ac><button type=button class=cr-ah data-ac>${t}${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-ab><div>${b}</div></div></div>`;
+const crCk=(k,t,d)=>`<label class=cr-ck><input type=checkbox data-ck=${k}${d[k]?' checked':''}><i>${CHK}</i><span>${t}</span></label>`;
 function crView(o){
  const d=o.d,n=o.steps.length;let i=0,fin=false,busy=false;
  const rd=()=>{document.querySelectorAll('#cr [data-k]').forEach(e=>{d[e.dataset.k]=(e.value||'').trim()});document.querySelectorAll('#cr [data-ck]').forEach(e=>{d[e.dataset.ck]=e.checked})};
- const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+ const AW=crSv('<path d="M19 12H5M11 6l-6 6 6 6"/>'),AR=crSv('<path d="M5 12h14M13 6l6 6-6 6"/>');
  const draw=()=>{const st=o.steps[i],pc=Math.round((i+1)/n*100);
-  $('#app').innerHTML=`<div class=cr id=cr><div class=cr-card><button type=button class=cr-x data-x aria-label="${T('বন্ধ করুন','Close')}">${X}</button>${fin?o.done(d):`<div class=cr-hd>${o.ic}<h1>${st.t}</h1></div><p class=cr-p>${st.p}</p><div class=cr-pg><span>${T('ধাপ','Step')} ${bn(i+1)} / ${bn(n)}</span><b>${bn(pc)}%</b></div><div class=cr-pb><i style="width:${pc}%"></i></div>${st.h(d)}<p class=cr-er id=cre></p><div class=cr-ft><button type=button class=cr-bt data-bk>${i?T('পেছনে','Back'):T('বাতিল','Cancel')}</button><button type=button class=cr-go id=crg>${i===n-1?o.last:T('পরবর্তী','Next')}${i===n-1?'':AR}</button></div>`}</div></div>`;
+  $('#app').innerHTML=`<div class=cr id=cr><div class=cr-card><div class=cr-bar><button type=button class=cr-bk data-bk aria-label="${T('ফিরে যান','Back')}">${AW}</button><span>${o.name}</span></div>${fin?o.done(d):`<h1 class=cr-h>${st.t}</h1><p class=cr-p>${st.p}</p><div class=cr-pb><i style="width:${pc}%"></i></div>${st.h(d)}<p class=cr-er id=cre></p><button type=button class=cr-go id=crg>${i===n-1?o.last:T('পরবর্তী','Next')}${i===n-1?'':AR}</button><button type=button class=cr-cn data-x>${T('বাতিল','Cancel')}</button>`}</div></div>`;
   const cr=$('#cr');cr.scrollTop=0;
   cr.onclick=async e=>{
    if(e.target.closest('[data-x]')){go(o.exit||'home');return}
-   if(e.target.closest('[data-bk]')){rd();if(i===0)go(o.exit||'home');else{i--;draw()}return}
+   if(e.target.closest('[data-bk]')){rd();if(fin||i===0)go(o.exit||'home');else{i--;draw()}return}
    const ac=e.target.closest('[data-ac]');if(ac){ac.parentNode.classList.toggle('open');return}
    const dv=e.target.closest('.cr-dv');if(dv){const dd=dv.parentNode,was=dd.classList.contains('open');cr.querySelectorAll('.cr-dd.open').forEach(x=>x.classList.remove('open'));if(!was)dd.classList.add('open');return}
-   const ob=e.target.closest('.cr-dl button');if(ob){const dd=ob.closest('.cr-dd'),k=dd.dataset.dd;rd();d[k]=ob.dataset.v;dd.querySelector('.cr-dv span').textContent=ob.textContent;dd.querySelector('.cr-dv').classList.remove('ph');dd.querySelectorAll('.cr-dl button').forEach(x=>x.classList.toggle('on',x===ob));dd.classList.remove('open');const s2=o.steps[i];if(s2.chg)s2.chg(cr,d,k,()=>{draw()});return}
+   const ob=e.target.closest('.cr-dl button');if(ob){const dd=ob.closest('.cr-dd'),k=dd.dataset.dd;rd();d[k]=ob.dataset.v;dd.querySelector('.cr-dv b').textContent=ob.querySelector('span').textContent;dd.querySelector('.cr-dv').classList.remove('ph');dd.querySelectorAll('.cr-dl button').forEach(x=>x.classList.toggle('on',x===ob));dd.classList.remove('open');const s2=o.steps[i];if(s2.chg)s2.chg(cr,d,k,()=>{draw()});return}
    const cb=e.target.closest('[data-copy]');if(cb){try{await navigator.clipboard.writeText(d[cb.dataset.copy]||'');const t0=cb.textContent;cb.textContent=T('কপি হয়েছে','Copied');setTimeout(()=>{cb.textContent=t0},1500)}catch{}return}
    if(e.target.closest('#crg')){const g=$('#crg');rd();const er=o.steps[i].ok(d),m=$('#cre');if(er){m.textContent=er;return}m.textContent='';
     if(i<n-1){i++;draw();return}
@@ -3598,9 +3602,9 @@ function viewSupport(){
  const d={name:'',email:'',wa:'',reg:reg0||(bd?'BD':'INT'),amt:'',amt2:'',method:''};
  const P=()=>d.reg==='BD'?{cur:'BDT',sym:'৳',a:[50,100,200,500],m:[['bKash','বিকাশ'],['Nagad','নগদ'],['Rocket','রকেট'],['Bank','ব্যাংক'],['Other','অন্যান্য']]}:{cur:'USD',sym:'$',a:[1,3,5,10],m:[['PayPal','PayPal'],['Wise','Wise'],['Bank','Bank'],['Other','Other']]};
  const em='help.akano@gmail.com';
- crView({d,exit:'settings',ic:crSv('<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.6-7 10-7 10z"/>'),last:T('জমা দিন','Submit'),
+ crView({d,exit:'settings',name:T('আমাদের সাপোর্ট করুন','Support us'),last:T('জমা দিন','Submit'),
   steps:[
-   {t:T('আমাদের সাপোর্ট করুন','Support us'),p:T('আপনার সহযোগিতা Akano ও Frangowst-এর নতুন পণ্য তৈরিতে সাহায্য করে।','Your support helps Akano and Frangowst build new products.'),
+   {t:T('আপনার তথ্য','Your details'),p:T('আপনার সহযোগিতা Akano ও Frangowst-এর নতুন পণ্য তৈরিতে সাহায্য করে।','Your support helps Akano and Frangowst build new products.'),
     h:d=>crIn('name',T('আপনার নাম','Your name'),d,'maxlength=60 autocomplete=name')+crIn('email','Gmail',d,'type=email maxlength=120 autocomplete=email inputmode=email')+crIn('wa',T('হোয়াটসঅ্যাপ নম্বর','WhatsApp number'),d,'type=tel inputmode=tel maxlength=30 autocomplete=tel'),
     ok:d=>d.name.length<2?T('নাম লিখুন।','Enter your name.'):!/^\S+@\S+\.\S+$/.test(d.email)?T('সঠিক Gmail দিন।','Enter a valid Gmail.'):d.wa.replace(/\D/g,'').length<7?T('সঠিক নম্বর দিন।','Enter a valid number.'):''},
    {t:T('সাপোর্টের পরিমাণ','Support amount'),p:T('আবেদনের পর Gmail-এ যোগাযোগ করে পেমেন্ট সম্পন্ন করুন।','After applying, contact us on Gmail to complete the payment.'),
@@ -3613,14 +3617,14 @@ function viewSupport(){
    try{await setDoc(doc(db,'subapps',r),{name:d.name.slice(0,60),email:d.email.toLowerCase().slice(0,120),phone:d.wa.slice(0,30),whatsapp:d.wa.slice(0,30),cur:p.cur,amount:Math.round(amt*100)/100,method:String(d.method).slice(0,20),trx:'',ref:r,status:'pending',t:Date.now(),days:0});
     d.ref=r;try{localStorage.akSupT=Date.now();localStorage.akSupRef=r}catch{}return''}
    catch(er){return er&&er.code==='permission-denied'?T('সার্ভারের অনুমতি নেই—Firestore Rules-এ subapps অংশ পরীক্ষা করতে হবে।','Permission denied \u2014 the subapps rules must be published.'):T('সংযোগে সমস্যা, আবার চেষ্টা করুন','Connection problem, please try again')}},
-  done:d=>`<div class=cr-hd><h1>${T('ধন্যবাদ!','Thank you!')}</h1></div><p class=cr-p>${T('আপনার সাপোর্ট আবেদন জমা হয়েছে। এটি আপনার রেফারেন্স পাস, সংরক্ষণ করে রাখুন।','Your support request is in. This is your reference pass, keep it safe.')}</p><div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><p class=cr-p>${T('পেমেন্ট সম্পন্ন করতে এখনই আমাদের Gmail-এ যোগাযোগ করুন। যোগাযোগের সময় এই পাস জানাবেন।','To complete the payment, contact us on Gmail now and quote this pass.')}</p><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Support - '+d.ref)}&body=${encodeURIComponent('Reference pass: '+d.ref)}">${T('Gmail-এ যোগাযোগ করুন','Contact us on Gmail')}</a>`})}
+  done:d=>`<h1 class=cr-h>${T('ধন্যবাদ!','Thank you!')}</h1><p class=cr-p>${T('আপনার সাপোর্ট আবেদন জমা হয়েছে। এটি আপনার রেফারেন্স পাস, সংরক্ষণ করে রাখুন।','Your support request is in. This is your reference pass, keep it safe.')}</p><div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><p class=cr-p>${T('পেমেন্ট সম্পন্ন করতে এখনই আমাদের Gmail-এ যোগাযোগ করুন। যোগাযোগের সময় এই পাস জানাবেন।','To complete the payment, contact us on Gmail now and quote this pass.')}</p><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Support - '+d.ref)}&body=${encodeURIComponent('Reference pass: '+d.ref)}">${T('Gmail-এ যোগাযোগ করুন','Contact us on Gmail')}</a>`})}
 function viewSubmit(){
  const em='help.akano@gmail.com',pu=(()=>{try{return pfHas()?(LS.get('akProf',{})||{}).u||'':''}catch{return''}})();
  const d={name:pu,email:'',wa:'',cat:'',title:'',link:'',desc:'',model:'',method:'',acct:'',rights:false};
  const CT=[['Animation',T('অ্যানিমেশন','Animation')],['Comic',T('কমিক','Comic')],['Other',T('অন্যান্য','Other')]],PM=[['bKash','বিকাশ'],['Nagad','নগদ'],['Rocket','রকেট'],['Bank','ব্যাংক'],['PayPal','PayPal'],['Other',T('অন্যান্য','Other')]];
- crView({d,exit:'home',ic:crSv('<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M12 11v5M9.5 13.5h5"/>'),last:T('আবেদন করুন','Apply'),
+ crView({d,exit:'home',name:T('ক্রিয়েটর হোন','Be a creator'),last:T('আবেদন করুন','Apply'),
   steps:[
-   {t:T('ক্রিয়েটর হোন','Be a creator'),p:T('আপনার পরিচয় দিন। নাম আপনি বদলাতে পারবেন।','Tell us who you are. You can edit the name.'),
+   {t:T('আপনার তথ্য','Your details'),p:T('আপনার পরিচয় দিন। নাম আপনি বদলাতে পারবেন।','Tell us who you are. You can edit the name.'),
     h:d=>crIn('name',T('ক্রিয়েটরের নাম','Creator name'),d,'maxlength=60 autocomplete=name')+crIn('email','Gmail',d,'type=email maxlength=120 autocomplete=email inputmode=email')+crIn('wa',T('হোয়াটসঅ্যাপ নম্বর','WhatsApp number'),d,'type=tel inputmode=tel maxlength=30 autocomplete=tel')+crAc(T('কীভাবে কাজ করে','How it works'),T('১. আবেদন করুন। ২. আমরা আপনার কাজ দেখে অ্যাপ্রুভ করব। ৩. প্রকাশ হলে ৫০% আয় বেছে নিলে প্রতিটি বিক্রি থেকে ৫০% আপনার।','1. Apply. 2. We review and approve your work. 3. Once published, with 50% earn you get 50% of every sale.')),
     ok:d=>d.name.length<2?T('নাম লিখুন।','Enter your creator name.'):!/^\S+@\S+\.\S+$/.test(d.email)?T('সঠিক Gmail দিন।','Enter a valid Gmail.'):d.wa.replace(/\D/g,'').length<7?T('সঠিক হোয়াটসঅ্যাপ নম্বর দিন।','Enter a valid WhatsApp number.'):''},
    {t:T('আপনার কাজ','Your work'),p:T('কোন ধরনের কাজ, আর কোথায় দেখা যাবে তা জানান।','Tell us what you made and where we can see it.'),
@@ -3633,7 +3637,7 @@ function viewSubmit(){
     ok:d=>!d.model?T('প্রকাশের ধরন বাছাই করুন।','Choose how to publish.'):d.model==='earn'&&!d.method?T('পেমেন্টের মাধ্যম বাছাই করুন।','Choose a payment method.'):d.model==='earn'&&d.acct.length<4?T('পেমেন্ট নম্বর বা ইমেইল দিন।','Enter your payment number or email.'):!d.rights?T('অধিকারের ঘরে টিক দিন।','Please confirm you have the rights.'):''}],
   finish:async d=>{const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';d.ref='SB'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>al[x%32]).join('');d.em=em;
    d.msg=['Reference: '+d.ref,'Category: '+d.cat,'Publish: '+(d.model==='earn'?'50% earn':'Free'),'Title: '+d.title,'Work link: '+d.link,'Description: '+d.desc,'','Creator name: '+d.name,'Email: '+d.email,'WhatsApp: '+d.wa,'','Payment method: '+(d.method||'-'),'Payment account: '+(d.acct||'-')].join('\n');return''},
-  done:d=>`<div class=cr-hd><h1>${T('প্রায় শেষ!','Almost done!')}</h1></div><p class=cr-p>${T('জমা দিতে আপনার তথ্য আমাদের ইমেইলে পাঠাতে হবে। নিচের বাটনে চাপলে মেইল অ্যাপ খুলবে, শুধু সেন্ড চাপুন।','Your details must be emailed to us. Tap the button and press send in your mail app.')}</p><div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Submission '+d.ref)}&body=${encodeURIComponent(d.msg)}">${T('Gmail-এ পাঠান','Send by Gmail')}</a><button type=button class=cr-ln data-copy=msg>${T('লেখা কপি করুন','Copy text')}</button><button type=button class=cr-ln data-copy=em>${T('ইমেইল কপি করুন','Copy email')}</button><p class=cr-p style="margin-top:18px">${T('অ্যাপ্রুভ হলে আপনার কাজ Akano-তে প্রকাশ হবে। অ্যাপ্রুভের খবর ইমেইলেই জানানো হবে।','Once approved your work is published on Akano. We will tell you by email.')}</p>`})}
+  done:d=>`<h1 class=cr-h>${T('প্রায় শেষ!','Almost done!')}</h1><p class=cr-p>${T('জমা দিতে আপনার তথ্য আমাদের ইমেইলে পাঠাতে হবে। নিচের বাটনে চাপলে মেইল অ্যাপ খুলবে, শুধু সেন্ড চাপুন।','Your details must be emailed to us. Tap the button and press send in your mail app.')}</p><div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Submission '+d.ref)}&body=${encodeURIComponent(d.msg)}">${T('Gmail-এ পাঠান','Send by Gmail')}</a><button type=button class=cr-ln data-copy=msg>${T('লেখা কপি করুন','Copy text')}</button><button type=button class=cr-ln data-copy=em>${T('ইমেইল কপি করুন','Copy email')}</button><p class=cr-p style="margin-top:18px">${T('অ্যাপ্রুভ হলে আপনার কাজ Akano-তে প্রকাশ হবে। অ্যাপ্রুভের খবর ইমেইলেই জানানো হবে।','Once approved your work is published on Akano. We will tell you by email.')}</p>`})}
 async function viewHistory(){
  const p2=n=>String(n).padStart(2,'0'),fm=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),c=t%60;return bn((h?h+':'+p2(m):m)+':'+p2(c))};
  let vl=(lsRead('videos')||{}).list||[];
