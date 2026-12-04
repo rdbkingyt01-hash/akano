@@ -3233,16 +3233,17 @@ html body #bn button:active .ic{transform:none!important}
 /* ===== creator/support pages like Upgrade; cover picker; colourful quest chips ===== */
 html:has(.cr),html:has(.cr) body{background:#fff!important}
 html body .cr .cr-card{background:transparent!important;box-shadow:none!important;border:0!important}
-html body .cr .cr-bar{flex-direction:column;align-items:flex-start;height:auto;gap:16px;margin:8px 0 6px}
-html body .cr .cr-bk{width:46px;height:46px;border-radius:16px!important;background:#efeff2!important}
-html body .cr .cr-bar span{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+html body .cr .cr-bar{flex-direction:row;align-items:center;height:52px;gap:12px;margin:0 0 6px}
+html body .cr .cr-bk{width:44px;height:44px;border-radius:50%!important;background:none!important;margin-left:-10px}
+html body .cr .cr-bar span{font-size:16px;font-weight:600;letter-spacing:0;line-height:1.3}
 html body .cr .cr-up{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 16px;margin-top:10px;border-radius:22px;background:#f4f4f6;cursor:pointer}
 html body .cr .cr-upi svg{width:32px;height:32px;display:block}
 html body .cr .cr-upt{flex:1;min-width:0}
 html body .cr .cr-upt b{display:block;font-size:15.5px;font-weight:600;color:#111}
 html body .cr .cr-upt small{display:block;font-size:13px;color:#8a8a90!important;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body .cr .cr-upv{width:100%;max-height:190px;object-fit:cover;border-radius:16px;margin-top:6px;display:block}
-html body .qsn-i{color:#1565D8!important}
+html body .qsn-i{color:#6FDB55!important}
+html body .dq-i svg.fl{color:#6FDB55!important}
 html body .qst-tm svg.ct,html body .qst-sb svg.ct{width:20px;height:20px;flex:none}
 html body .qst-tm{gap:6px;align-items:center}
 </style>
@@ -3356,6 +3357,7 @@ chat:`<circle cx="12" cy="11.2" r="8.8" fill="${LG}"/><path d="M5.6 17.2L3.8 21.
 gift:`<rect x="3.6" y="10.4" width="16.8" height="10.2" rx="2.8" fill="${LP}"/><rect x="2.8" y="7" width="18.4" height="4.8" rx="2.2" fill="#FF8FCB"/><rect x="10.7" y="7" width="2.6" height="13.6" fill="${LY}"/><path d="M12 7c-.8-2.8-4.3-3.5-4.6-1.5-.2 1.6 2.4 1.5 4.6 1.5zM12 7c.8-2.8 4.3-3.5 4.6-1.5.2 1.6-2.4 1.5-4.6 1.5z" fill="${LY}"/>`,
 check:`<circle cx="12" cy="12" r="9.4" fill="${LG}"/><path d="M7.6 12.4l3.1 3.1 5.8-6.6" fill="none" stroke="${DG}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
 calendar:`<rect x="3" y="5" width="18" height="16" rx="3.6" fill="${LY}"/><path d="M3 8.6A3.6 3.6 0 016.6 5h10.8A3.6 3.6 0 0121 8.6v1.2H3z" fill="${DY}"/><rect x="7.2" y="2.8" width="2.2" height="4.2" rx="1.1" fill="${DY}"/><rect x="14.6" y="2.8" width="2.2" height="4.2" rx="1.1" fill="${DY}"/>`,
+cactus:`<path d="M12 5v14" stroke="#FF7A45" stroke-width="5" stroke-linecap="round"/><path d="M12 14.4H7.8q-1.4 0-1.4-1.4V9.6" fill="none" stroke="#FF7A45" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12.2h4.2q1.4 0 1.4-1.4V7.4" fill="none" stroke="#FF7A45" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4.6" y="20" width="14.8" height="2" rx="1" fill="${DK}"/>`,
 people:`<circle cx="16.4" cy="7.8" r="3.2" fill="${LY}"/><path d="M11 19.6a5.4 5.4 0 0110.8 0z" fill="${LY}"/><circle cx="8.4" cy="8.6" r="3.9" fill="${LB}"/><path d="M1.4 20.6a7 7 0 0114 0z" fill="${DB}"/>`,
 share:`<path d="M21.4 3.2L3.4 10.2q-1.3.6-.1 1.3l5.3 3.3 4 5.5q.8 1.2 1.3-.2z" fill="${LP}"/><path d="M8.6 14.8L21.2 3.4" stroke="${HP}" stroke-width="1.8" stroke-linecap="round"/>`,
 picture:`<rect x="3" y="3" width="18" height="18" rx="5" fill="${LY}"/><path d="M3 15.2c3.8-3.4 9.2-2.6 11.6 1.4l.8 1.4A3.6 3.6 0 0112.2 21H8a5 5 0 01-5-5z" fill="${DY}"/><circle cx="16.4" cy="8" r="2.3" fill="${DY}"/>`,plug:`<g transform="rotate(40 12 12)"><rect x="8.6" y="1.8" width="2.2" height="5.4" rx="1.1" fill="${DK}"/><rect x="13.2" y="1.8" width="2.2" height="5.4" rx="1.1" fill="${DK}"/><rect x="6.4" y="6" width="11.2" height="8" rx="3.6" fill="${LG}"/><rect x="9.6" y="13" width="4.8" height="3.2" rx="1" fill="${LG}"/><path d="M12 15.5v1.6c0 1.7-1.5 2.2-3.2 2.2-1.5 0-2 .8-2 2.2" fill="none" stroke="${DG}" stroke-width="2.3" stroke-linecap="round"/></g>`};return{...CT0,
@@ -3997,7 +3999,7 @@ async function news(){
  const card=x=>{const q=x.type!=='ঘোষণা',r=qJoined()[x.id],lf=left(x),id=esc(x.id);
   const act=!q?'':r?`<div class=qst-ok>${T('অংশ নিয়েছেন · ২৪ ঘণ্টা বিজ্ঞাপনমুক্ত','Joined · 24 hours ad-free')}</div>`:`<div class=qst-ar><div class=qst-act><button type=button class=qst-ap data-qap="${id}">${T('অ্যাপ্লাই করুন','Apply')}</button><button type=button class="qst-ap qst-i" data-qi="${id}" aria-label="${T('নিয়ম','Rules')}">${IN}</button></div><div class=qst-cd><input data-qin="${id}" placeholder="${T('পার্টিসিপেন্ট কোড','Participant code')}" autocomplete=off autocapitalize=characters><button type=button class=qst-ap data-qc="${id}">${T('নিশ্চিত','Confirm')}</button></div><p class=qst-er data-qe="${id}"></p>`;
   const su=location.host+location.pathname.replace(/\/$/,'')+'?quest='+x.id;
-  return `<article class="nw qst" data-qid="${id}">${x.img?`<div class=qst-im><img src="${esc(x.img)}"${/^[1-4]\/[1-4]$/.test(x.cr||'')?` style="aspect-ratio:${x.cr};max-height:none"`:''} loading=lazy alt=""></div>`:''}<div class=qst-b><h2>${esc(x.title)}</h2><div class=dt>${dateLabel(x.t)}</div>${q?`<div class=qst-ch>${lf?`<span class=qst-tm>${ctile('calendar')}${lf}</span>`:''}<span class=qst-tm>${ctile('people')}<span class=qst-n>${jt(+x.joins||0)}</span></span></div>`:''}${x.text?`<p class=qst-d data-qd>${lkf(x.text)}</p><button type=button class=qst-mo data-qmo hidden>${T('আরও দেখুন','See more')}</button>`:''}${q&&x.ra&&AVN[x.ra]?`<div class=qst-av><span>${icf('bolt')}</span><b>${T('অংশগ্রহণকারী অবতার: ','Participant avatar: ')}${T(AVN[x.ra][0],AVN[x.ra][1])}</b></div>`:''}${q&&x.reward?`<div class=qst-rw><span class=qst-ri>${icf('bolt')}</span><div><small>${T('বিজয়ীর পুরস্কার','Winner reward')}</small><b>${esc(x.reward)}</b></div></div>`:''}${act}<div class=qst-sl><span class=qst-su>${esc(su)}</span><button type=button class=qst-sb data-qsh="${id}">${ctile('share')}${T('শেয়ার','Share')}</button></div></div></article>`};
+  return `<article class="nw qst" data-qid="${id}">${x.img?`<div class=qst-im><img src="${esc(x.img)}"${/^[1-4]\/[1-4]$/.test(x.cr||'')?` style="aspect-ratio:${x.cr};max-height:none"`:''} loading=lazy alt=""></div>`:''}<div class=qst-b><h2>${esc(x.title)}</h2><div class=dt>${dateLabel(x.t)}</div>${q?`<div class=qst-ch>${lf?`<span class=qst-tm>${ctile('calendar')}${lf}</span>`:''}<span class=qst-tm>${ctile('contact')}<span class=qst-n>${jt(+x.joins||0)}</span></span></div>`:''}${x.text?`<p class=qst-d data-qd>${lkf(x.text)}</p><button type=button class=qst-mo data-qmo hidden>${T('আরও দেখুন','See more')}</button>`:''}${q&&x.ra&&AVN[x.ra]?`<div class=qst-av><span>${icf('bolt')}</span><b>${T('অংশগ্রহণকারী অবতার: ','Participant avatar: ')}${T(AVN[x.ra][0],AVN[x.ra][1])}</b></div>`:''}${q&&x.reward?`<div class=qst-rw><span class=qst-ri>${icf('bolt')}</span><div><small>${T('বিজয়ীর পুরস্কার','Winner reward')}</small><b>${esc(x.reward)}</b></div></div>`:''}${act}<div class=qst-sl><span class=qst-su>${esc(su)}</span><button type=button class=qst-sb data-qsh="${id}">${ctile('cactus')}${T('শেয়ার','Share')}</button></div></div></article>`};
  const TABS=[['art',T('আর্ট কোয়েস্ট','Art Quest'),1],['app',T('ডেইলি কোয়েস্ট','Daily Quests'),1],['other',T('অন্যান্য','Others'),0]];
  const SOON={other:[T('অন্যান্য','Others'),T('আরও নতুন ধরনের কোয়েস্ট — শীঘ্রই আসছে।','More new kinds of quests — coming soon.')]};
  
