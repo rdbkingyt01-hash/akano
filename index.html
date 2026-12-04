@@ -3242,8 +3242,9 @@ html body .cr .cr-upt{flex:1;min-width:0}
 html body .cr .cr-upt b{display:block;font-size:15.5px;font-weight:600;color:#111}
 html body .cr .cr-upt small{display:block;font-size:13px;color:#8a8a90!important;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body .cr .cr-upv{width:100%;max-height:190px;object-fit:cover;border-radius:16px;margin-top:6px;display:block}
-html body .qsn-i{color:#6FDB55!important}
-html body .dq-i svg.fl{color:#6FDB55!important}
+html body .qsn-i{color:#FF8FCB!important}
+html body .dq-i svg.fl{color:#FF8FCB!important}
+html body .qst-ri svg.fl{color:#FF8FCB!important}
 html body .qst-tm svg.ct,html body .qst-sb svg.ct{width:20px;height:20px;flex:none}
 html body .qst-tm{gap:6px;align-items:center}
 
@@ -3275,6 +3276,11 @@ html body .qfc .qst-ch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 html body .qfc .qp-ch{background:#f2f2f5}
 html body .qfc .qs-d{margin:0 0 12px;line-height:1.6}
 html body .qfc .qst-ar{margin-top:14px}
+html body .nw.qst{border-radius:28px;box-shadow:0 18px 44px -26px rgba(0,0,0,.34)}
+html body .qst-b h2{font-size:21px;letter-spacing:-.015em}
+html body .qst-ch{display:flex;flex-wrap:wrap;gap:8px}
+html body .qst-tm{padding:7px 13px 7px 9px;border-radius:999px;font-weight:600}
+html body .qst-ri{background:#FFF0F8!important}
 </style>
 </head>
 <body>
@@ -4032,7 +4038,6 @@ async function news(){
  const card=x=>{const q=x.type!=='ঘোষণা',r=qJoined()[x.id],lf=left(x),id=esc(x.id);
   const act=!q?'':r?`<div class=qst-ok>${T('অংশ নিয়েছেন · ২৪ ঘণ্টা বিজ্ঞাপনমুক্ত','Joined · 24 hours ad-free')}</div>`:`<div class=qst-ar><div class=qst-act><button type=button class=qst-ap data-qap="${id}">${T('অ্যাপ্লাই করুন','Apply')}</button><button type=button class="qst-ap qst-i" data-qi="${id}" aria-label="${T('নিয়ম','Rules')}">${IN}</button></div><div class=qst-cd><input data-qin="${id}" placeholder="${T('পার্টিসিপেন্ট কোড','Participant code')}" autocomplete=off autocapitalize=characters><button type=button class=qst-ap data-qc="${id}">${T('নিশ্চিত','Confirm')}</button></div><p class=qst-er data-qe="${id}"></p>`;
   const su=location.host+location.pathname.replace(/\/$/,'')+'?quest='+x.id;
-  if(q)return qpCard(x,lf,id,r);
   return `<article class="nw qst" data-qid="${id}">${x.img?`<div class=qst-im><img src="${esc(x.img)}"${/^[1-4]\/[1-4]$/.test(x.cr||'')?` style="aspect-ratio:${x.cr};max-height:none"`:''} loading=lazy alt=""></div>`:''}<div class=qst-b><h2>${esc(x.title)}</h2><div class=dt>${dateLabel(x.t)}</div>${q?`<div class=qst-ch>${lf?`<span class=qst-tm>${ctile('calendar')}${lf}</span>`:''}<span class=qst-tm>${ctile('contact')}<span class=qst-n>${jt(+x.joins||0)}</span></span></div>`:''}${x.text?`<p class=qst-d data-qd>${lkf(x.text)}</p><button type=button class=qst-mo data-qmo hidden>${T('আরও দেখুন','See more')}</button>`:''}${q&&x.ra&&AVN[x.ra]?`<div class=qst-av><span>${icf('bolt')}</span><b>${T('অংশগ্রহণকারী অবতার: ','Participant avatar: ')}${T(AVN[x.ra][0],AVN[x.ra][1])}</b></div>`:''}${q&&x.reward?`<div class=qst-rw><span class=qst-ri>${icf('bolt')}</span><div><small>${T('বিজয়ীর পুরস্কার','Winner reward')}</small><b>${esc(x.reward)}</b></div></div>`:''}${act}<div class=qst-sl><span class=qst-su>${esc(su)}</span><button type=button class=qst-sb data-qsh="${id}">${ctile('cactus')}${T('শেয়ার','Share')}</button></div></div></article>`};
  const TABS=[['art',T('আর্ট কোয়েস্ট','Art Quest'),1],['app',T('ডেইলি কোয়েস্ট','Daily Quests'),1],['other',T('অন্যান্য','Others'),0]];
  const SOON={other:[T('অন্যান্য','Others'),T('আরও নতুন ধরনের কোয়েস্ট — শীঘ্রই আসছে।','More new kinds of quests — coming soon.')]};
