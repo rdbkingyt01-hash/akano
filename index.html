@@ -3046,11 +3046,11 @@ html #vp .vsh{background-color:transparent;background-size:contain;background-po
 html #vp:not(.started) .vsh{background-color:#000}
 html #vp.started .vsh{background-image:none!important;background-color:transparent}
 /* ===== creator + support: flat white pages ===== */
-.cr{position:fixed;inset:0;z-index:9999;background:#fff;color:#111;overflow:auto;-webkit-overflow-scrolling:touch}
-.cr-card{max-width:480px;min-height:100%;margin:0 auto;padding:calc(6px + env(safe-area-inset-top,0px)) 20px calc(22px + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:flex;flex-direction:column}
+.cr{position:fixed;left:0;right:0;top:0;bottom:0;width:100%;z-index:9999;background:#fff;color:#111;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cr-card{width:100%;max-width:480px;min-height:100%;margin:0 auto;padding:calc(6px + env(safe-area-inset-top,0px)) 20px calc(22px + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:flex;flex-direction:column}
 .cr-bd{flex:none;padding-top:10px}
 .cr-ft{margin-top:auto;padding-top:28px}
-.cr-bar{display:flex;align-items:center;gap:4px;height:52px;margin:0 -10px 4px}
+.cr-bar{display:flex;align-items:center;gap:4px;height:52px;margin:0 0 4px -10px}
 html body .cr .cr-bk{width:44px;height:44px;border:0!important;background:none!important;box-shadow:none!important;border-radius:50%;display:grid;place-items:center;color:#111;padding:0}
 .cr-bk svg{width:22px;height:22px}
 .cr-bar span{font-size:16px;font-weight:600;color:#111}
@@ -3078,9 +3078,11 @@ html body .cr .cr-bk{width:44px;height:44px;border:0!important;background:none!i
 .cr-dl{display:flex;flex-direction:column;align-items:flex-start;gap:10px;overflow:hidden;max-height:0;opacity:0;padding:0;transition:max-height .35s ease,opacity .22s ease,padding .3s ease}
 .cr-dd.open .cr-dl{max-height:520px;opacity:1;padding:14px 0 6px}
 html body .cr .cr-dl button{display:inline-flex;align-items:center;gap:9px;border:0!important;background:#f5f5f6!important;box-shadow:none!important;border-radius:999px!important;padding:11px 16px;font:inherit;font-size:15px;font-weight:500;color:#111;text-align:left}
-.cr-dl button svg{display:none;width:18px;height:18px;flex:none;margin-left:2px}
+.cr-dl button>svg{display:none;width:18px;height:18px;flex:none;margin-left:2px}
+.cr-oi{display:grid;place-items:center;flex:none}
+.cr-oi svg{display:block;width:19px;height:19px}
 html body .cr .cr-dl button.on{background:#111!important;color:#fff}
-.cr-dl button.on svg{display:block}
+.cr-dl button.on>svg{display:block}
 .cr-rv{overflow:hidden;max-height:0;opacity:0;visibility:hidden;transition:max-height .4s ease,opacity .3s ease,visibility 0s .4s}
 .cr-rv.on{max-height:1100px;opacity:1;visibility:visible;transition:max-height .4s ease,opacity .3s ease}
 .cr-dz{background:#f5f5f6;border-radius:16px;padding:18px 14px 14px;text-align:center;margin:0 0 10px}
@@ -3571,9 +3573,9 @@ const CHK=crSv('<path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="2.6"/>');
 const CRP={user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 010 3.6h-3a1.8 1.8 0 000 3.6h4"/>',film:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>',book:'<path d="M4 5.5q4-1.5 8 1 4-2.5 8-1V19q-4-1.5-8 1-4-2.5-8-1z"/><path d="M12 6.5V20"/>',dots:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',card:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>'};
 const CRM={name:'user',email:'mail',wa:'phone',title:'pen',link:'link',acct:'wallet',amt2:'coin',desc:'pen'};
 const CRO={Animation:'film',Comic:'book',Other:'dots',earn:'coin',free:'heart',bKash:'phone',Nagad:'phone',Rocket:'phone',Bank:'bank',PayPal:'card',Wise:'card',BD:'globe',INT:'globe'};
-const crIn=(k,l,d,a='')=>`<div class=cr-f><div class=cr-fi>${crSv(CRP[CRM[k]]||CRP.pen)}<div><label>${l}</label><input data-k=${k} value="${esc(d[k]||'')}" placeholder="${T('লিখুন','Type here')}" ${a}></div></div></div>`;
-const crTa=(k,l,d)=>`<div class=cr-f><div class=cr-fi>${crSv(CRP.pen)}<div><label>${l}</label><textarea data-k=${k} rows=3 maxlength=600 placeholder="${T('লিখুন','Type here')}">${esc(d[k]||'')}</textarea></div></div></div>`;
-const crDD=(k,l,o,d)=>`<div class=cr-f><div class=cr-dd data-dd=${k}><button type=button class="cr-dv${d[k]?'':' ph'}"><span class=cr-dvt><small>${l}</small><b>${d[k]?esc((o.find(x=>x[0]===d[k])||['',d[k]])[1]):T('বাছাই করুন','Select')}</b></span>${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-dl>${o.map(x=>`<button type=button data-v="${esc(x[0])}" class="${d[k]===x[0]?'on':''}"><span>${esc(x[1])}</span>${CHK}</button>`).join('')}</div></div></div>`;
+const crIn=(k,l,d,a='')=>`<div class=cr-f><div class=cr-fi><div><label>${l}</label><input data-k=${k} value="${esc(d[k]||'')}" placeholder="${T('লিখুন','Type here')}" spellcheck=false autocapitalize=off ${a}></div></div></div>`;
+const crTa=(k,l,d)=>`<div class=cr-f><div class=cr-fi><div><label>${l}</label><textarea data-k=${k} rows=3 maxlength=600 placeholder="${T('লিখুন','Type here')}">${esc(d[k]||'')}</textarea></div></div></div>`;
+const crDD=(k,l,o,d)=>`<div class=cr-f><div class=cr-dd data-dd=${k}><button type=button class="cr-dv${d[k]?'':' ph'}"><span class=cr-dvt><small>${l}</small><b>${d[k]?esc((o.find(x=>x[0]===d[k])||['',d[k]])[1]):T('বাছাই করুন','Select')}</b></span>${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-dl>${o.map(x=>`<button type=button data-v="${esc(x[0])}" class="${d[k]===x[0]?'on':''}">${x[0]==='Comic'?`<i class=cr-oi>${icf('panels')}</i>`:x[0]==='Animation'?`<i class=cr-oi>${icf('play')}</i>`:''}<span>${esc(x[1])}</span>${CHK}</button>`).join('')}</div></div></div>`;
 const crDz=d=>`<div class=cr-dz><span class=cr-dzi>${crSv(CRP.link)}</span><b>${T('আপনার কাজের লিংক দিন','Paste the link to your work')}</b><small>${T('Google Drive, Vimeo, YouTube ইত্যাদি','Google Drive, Vimeo, YouTube, etc.')}</small><div class=cr-fi>${crSv(CRP.link)}<div><input data-k=link type=url inputmode=url maxlength=300 value="${esc(d.link||'')}" placeholder="https://"></div></div></div>`;
 const crAc=(t,b)=>`<div class=cr-ac><button type=button class=cr-ah data-ac>${t}${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-ab><div>${b}</div></div></div>`;
 const crCk=(k,t,d)=>`<label class=cr-ck><input type=checkbox data-ck=${k}${d[k]?' checked':''}><i>${CHK}</i><span>${t}</span></label>`;
@@ -3583,7 +3585,7 @@ function crView(o){
  const AW=crSv('<path d="M19 12H5M11 6l-6 6 6 6"/>'),AR=crSv('<path d="M5 12h14M13 6l6 6-6 6"/>');
  const draw=()=>{const st=o.steps[i],pc=Math.round((i+1)/n*100);
   $('#app').innerHTML=`<div class=cr id=cr><div class=cr-card><div class=cr-bar><button type=button class=cr-bk data-bk aria-label="${T('ফিরে যান','Back')}">${AW}</button><span>${fin?o.dt:st.t}</span></div>${fin?`<div class=cr-bd>${o.done(d)}</div>`:`<div class=cr-bd>${st.h(d)}</div><div class=cr-ft><p class=cr-er id=cre></p><button type=button class=cr-go id=crg>${i===n-1?o.last:T('পরবর্তী','Next')}</button><button type=button class=cr-cn data-x>${T('বাতিল','Cancel')}</button></div>`}</div></div>`;
-  const cr=$('#cr');cr.scrollTop=0;
+  const cr=$('#cr');cr.scrollTop=0;cr.scrollLeft=0;cr.addEventListener('scroll',()=>{if(cr.scrollLeft)cr.scrollLeft=0});
   cr.onclick=async e=>{
    if(e.target.closest('[data-x]')){go(o.exit||'home');return}
    if(e.target.closest('[data-bk]')){rd();if(fin||i===0)go(o.exit||'home');else{i--;draw()}return}
