@@ -3184,6 +3184,45 @@ html body .pw .pw-card{background:#fff!important;box-shadow:none!important;borde
 html body .pw .pw-card::before{display:none!important}
 html body .pw .pw-card{padding-top:0!important;margin-top:-8px!important}
 html body .pw .pw-card>.pw-h2{margin-top:0!important}
+
+/* ===== quests: modern cards, borderless tabs/back buttons, soon text ===== */
+html body .qst-tabs{gap:10px;padding:2px 0 6px}
+html body .qst-tab{border:0!important;box-shadow:none!important;background:#fff!important;color:#111!important;-webkit-text-fill-color:#111;font-weight:600;border-radius:999px}
+html body .qst-tab.on{background:#111!important;color:#fff!important;-webkit-text-fill-color:#fff}
+html body .qst-tab small{background:#f0f0f3;color:#6b6b73;-webkit-text-fill-color:#6b6b73}
+html body .qst-tab.on small{background:rgba(255,255,255,.22)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .qsn{display:flex;align-items:center;gap:16px;background:#fff;border:0!important;border-radius:28px;padding:20px;box-shadow:0 14px 34px -22px rgba(0,0,0,.28)}
+html body .qsn-i{flex:none;width:64px;height:64px;border-radius:20px;background:#FFCE54;display:grid;place-items:center;color:#14141A}
+html body .qsn-i svg{width:40px;height:40px}
+html body .qsn-b{min-width:0}
+html body .qsn-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+html body .qsn-b p{margin:6px 0 0}
+html body .nw.qst{background:#fff;border:0!important;border-radius:30px;box-shadow:0 16px 40px -24px rgba(0,0,0,.32);overflow:hidden!important;margin-bottom:20px}
+html body .qst-im img{border-radius:0!important;aspect-ratio:16/9;max-height:none}
+html body .qst-b{padding:18px 18px 20px}
+html body .qst-b h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+html body .qst-tm{background:#f3f3f6;color:#444}
+html body .qst-rw{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:20px;background:#FFF6D6}
+html body .qst-rw small{color:#8a6a00}
+html body .qst-ri{flex:none;width:42px;height:42px;border-radius:14px;background:#FFCE54;display:grid;place-items:center;color:#14141A}
+html body .qst-ri svg{width:28px;height:28px}
+html body .qst-av,html body .qst-sl{background:#f6f6f8;border-radius:20px}
+html body .qst .qst-ap{border:0!important;box-shadow:none!important;border-radius:999px;padding:15px 18px}
+html body .qst .qst-i{background:#f1f1f4!important;color:#222!important}
+html body .qst-cd input{border:0!important;background:#f3f3f6!important;border-radius:999px;padding:0 18px;outline:0}
+html body .qst-sb{border:0!important;box-shadow:none!important;background:#fff!important;border-radius:999px}
+html body .qst-rl{border:0!important;border-radius:22px}
+/* back buttons: no border, no shadow */
+html body .qst-bk,html body .pw-ic,html body .pw-ic.dk,html body .back,html body .st-c,html body .cr-bk,html body .qfx{border:0!important;border-bottom:0!important;box-shadow:none!important;outline:0!important;background:#efeff2!important;color:#111!important}
+html body .qst-bk:active,html body .pw-ic:active,html body .back:active,html body .st-c:active{transform:scale(.94)!important;box-shadow:none!important}
+/* bigger, crisper nav + header icons */
+html body #bn{height:78px!important}
+html body #bn button{height:64px!important}
+html body #bn button .ic,html body #bn [data-go=videos] .ic,html body #bn [data-go=comics] .ic{width:34px!important;height:34px!important;shape-rendering:geometricPrecision}
+html body #bn button.on{background:#e7e7ec!important}
+html body header svg.ic,html body header .ic{shape-rendering:geometricPrecision}
+html body .qst-bk svg,html body .st-c svg,html body .pw-ic svg{width:24px;height:24px}
+html body svg.ct{shape-rendering:geometricPrecision}
 </style>
 </head>
 <body>
@@ -3924,7 +3963,7 @@ async function news(){
  const card=x=>{const q=x.type!=='ঘোষণা',r=qJoined()[x.id],lf=left(x),id=esc(x.id);
   const act=!q?'':r?`<div class=qst-ok>${T('অংশ নিয়েছেন · ২৪ ঘণ্টা বিজ্ঞাপনমুক্ত','Joined · 24 hours ad-free')}</div>`:`<div class=qst-ar><div class=qst-act><button type=button class=qst-ap data-qap="${id}">${T('অ্যাপ্লাই করুন','Apply')}</button><button type=button class="qst-ap qst-i" data-qi="${id}" aria-label="${T('নিয়ম','Rules')}">${IN}</button></div><div class=qst-cd><input data-qin="${id}" placeholder="${T('পার্টিসিপেন্ট কোড','Participant code')}" autocomplete=off autocapitalize=characters><button type=button class=qst-ap data-qc="${id}">${T('নিশ্চিত','Confirm')}</button></div><p class=qst-er data-qe="${id}"></p>`;
   const su=location.host+location.pathname.replace(/\/$/,'')+'?quest='+x.id;
-  return `<article class="nw qst" data-qid="${id}">${x.img?`<div class=qst-im><img src="${esc(x.img)}"${/^[1-4]\/[1-4]$/.test(x.cr||'')?` style="aspect-ratio:${x.cr};max-height:none"`:''} loading=lazy alt=""></div>`:''}<div class=qst-b><h2>${esc(x.title)}</h2><div class=dt>${dateLabel(x.t)}</div>${q?`<div class=qst-ch>${lf?`<span class=qst-tm>${CK}${lf}</span>`:''}<span class=qst-tm>${PPL}<span class=qst-n>${jt(+x.joins||0)}</span></span></div>`:''}${x.text?`<p class=qst-d data-qd>${lkf(x.text)}</p><button type=button class=qst-mo data-qmo hidden>${T('আরও দেখুন','See more')}</button>`:''}${q&&x.ra&&AVN[x.ra]?`<div class=qst-av><span>${icf('bolt')}</span><b>${T('অংশগ্রহণকারী অবতার: ','Participant avatar: ')}${T(AVN[x.ra][0],AVN[x.ra][1])}</b></div>`:''}${q&&x.reward?`<div class=qst-rw><small>${T('বিজয়ীর পুরস্কার','Winner reward')}</small><b>${esc(x.reward)}</b></div>`:''}${act}<div class=qst-sl><span class=qst-su>${esc(su)}</span><button type=button class=qst-sb data-qsh="${id}">${SH}${T('শেয়ার','Share')}</button></div></div></article>`};
+  return `<article class="nw qst" data-qid="${id}">${x.img?`<div class=qst-im><img src="${esc(x.img)}"${/^[1-4]\/[1-4]$/.test(x.cr||'')?` style="aspect-ratio:${x.cr};max-height:none"`:''} loading=lazy alt=""></div>`:''}<div class=qst-b><h2>${esc(x.title)}</h2><div class=dt>${dateLabel(x.t)}</div>${q?`<div class=qst-ch>${lf?`<span class=qst-tm>${CK}${lf}</span>`:''}<span class=qst-tm>${PPL}<span class=qst-n>${jt(+x.joins||0)}</span></span></div>`:''}${x.text?`<p class=qst-d data-qd>${lkf(x.text)}</p><button type=button class=qst-mo data-qmo hidden>${T('আরও দেখুন','See more')}</button>`:''}${q&&x.ra&&AVN[x.ra]?`<div class=qst-av><span>${icf('bolt')}</span><b>${T('অংশগ্রহণকারী অবতার: ','Participant avatar: ')}${T(AVN[x.ra][0],AVN[x.ra][1])}</b></div>`:''}${q&&x.reward?`<div class=qst-rw><span class=qst-ri>${icf('bolt')}</span><div><small>${T('বিজয়ীর পুরস্কার','Winner reward')}</small><b>${esc(x.reward)}</b></div></div>`:''}${act}<div class=qst-sl><span class=qst-su>${esc(su)}</span><button type=button class=qst-sb data-qsh="${id}">${SH}${T('শেয়ার','Share')}</button></div></div></article>`};
  const TABS=[['art',T('আর্ট কোয়েস্ট','Art Quest'),1],['app',T('ডেইলি কোয়েস্ট','Daily Quests'),1],['other',T('অন্যান্য','Others'),0]];
  const SOON={other:[T('অন্যান্য','Others'),T('আরও নতুন ধরনের কোয়েস্ট — শীঘ্রই আসছে।','More new kinds of quests — coming soon.')]};
  
@@ -3948,7 +3987,7 @@ async function news(){
   const bt=o.querySelector('#adSk');let left=sec;const lab=()=>{bt.textContent=left>0?T(bn(left)+' সেকেন্ড পর স্কিপ করুন','Skip in '+left+'s'):T('স্কিপ করুন','Skip')};lab();
   const iv=setInterval(()=>{if(!document.body.contains(o)){clearInterval(iv);return}left--;lab();if(left<=0){clearInterval(iv);bt.disabled=false}},1000);
   bt.onclick=()=>{if(left>0)return;const d=dqGet();d.ad[x.id]=(d.ad[x.id]||0)+1;LS.set('akDQ',d);o.remove();aToast(T('বিজ্ঞাপন দেখা হয়েছে!','Ad watched!'));draw()}};
- const soon=k=>`<div class=qsn><div class=qsn-t><b>${SOON[k][0]}</b><small>${T('শীঘ্রই','Soon')}</small></div><p>${SOON[k][1]}</p></div>`;
+ const soon=k=>`<div class=qsn><span class=qsn-i>${icf('bolt')}</span><div class=qsn-b><div class=qsn-t><b>${SOON[k][0]}</b><small>${T('শীঘ্রই','Soon')}</small></div><p>${SOON[k][1]}</p></div></div>`;
  const find=id=>n.find(y=>y.id===id)||{};
  const draw=()=>{
   const list_=n.filter(x=>tab==='art'&&(x.qt||'art')==='art');
