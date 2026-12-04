@@ -3140,15 +3140,15 @@ html body .cr .cr-fi input::placeholder,html body .cr .cr-fi textarea::placehold
 html body .cr .cr-bk,html body .cr .cr-cn,html body .cr .cr-ref button,html body .cr .cr-ln{color:#000}
 .cr-pb i,.cr-ck input:checked+i{background:#000}
 html body .stg-page .st-row,html body .stg-page .st-row span{color:#000}
-html body .st-row>.ic{color:#000}
-svg.ct{display:block;flex:none;width:26px;height:26px;color:initial}
-.cr-fi>svg.ct,.cr-dv>svg.ct:first-child{width:30px;height:30px}
-.cr-oi svg.ct{width:24px;height:24px}
-.cr-dzi{background:none!important;box-shadow:none!important;width:56px;height:56px}
-.cr-dzi svg.ct{width:56px;height:56px}
-html body .st-row>svg.ct{width:27px;height:27px;color:initial}
-.st-up .st-upi svg.ct{width:32px;height:32px}
-html body .cr .cr-dl button:has(.cr-oi){padding:8px 18px 8px 9px;gap:10px;font-weight:600}
+
+svg.ct{display:block;flex:none;width:24px;height:24px;color:initial}
+.cr-fi>svg.ct,.cr-dv>svg.ct:first-child{width:24px;height:24px}
+.cr-oi svg.ct{width:20px;height:20px}
+.cr-oi svg.fl{width:18px;height:18px}
+.cr-dl button[data-v=Animation] .cr-oi svg{color:#3DB8FF}
+.cr-dl button[data-v=Comic] .cr-oi svg{color:#FF6B3D}
+html body .st-row>svg.ct{width:24px;height:24px;color:initial}
+html body .cr .cr-dl button:has(.cr-oi){padding:8px 16px 8px 11px;gap:9px;font-weight:600}
 </style>
 </head>
 <body>
@@ -3258,9 +3258,10 @@ mob=c=>`<rect x="6.4" y="2.8" width="11.2" height="18.4" rx="3.4" fill="${c}"/><
 crd=c=>`<rect x="2.6" y="5" width="18.8" height="14" rx="4" fill="${c}"/><rect x="2.6" y="8.8" width="18.8" height="3" fill="${K}"/><rect x="5.4" y="14.4" width="5" height="1.8" rx=".9" fill="${K}"/>`,
 star=c=>`<path d="M12 2.6l2.4 6.2 6.4 2.4-6.4 2.4L12 19.8l-2.4-6.2-6.4-2.4 6.4-2.4z" fill="${c}"/><path d="M19 15.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="${K}"/>`;
 return{
+contact:`<rect x="5" y="2.8" width="15.2" height="18.4" rx="3.6" fill="${B}"/><circle cx="12.8" cy="9.4" r="2.5" fill="${K}"/><path d="M8.6 16.4c.5-2 2.2-3 4.2-3s3.7 1 4.2 3z" fill="${K}"/><rect x="3" y="6.2" width="4.2" height="1.8" rx=".9" fill="${K}"/><rect x="3" y="11.1" width="4.2" height="1.8" rx=".9" fill="${K}"/><rect x="3" y="16" width="4.2" height="1.8" rx=".9" fill="${K}"/>`,
 user:`<circle cx="12" cy="8.4" r="4.6" fill="${Y}"/><circle cx="10.2" cy="8.2" r=".85" fill="${K}"/><circle cx="13.8" cy="8.2" r=".85" fill="${K}"/><path d="M3.8 20.4c0-4.4 3.6-6.6 8.2-6.6s8.2 2.2 8.2 6.6c0 .6-.5 1-1 1H4.8c-.5 0-1-.4-1-1z" fill="${B}"/>`,
 mail:`<rect x="2.6" y="5" width="18.8" height="14" rx="4" fill="${Y}"/><path d="M5.4 8.6l6.6 5 6.6-5" fill="none" stroke="${K}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
-phone:`<g transform="translate(2.6 2.6) scale(.78)"><path fill="${P}" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g><path d="M15.5 4.4a5 5 0 014.1 4.1M15.2 7.4a2.2 2.2 0 011.9 1.9" fill="none" stroke="${K}" stroke-width="1.8" stroke-linecap="round"/>`,
+phone:`<g transform="translate(2.6 2.6) scale(.78)"><path fill="${B}" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g><path d="M15.5 4.4a5 5 0 014.1 4.1M15.2 7.4a2.2 2.2 0 011.9 1.9" fill="none" stroke="${K}" stroke-width="1.8" stroke-linecap="round"/>`,
 pen:`<path d="M3.6 20.4l1.2-4.6L16.6 4a2.2 2.2 0 013.1 0l.3.3a2.2 2.2 0 010 3.1L8.2 19.2z" fill="${O}"/><path d="M3.6 20.4l1.2-4.6 3.4 3.4z" fill="${K}"/><path d="M14.6 6l3.4 3.4" stroke="${Y}" stroke-width="2.4"/>`,
 link:`<path d="M10.2 13.8a3.6 3.6 0 005.1 0l3-3a3.6 3.6 0 00-5.1-5.1l-.9.9M13.8 10.2a3.6 3.6 0 00-5.1 0l-3 3a3.6 3.6 0 005.1 5.1l.9-.9" fill="none" stroke="${B}" stroke-width="3.4" stroke-linecap="round"/><circle cx="12" cy="12" r="1.2" fill="${K}"/>`,
 wallet:`<rect x="2.8" y="6.2" width="18.4" height="13.6" rx="4" fill="${O}"/><rect x="12.6" y="10.6" width="8.6" height="4.6" rx="2.3" fill="${K}"/><circle cx="15.4" cy="12.9" r="1" fill="${Y}"/>`,
@@ -3478,29 +3479,29 @@ async function settings(){
   ${pfRow()}
   <div class=st-g>
    <div class=st-row id=stLangW>${ic('globe')}<span>${T('ভাষা','Language')}</span><button type=button id=stLang class=lg-v>${en?'English':'বাংলা'}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class=lg-m><button type=button data-l=bn class="${en?'':'on'}">বাংলা<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type=button data-l=en class="${en?'on':''}">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>
-   <button type=button class=st-up data-go=premium><span class=st-upi>${ctile('spark')}</span><span class=st-upt><b>Akano Plus</b><small>${isPrem()?(dl()<=5?T(bn(dl())+' দিন বাকি · নবায়ন করুন',dl()+' days left · renew'):T('সক্রিয় · ধন্যবাদ!','Active · thank you!')):T('বিজ্ঞাপনমুক্ত · সব পেইড অ্যানিমেশন ও কমিকস','Ad-free · all paid animation & comics')}</small></span><span class=st-upb><i><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 19V6M6 11l6-6 6 6"/></svg></i>${isPrem()?(dl()<=5?T('নবায়ন','Renew'):T('দেখুন','View')):T('আপগ্রেড','Upgrade')}</span></button>
-   ${row('ct:bookmark','Saved','saved')}
+   <button type=button class=st-up data-go=premium><span class=st-upi>${ic('spark')}</span><span class=st-upt><b>Akano Plus</b><small>${isPrem()?(dl()<=5?T(bn(dl())+' দিন বাকি · নবায়ন করুন',dl()+' days left · renew'):T('সক্রিয় · ধন্যবাদ!','Active · thank you!')):T('বিজ্ঞাপনমুক্ত · সব পেইড অ্যানিমেশন ও কমিকস','Ad-free · all paid animation & comics')}</small></span><span class=st-upb><i><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 19V6M6 11l6-6 6 6"/></svg></i>${isPrem()?(dl()<=5?T('নবায়ন','Renew'):T('দেখুন','View')):T('আপগ্রেড','Upgrade')}</span></button>
+   ${row('savedi','Saved','saved')}
    
-   ${row('ct:flame',T('আমার ব্যাজ','My Badges'),'badges')}
+   ${row('flame',T('আমার ব্যাজ','My Badges'),'badges')}
    
    <button class="st-row" id=stDs type=button>${ic('dl')}<span>${T('ডেটা সেভার','Data saver')}</span><i class="st-sw${DS()?' on':''}" role=switch aria-checked="${DS()}"></i></button>
    <button class="st-row" id=stAp type=button>${ic('tri')}<span>${T('অটোপ্লে — পরের পর্ব নিজে চলবে','Autoplay next episode')}</span><i class="st-sw${AP()?' on':''}" role=switch aria-checked="${AP()}"></i></button>
   </div>
   <div class=st-g>
-   ${row('ct:robot','Fragiks','faq')}
+   ${row('fragiks','Fragiks','faq')}
    ${row('ct:heart',T('আমাদের সাপোর্ট করুন','Support us'),'support')}
-   ${row('ct:creator',T('ক্রিয়েটর হোন','Be a creator'),'submit')}
+   ${row('creator',T('ক্রিয়েটর হোন','Be a creator'),'submit')}
   </div>
   <div class=st-g>
-   ${lnk(ctile('fb'),T('ফেসবুক পেজ','Facebook Page'),'https://www.facebook.com/share/1Dakj9PjWA/')}
-   ${lnk(ctile('fb'),T('ফেসবুক গ্রুপ','Facebook Group'),FBG)}
-   ${lnk(ctile('mail'),T('ইমেইল','Email'),'mailto:help.akano@gmail.com')}
+   ${lnk(FBX,T('ফেসবুক পেজ','Facebook Page'),'https://www.facebook.com/share/1Dakj9PjWA/')}
+   ${lnk(FBX,T('ফেসবুক গ্রুপ','Facebook Group'),FBG)}
+   ${lnk(ic('mail'),T('ইমেইল','Email'),'mailto:help.akano@gmail.com')}
   </div>
   <div class=st-g>
    ${pwaBtn()?(pwaInst()?`<button class=st-row id=pwaO type=button>${ic('arrow')}<span>Open in the app</span>${ic('chev')}</button>`:`<button class=st-row id=pwaI type=button>${ic('dl')}<span>${T('অ্যাপ ইনস্টল করুন','Install app')}</span>${ic('chev')}</button>`):''}
   </div>
   <div class=st-g>
-   ${row('ct:help',T('Akano সম্পর্কে','About Akano'),'about')}
+   ${row('help',T('Akano সম্পর্কে','About Akano'),'about')}
   </div>
  </div>`;
  $('#stLangW').onclick=e=>{const o=e.target.closest('[data-l]');if(o){setLanguage(o.dataset.l);return}if(e.target.closest('#stLang'))$('#stLangW').classList.toggle('open')};if(!window.__lgDoc){window.__lgDoc=1;document.addEventListener('click',e=>{const w=document.getElementById('stLangW');if(w&&!w.contains(e.target))w.classList.remove('open')})};
@@ -3620,12 +3621,12 @@ const crSv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const CHK=crSv('<path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="2.6"/>');
 const CRP={folder:'<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/>',phone:'<path d="M6.6 3.5h2.7l1.4 4-1.8 1.3a11 11 0 005.3 5.3l1.3-1.8 4 1.4v2.7a2.2 2.2 0 01-2.4 2.2A15.5 15.5 0 014.4 5.9 2.2 2.2 0 016.6 3.5z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 010 3.6h-3a1.8 1.8 0 000 3.6h4"/>',film:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>',book:'<path d="M4 5.5q4-1.5 8 1 4-2.5 8-1V19q-4-1.5-8 1-4-2.5-8-1z"/><path d="M12 6.5V20"/>',dots:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',card:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>'};
 const CRK={cat:'folder',model:'coin',method:'wallet',reg:'globe',amt:'coin'};
-const CRM={name:'user',email:'mail',wa:'phone',title:'pen',link:'link',acct:'wallet',amt2:'coin',desc:'pen'};
-const CRO={Animation:'film',Comic:'book',Other:'dots',earn:'coin',free:'heart',bKash:'bkash',Nagad:'nagad',Rocket:'rocket',Bank:'bank',PayPal:'paypal',Wise:'wise',BD:'globe',INT:'globe'};
-const crIn=(k,l,d,a='')=>`<div class=cr-f><div class=cr-fi>${ctile(CRM[k]||'pen')}<div><label>${l}</label><input data-k=${k} value="${esc(d[k]||'')}" placeholder="${T('লিখুন','Type here')}" spellcheck=false autocapitalize=off ${a}></div></div></div>`;
-const crTa=(k,l,d)=>`<div class=cr-f><div class=cr-fi>${ctile('pen')}<div><label>${l}</label><textarea data-k=${k} rows=3 maxlength=600 placeholder="${T('লিখুন','Type here')}">${esc(d[k]||'')}</textarea></div></div></div>`;
-const crDD=(k,l,o,d)=>`<div class=cr-f><div class=cr-dd data-dd=${k}><button type=button class="cr-dv${d[k]?'':' ph'}">${ctile(CRK[k]||'coin')}<span class=cr-dvt><small>${l}</small><b>${d[k]?esc((o.find(x=>x[0]===d[k])||['',d[k]])[1]):T('বাছাই করুন','Select')}</b></span>${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-dl>${o.map(x=>`<button type=button data-v="${esc(x[0])}" class="${d[k]===x[0]?'on':''}">${CRO[x[0]]?`<i class=cr-oi>${ctile(CRO[x[0]])}</i>`:''}<span>${esc(x[1])}</span>${CHK}</button>`).join('')}</div></div></div>`;
-const crDz=d=>`<div class=cr-dz><span class=cr-dzi>${ctile('link')}</span><b>${T('আপনার কাজের লিংক দিন','Paste the link to your work')}</b><small>${T('Google Drive, Vimeo, YouTube ইত্যাদি','Google Drive, Vimeo, YouTube, etc.')}</small><div class=cr-fi>${ctile('link')}<div><input data-k=link type=url inputmode=url maxlength=300 value="${esc(d.link||'')}" placeholder="https://"></div></div></div>`;
+const CRM={name:'contact',email:'mail',wa:'phone'};
+const CRO={Other:'dots',earn:'coin',free:'heart',bKash:'bkash',Nagad:'nagad',Rocket:'rocket',Bank:'bank',PayPal:'paypal',Wise:'wise',BD:'globe',INT:'globe'};
+const crIn=(k,l,d,a='')=>`<div class=cr-f><div class=cr-fi>${CRM[k]?ctile(CRM[k]):''}<div><label>${l}</label><input data-k=${k} value="${esc(d[k]||'')}" placeholder="${T('লিখুন','Type here')}" spellcheck=false autocapitalize=off ${a}></div></div></div>`;
+const crTa=(k,l,d)=>`<div class=cr-f><div class=cr-fi><div><label>${l}</label><textarea data-k=${k} rows=3 maxlength=600 placeholder="${T('লিখুন','Type here')}">${esc(d[k]||'')}</textarea></div></div></div>`;
+const crDD=(k,l,o,d)=>`<div class=cr-f><div class=cr-dd data-dd=${k}><button type=button class="cr-dv${d[k]?'':' ph'}">${ctile(CRK[k]||'coin')}<span class=cr-dvt><small>${l}</small><b>${d[k]?esc((o.find(x=>x[0]===d[k])||['',d[k]])[1]):T('বাছাই করুন','Select')}</b></span>${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-dl>${o.map(x=>`<button type=button data-v="${esc(x[0])}" class="${d[k]===x[0]?'on':''}">${x[0]==='Comic'?`<i class=cr-oi>${icf('panels')}</i>`:x[0]==='Animation'?`<i class=cr-oi>${icf('play')}</i>`:CRO[x[0]]?`<i class=cr-oi>${ctile(CRO[x[0]])}</i>`:''}<span>${esc(x[1])}</span>${CHK}</button>`).join('')}</div></div></div>`;
+const crDz=d=>`<div class=cr-dz><b>${T('আপনার কাজের লিংক দিন','Paste the link to your work')}</b><small>${T('Google Drive, Vimeo, YouTube ইত্যাদি','Google Drive, Vimeo, YouTube, etc.')}</small><div class=cr-fi><div><input data-k=link type=url inputmode=url maxlength=300 value="${esc(d.link||'')}" placeholder="https://"></div></div></div>`;
 const crAc=(t,b)=>`<div class=cr-ac><button type=button class=cr-ah data-ac>${t}${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-ab><div>${b}</div></div></div>`;
 const crCk=(k,t,d)=>`<label class=cr-ck><input type=checkbox data-ck=${k}${d[k]?' checked':''}><i>${CHK}</i><span>${t}</span></label>`;
 function crView(o){
@@ -3640,7 +3641,7 @@ function crView(o){
    if(e.target.closest('[data-bk]')){rd();if(fin||i===0)go(o.exit||'home');else{i--;draw()}return}
    const ac=e.target.closest('[data-ac]');if(ac){ac.parentNode.classList.toggle('open');return}
    const dv=e.target.closest('.cr-dv');if(dv){const dd=dv.parentNode,was=dd.classList.contains('open');cr.querySelectorAll('.cr-dd.open').forEach(x=>x.classList.remove('open'));if(!was)dd.classList.add('open');return}
-   const ob=e.target.closest('.cr-dl button');if(ob){const dd=ob.closest('.cr-dd'),k=dd.dataset.dd;rd();d[k]=ob.dataset.v;dd.querySelector('.cr-dv b').textContent=ob.querySelector('span').textContent;dd.querySelector('.cr-dv').classList.remove('ph');{const ni=ob.querySelector('.cr-oi svg'),fi=dd.querySelector('.cr-dv>svg.ct');if(ni&&fi)fi.outerHTML=ni.outerHTML}dd.querySelectorAll('.cr-dl button').forEach(x=>x.classList.toggle('on',x===ob));dd.classList.remove('open');const s2=o.steps[i];if(s2.chg)s2.chg(cr,d,k,()=>{draw()});return}
+   const ob=e.target.closest('.cr-dl button');if(ob){const dd=ob.closest('.cr-dd'),k=dd.dataset.dd;rd();d[k]=ob.dataset.v;dd.querySelector('.cr-dv b').textContent=ob.querySelector('span').textContent;dd.querySelector('.cr-dv').classList.remove('ph');dd.querySelectorAll('.cr-dl button').forEach(x=>x.classList.toggle('on',x===ob));dd.classList.remove('open');const s2=o.steps[i];if(s2.chg)s2.chg(cr,d,k,()=>{draw()});return}
    const cb=e.target.closest('[data-copy]');if(cb){try{await navigator.clipboard.writeText(d[cb.dataset.copy]||'');const t0=cb.textContent;cb.textContent=T('কপি হয়েছে','Copied');setTimeout(()=>{cb.textContent=t0},1500)}catch{}return}
    if(e.target.closest('#crg')){const g=$('#crg');rd();const er=o.steps[i].ok(d),m=$('#cre');if(er){m.textContent=er;return}m.textContent='';
     if(i<n-1){i++;draw();return}
