@@ -3346,6 +3346,22 @@ html body .sl-pay{display:flex;align-items:center;justify-content:center;gap:8px
 html body .sl-pay svg.ct{width:24px;height:24px}
 html body .sl-er{color:#d33;font-size:13.5px;min-height:18px;margin:8px 0 0}
 html body .vc .vpg{background:#e10600!important;height:3px!important}
+
+/* ===== Super Coins ===== */
+html body .rd-sl{left:auto;right:16px;transform:none;width:54px;height:54px;padding:0;justify-content:center;gap:0}
+html body .rd-sl svg.ct{width:32px;height:32px}
+html body #vsl svg{width:26px;height:26px}
+html body .vc .mt2 .vact[data-vsc]{order:3}
+html body .vc .mt2 .vact[data-vsc] svg.ct{width:20px;height:20px}
+html body #slo{position:fixed;inset:0;z-index:4000;background:#fff;overflow:auto}
+html body #slo .cr{min-height:100%}
+html body .sl-who{background:#f4f4f6;border-radius:20px;padding:12px 16px;margin:0 0 12px}
+html body .sl-who b{display:block;font-size:15.5px;color:#111}
+html body .sl-who small{display:block;color:#888;font-size:13px;margin-top:1px}
+html body .sl-who span{display:block;color:#666;font-size:13.5px;margin-top:4px}
+html body .sl-pay{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;margin:4px 0 6px;border-radius:999px;background:#FFF0C2;color:#111;font-weight:700;text-decoration:none}
+html body .sl-pay svg.ct{width:24px;height:24px}
+html body .sl-note{margin:0 4px 10px;color:#888;font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -3457,6 +3473,7 @@ chat:`<circle cx="12" cy="11.2" r="8.8" fill="${LG}"/><path d="M5.6 17.2L3.8 21.
 gift:`<rect x="3.6" y="10.4" width="16.8" height="10.2" rx="2.8" fill="${LP}"/><rect x="2.8" y="7" width="18.4" height="4.8" rx="2.2" fill="#FF8FCB"/><rect x="10.7" y="7" width="2.6" height="13.6" fill="${LY}"/><path d="M12 7c-.8-2.8-4.3-3.5-4.6-1.5-.2 1.6 2.4 1.5 4.6 1.5zM12 7c.8-2.8 4.3-3.5 4.6-1.5.2 1.6-2.4 1.5-4.6 1.5z" fill="${LY}"/>`,
 check:`<circle cx="12" cy="12" r="9.4" fill="${LG}"/><path d="M7.6 12.4l3.1 3.1 5.8-6.6" fill="none" stroke="${DG}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
 calendar:`<rect x="3" y="5" width="18" height="16" rx="3.6" fill="${LY}"/><path d="M3 8.6A3.6 3.6 0 016.6 5h10.8A3.6 3.6 0 0121 8.6v1.2H3z" fill="${DY}"/><rect x="7.2" y="2.8" width="2.2" height="4.2" rx="1.1" fill="${DY}"/><rect x="14.6" y="2.8" width="2.2" height="4.2" rx="1.1" fill="${DY}"/>`,
+supercoin:`<path d="M3.6 14.6v3.2c0 2 3.8 3.6 8.4 3.6s8.4-1.6 8.4-3.6v-3.2z" fill="${DY}"/><path d="M3.6 9.6v3.2c0 2 3.8 3.6 8.4 3.6s8.4-1.6 8.4-3.6V9.6z" fill="#F2A81C"/><ellipse cx="12" cy="14.6" rx="8.4" ry="3.6" fill="#FFC93E"/><ellipse cx="12" cy="9.6" rx="8.4" ry="3.6" fill="${DY}"/><ellipse cx="12" cy="8.6" rx="8.4" ry="3.6" fill="${LY}"/><path d="M12 6.6v4" stroke="${DY}" stroke-width="1.6" stroke-linecap="round"/><path d="M5.8 15.8c.6.9 2.6 1.6 6.2 1.6s5.6-.7 6.2-1.6" fill="none" stroke="#E0900F" stroke-width="1.1" stroke-linecap="round"/>`,
 superlove:`<path d="M11.6 20.2S2.6 14.8 2.6 8.8A4.6 4.6 0 0111.6 7a4.6 4.6 0 019 1.8c0 6-9 11.4-9 11.4z" fill="#FF8FCB"/><circle cx="17.4" cy="17.4" r="5.2" fill="${LY}"/><circle cx="17.4" cy="17.4" r="3.2" fill="none" stroke="${DY}" stroke-width="1.4"/><path d="M17.4 15.4v4" stroke="${DY}" stroke-width="1.4" stroke-linecap="round"/>`,
 pig:`<path d="M3.8 12.6q-2 .1-1.6 2.2" fill="none" stroke="${DG}" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="11.6" cy="13.2" rx="8" ry="6.4" fill="${LG}"/><path d="M8.6 8.4l1.2-3.6 3.2 2.4z" fill="${DG}"/><rect x="17.2" y="10.6" width="5.2" height="5" rx="2.4" fill="${LG}"/><circle cx="19.2" cy="13.1" r=".8" fill="${DG}"/><circle cx="21" cy="13.1" r=".8" fill="${DG}"/><circle cx="15.2" cy="11" r="1" fill="${DG}"/><rect x="9" y="9" width="5" height="1.5" rx=".75" fill="${DG}"/><rect x="6.6" y="17.8" width="2.8" height="3" rx="1.2" fill="${DG}"/><rect x="13.8" y="17.8" width="2.8" height="3" rx="1.2" fill="${DG}"/>`,
 bookmark:`<path d="M6.6 3.2h10.8a1.9 1.9 0 011.9 1.9v15.2a.6.6 0 01-.95.5L12 16.5l-6.35 4.3a.6.6 0 01-.95-.5V5.1a1.9 1.9 0 011.9-1.9z" fill="#FF7A45"/><path d="M8.6 7.4h6.8" stroke="#FFD2BD" stroke-width="1.8" stroke-linecap="round"/>`,
@@ -3835,13 +3852,13 @@ function crView(o){
  const rd=()=>{document.querySelectorAll('#cr [data-k]').forEach(e=>{d[e.dataset.k]=(e.value||'').trim()});document.querySelectorAll('#cr [data-ck]').forEach(e=>{d[e.dataset.ck]=e.checked})};
  const AW=crSv('<path d="M19 12H5M11 6l-6 6 6 6"/>'),AR=crSv('<path d="M5 12h14M13 6l6 6-6 6"/>');
  const draw=()=>{const st=o.steps[i],pc=Math.round((i+1)/n*100);
-  $('#app').innerHTML=`<div class=cr id=cr><div class=cr-card><div class=cr-bar><button type=button class=cr-bk data-bk aria-label="${T('ফিরে যান','Back')}">${AW}</button><span>${fin?o.dt:st.t}</span></div>${fin?`<div class=cr-bd>${o.done(d)}</div>`:`<div class=cr-bd>${st.h(d)}</div><div class=cr-ft><p class=cr-er id=cre></p><button type=button class=cr-go id=crg>${i===n-1?o.last:T('পরবর্তী','Next')}</button><button type=button class=cr-cn data-x>${T('বাতিল','Cancel')}</button></div>`}</div></div>`;
+  (o.host||$('#app')).innerHTML=`<div class=cr id=cr><div class=cr-card><div class=cr-bar><button type=button class=cr-bk data-bk aria-label="${T('ফিরে যান','Back')}">${AW}</button><span>${fin?o.dt:st.t}</span></div>${fin?`<div class=cr-bd>${o.done(d)}</div>`:`<div class=cr-bd>${st.h(d)}</div><div class=cr-ft><p class=cr-er id=cre></p><button type=button class=cr-go id=crg>${i===n-1?o.last:T('পরবর্তী','Next')}</button><button type=button class=cr-cn data-x>${T('বাতিল','Cancel')}</button></div>`}</div></div>`;
   const cr=$('#cr');cr.scrollTop=0;cr.scrollLeft=0;cr.addEventListener('scroll',()=>{if(cr.scrollLeft)cr.scrollLeft=0});
   cr.onchange=async e=>{const fi=e.target.closest('[data-file]');if(fi&&o.file)await o.file(fi,cr,d)};
   cr.onclick=async e=>{
    const shb=e.target.closest('[data-share]');if(shb&&o.share){o.share(d);return}
-   if(e.target.closest('[data-x]')){go(o.exit||'home');return}
-   if(e.target.closest('[data-bk]')){rd();if(fin||i===0)go(o.exit||'home');else{i--;draw()}return}
+   if(e.target.closest('[data-x]')){o.onx?o.onx():go(o.exit||'home');return}
+   if(e.target.closest('[data-bk]')){rd();if(fin||i===0){o.onx?o.onx():go(o.exit||'home')}else{i--;draw()}return}
    const ac=e.target.closest('[data-ac]');if(ac){ac.parentNode.classList.toggle('open');return}
    const dv=e.target.closest('.cr-dv');if(dv){const dd=dv.parentNode,was=dd.classList.contains('open');cr.querySelectorAll('.cr-dd.open').forEach(x=>x.classList.remove('open'));if(!was)dd.classList.add('open');return}
    const ob=e.target.closest('.cr-dl button');if(ob){const dd=ob.closest('.cr-dd'),k=dd.dataset.dd;rd();d[k]=ob.dataset.v;dd.querySelector('.cr-dv b').textContent=ob.querySelector('span').textContent;dd.querySelector('.cr-dv').classList.remove('ph');dd.querySelectorAll('.cr-dl button').forEach(x=>x.classList.toggle('on',x===ob));dd.classList.remove('open');const s2=o.steps[i];if(s2.chg)s2.chg(cr,d,k,()=>{draw()});return}
@@ -3860,35 +3877,30 @@ const akName=()=>akPfName()||akCt().name||'';
 const crImg=(f,mx=1280)=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const r=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
 function superLove(o){
  const bd=(()=>{try{return /Dhaka/i.test(Intl.DateTimeFormat().resolvedOptions().timeZone)||/-BD$/i.test(navigator.language||'')}catch{return true}})();
- let rg='';try{rg=localStorage.akPreReg||''}catch{}rg=rg||(bd?'BD':'INT');
- const P=rg==='BD'?{cur:'BDT',sym:'৳',a:[20,50,100,200],m:['bKash','Nagad','Rocket','Bank','Other']}:{cur:'USD',sym:'$',a:[1,3,5,10],m:['PayPal','Wise','Bank','Other']};
- const ct=akCt(),st={a:'',m:''},em='help.akano@gmail.com';
+ let rg='';try{rg=localStorage.akPreReg||''}catch{}
+ const ct=akCt(),d={name:akName(),email:ct.email||'',wa:ct.wa||'',reg:rg||(bd?'BD':'INT'),amt:'',amt2:'',method:'',trx:''},em='help.akano@gmail.com';
+ const P=()=>d.reg==='BD'?{cur:'BDT',sym:'৳',a:[20,50,100,200,500],m:[['bKash','বিকাশ'],['Nagad','নগদ'],['Rocket','রকেট'],['Bank','ব্যাংক'],['Other','অন্যান্য']]}:{cur:'USD',sym:'$',a:[1,3,5,10],m:[['PayPal','PayPal'],['Wise','Wise'],['Bank','Bank'],['Other','Other']]};
  const lk=m=>m==='bKash'?o.bk:m==='Nagad'?o.ng:'';
- const ov=qFloat(`<div class=sl><div class=sl-hd>${ctile('superlove')}<div><h2>Super Love</h2><p>${T('আপনার প্রিয় ক্রিয়েটরকে সাপোর্ট করুন','Support your favorite creator')}</p></div></div>
- <div class=sl-who><b>${esc(o.title||'')}</b>${o.by?`<small>${esc(o.by)}</small>`:''}</div>
- <div class=sl-l>${T('পরিমাণ','Amount')} (${P.cur})</div><div class=sl-ch id=sla>${P.a.map(a=>`<button type=button data-a="${a}">${P.sym}${a}</button>`).join('')}<button type=button data-a=x>${T('অন্য','Other')}</button></div>
- <div id=slx hidden>${crW('coin',`<input id=slc type=number min=1 inputmode=decimal placeholder="${T('পরিমাণ লিখুন','Enter amount')}">`)}</div>
- <div class=sl-l>${T('পেমেন্টের মাধ্যম','Payment method')}</div><div class=sl-ch id=slm>${P.m.map(m=>`<button type=button data-m="${m}">${m}</button>`).join('')}</div>
- <div id=slp class=sl-p></div>
- ${crW('contact',`<input id=sln placeholder="${T('আপনার নাম','Your name')}" maxlength=60 value="${esc(akName())}">`)}${crW('mail',`<input id=sle type=email placeholder=Gmail maxlength=120 value="${esc(ct.email||'')}">`)}${crW('phone',`<input id=slw type=tel placeholder="${T('হোয়াটসঅ্যাপ নম্বর','WhatsApp number')}" maxlength=30 value="${esc(ct.wa||'')}">`)}
- <div id=slt hidden>${crW('coin',`<input id=slr placeholder="${T('ট্রানজেকশন আইডি (পেমেন্টের পর)','Transaction ID (after payment)')}" maxlength=60>`)}</div>
- <p class=sl-er id=sler></p><button type=button class=qbtn id=slg>${T('Super Love পাঠান','Send Super Love')}</button></div>`);
- const q=s=>ov.querySelector(s),pay=()=>{const m=st.m,l=lk(m),p=q('#slp'),t=q('#slt');if(!m){p.innerHTML='';t.hidden=true;return}
-  if(l){p.innerHTML=`<a class=sl-pay href="${esc(l)}" target=_blank rel=noopener>${ctile('superlove')}${T(m+'-এ পেমেন্ট করুন','Pay with '+m)}</a><small>${T('পেমেন্ট করে ফিরে এসে ট্রানজেকশন আইডি দিন।','After paying, come back and enter the transaction ID.')}</small>`;t.hidden=false}
-  else{p.innerHTML=`<small>${T('জমা দিলে আমরা Gmail-এ পেমেন্টের তথ্য পাঠাব। আপনি ট্রানজেকশন আইডিও আগে দিতে পারেন।','After you submit we will send payment details on Gmail. You can also add the transaction ID now.')}</small>`;t.hidden=false}};
- ov.addEventListener('click',e=>{const a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]');
-  if(a){st.a=a.dataset.a;q('#sla').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===a));q('#slx').hidden=st.a!=='x'}
-  if(m){st.m=m.dataset.m;q('#slm').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===m));pay()}});
- q('#slg').onclick=async()=>{const er=q('#sler'),g=q('#slg'),nm=q('#sln').value.trim().replace(/\s+/g,' '),mail=q('#sle').value.trim().toLowerCase(),wa=q('#slw').value.trim(),amt=+(st.a==='x'?q('#slc').value:st.a);
-  const bad=!(amt>=1)?T('পরিমাণ বাছাই করুন।','Choose an amount.'):!st.m?T('পেমেন্টের মাধ্যম বাছাই করুন।','Choose a payment method.'):nm.length<2?T('নাম লিখুন।','Enter your name.'):!/^\S+@\S+\.\S+$/.test(mail)?T('সঠিক Gmail দিন।','Enter a valid Gmail.'):wa.replace(/\D/g,'').length<7?T('সঠিক নম্বর দিন।','Enter a valid number.'):'';
-  if(bad){er.textContent=bad;return}
-  try{if(Date.now()-(+localStorage.akSlT||0)<6e4){er.textContent=T('একটু পরে আবার চেষ্টা করুন।','Please wait a moment and try again.');return}}catch{}
-  g.disabled=true;er.textContent='';
-  const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='SL'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>al[x%32]).join(''),tag='[SuperLove '+o.k+':'+o.id+' '+(o.by||'')+'] ';
-  try{await setDoc(doc(db,'subapps',r),{name:nm.slice(0,60),email:mail.slice(0,120),phone:wa.slice(0,30),whatsapp:wa.slice(0,30),cur:P.cur,amount:Math.round(amt*100)/100,method:st.m.slice(0,20),trx:(tag+q('#slr').value.trim()).slice(0,100),ref:r,status:'pending',t:Date.now(),days:0});
-   akCtSave({email:mail,wa,...(akPfName()?{}:{name:nm})});try{localStorage.akSlT=Date.now()}catch{}
-   q('.sl').innerHTML=`<div class=sl-hd>${ctile('superlove')}<div><h2>${T('ধন্যবাদ!','Thank you!')}</h2><p>${T('আপনার Super Love জমা হয়েছে।','Your Super Love was submitted.')}</p></div></div><div class=cr-ref><b>${esc(r)}</b></div><a class=qbtn href="mailto:${em}?subject=${encodeURIComponent('Super Love '+r)}&body=${encodeURIComponent('Reference: '+r)}">${T('Gmail-এ যোগাযোগ করুন','Contact us on Gmail')}</a>`}
-  catch(e){g.disabled=false;er.textContent=e&&e.code==='permission-denied'?T('সার্ভারের অনুমতি নেই।','Permission denied.'):T('সংযোগে সমস্যা, আবার চেষ্টা করুন','Connection problem, please try again')}}}
+ const host=document.createElement('div');host.id='slo';document.body.appendChild(host);
+ crView({d,host,onx:()=>host.remove(),name:'Super Coins',dt:T('ধন্যবাদ','Thank you'),last:T('Super Coins পাঠান','Send Super Coins'),
+  steps:[{t:'Super Coins',
+   h:d=>{const p=P(),l=lk(d.method);return `<div class=sl-who><b>${esc(o.title||'')}</b>${o.by?`<small>${esc(o.by)}</small>`:''}<span>${T('আপনার প্রিয় ক্রিয়েটরকে সাপোর্ট করুন','Support your favorite creator')}</span></div>`
+    +crDD('reg',T('অঞ্চল','Region'),[['BD',T('বাংলাদেশ','Bangladesh')],['INT',T('আন্তর্জাতিক','International')]],d)
+    +crDD('amt',T('পরিমাণ','Amount')+' ('+p.cur+')',[...p.a.map(a=>[String(a),p.sym+a]),['x',T('অন্য পরিমাণ','Other amount')]],d)
+    +`<div class="cr-rv${d.amt==='x'?' on':''}" id=rv1>${crIn('amt2',T('পরিমাণ লিখুন','Enter amount'),d,'type=number min=1 inputmode=decimal','supercoin')}</div>`
+    +crDD('method',T('পেমেন্টের মাধ্যম','Payment method'),p.m,d)
+    +(l?`<a class=sl-pay href="${esc(l)}" target=_blank rel=noopener>${ctile('supercoin')}${T(d.method+'-এ পেমেন্ট করুন','Pay with '+d.method)}</a><p class=sl-note>${T('পেমেন্টের পর ফিরে এসে ট্রানজেকশন আইডি দিন।','After paying, come back and enter the transaction ID.')}</p>`:d.method?`<p class=sl-note>${T('জমা দিলে আমরা Gmail-এ পেমেন্টের তথ্য পাঠাব।','After you submit we will send payment details on Gmail.')}</p>`:'')
+    +crIn('trx',T('ট্রানজেকশন আইডি (ঐচ্ছিক)','Transaction ID (optional)'),d,'maxlength=60 autocomplete=off','wallet')
+    +crIn('name',T('আপনার নাম','Your name'),d,'maxlength=60 autocomplete=name')+crIn('email','Gmail',d,'type=email maxlength=120 autocomplete=email inputmode=email')+crIn('wa',T('হোয়াটসঅ্যাপ নম্বর','WhatsApp number'),d,'type=tel inputmode=tel maxlength=30 autocomplete=tel')},
+   chg:(cr,d,k,re)=>{if(k==='reg'){try{localStorage.akPreReg=d.reg}catch{}d.amt='';d.amt2='';d.method='';re();return}if(k==='method'){re();return}if(k==='amt')cr.querySelector('#rv1').classList.toggle('on',d.amt==='x')},
+   ok:d=>{const a=+(d.amt==='x'?d.amt2:d.amt);return !(a>=1)?T('পরিমাণ বাছাই করুন।','Choose an amount.'):!d.method?T('পেমেন্টের মাধ্যম বাছাই করুন।','Choose a payment method.'):d.name.length<2?T('নাম লিখুন।','Enter your name.'):!/^\S+@\S+\.\S+$/.test(d.email)?T('সঠিক Gmail দিন।','Enter a valid Gmail.'):d.wa.replace(/\D/g,'').length<7?T('সঠিক নম্বর দিন।','Enter a valid number.'):''}}],
+  finish:async d=>{const p=P(),amt=+(d.amt==='x'?d.amt2:d.amt);
+   try{if(Date.now()-(+localStorage.akSlT||0)<6e4)return T('একটু পরে আবার চেষ্টা করুন।','Please wait a moment and try again.')}catch{}
+   const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='SL'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>al[x%32]).join(''),tag='[SuperLove '+o.k+':'+o.id+' '+(o.by||'').replace(/[\]\n]/g,' ')+'] ';
+   try{await setDoc(doc(db,'subapps',r),{name:d.name.slice(0,60),email:d.email.toLowerCase().slice(0,120),phone:d.wa.slice(0,30),whatsapp:d.wa.slice(0,30),cur:p.cur,amount:Math.round(amt*100)/100,method:String(d.method).slice(0,20),trx:(tag+String(d.trx||'').trim()).slice(0,100),ref:r,status:'pending',t:Date.now(),days:0});
+    d.ref=r;akCtSave({email:d.email,wa:d.wa,...(akPfName()?{}:{name:d.name})});try{localStorage.akSlT=Date.now()}catch{}return''}
+   catch(er){return er&&er.code==='permission-denied'?T('সার্ভারের অনুমতি নেই।','Permission denied.'):T('সংযোগে সমস্যা, আবার চেষ্টা করুন','Connection problem, please try again')}},
+  done:d=>`<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Super Coins '+d.ref)}&body=${encodeURIComponent('Reference: '+d.ref)}">${T('Gmail-এ যোগাযোগ করুন','Contact us on Gmail')}</a>`})}
 function viewSupport(){
  const bd=(()=>{try{return /Dhaka/i.test(Intl.DateTimeFormat().resolvedOptions().timeZone)||/-BD$/i.test(navigator.language||'')}catch{return true}})();
  let reg0='';try{reg0=localStorage.akPreReg||''}catch{}
@@ -4322,7 +4334,7 @@ const kf=n=>{n=+n||0;if(n<1000)return bn(n);const f=(v,s)=>bn((Math.floor(v*10)/
 const ordCmp=(a,b)=>{const x=+a.ord||0,y=+b.ord||0;if(x&&y)return x-y;if(x)return -1;if(y)return 1;return 0};
 let VDC={};try{VDC=JSON.parse(localStorage.akVD||'{}')||{}}catch{}
 const vDurOf=x=>x.dur||VDC[x.id]||0;const YDM=new Map();
-const vCard=x=>`<button class=vc data-vid="${esc(x.id)}"${(!vLk(x)&&x.vid&&(x.pv==null||+x.pv!==0))?` data-pv="${esc(x.vid)}"${x.h?` data-ph="${esc(x.h)}"`:''}${+x.pv>0?` data-ps="${+x.pv}"`:''}`:''} data-k="${vCat(x)}" data-q="${esc((x.title+' '+(x.desc||'')+' '+(x.series||'')).toLowerCase())}"${x.orig?' data-o=1':''}${x.yt&&!vDurOf(x)?(YDM.set(x.id,x.yt),` data-yd="${esc(x.id)}"`):''}><div class=th>${x.thumb?`<img src="${esc(x.thumb)}" loading=lazy alt="">`:''}<span class="pl${vLk(x)?' lk':''}">${ic(vLk(x)?'lock':'tri')}</span>${vBadge(x)}${orB(x)}${vPgH(x)}${vDurOf(x)?`<em>${vFmt(vDurOf(x))}</em>`:''}</div><b>${esc(x.title)}</b><span class=mt2>${vCat(x)!=='video'?`<span class=vcat>${vCatL(x)}</span>`:''}${ic('eye')}${kf(vv[x.id]||0)}<span class=vact role=button tabindex=0 data-vsh="${esc(x.id)}" aria-label="শেয়ার">${ic('share')}</span><span class=vact role=button tabindex=0 data-vcm="${esc(x.id)}" aria-label="মন্তব্য">${icf('msg')}<k-n class=cmn data-cmk="${cmKey('v',x.id)}"></k-n></span><span class=ow>${esc(owner(x))}</span></span></button>`;
+const vCard=x=>`<button class=vc data-vid="${esc(x.id)}"${(!vLk(x)&&x.vid&&(x.pv==null||+x.pv!==0))?` data-pv="${esc(x.vid)}"${x.h?` data-ph="${esc(x.h)}"`:''}${+x.pv>0?` data-ps="${+x.pv}"`:''}`:''} data-k="${vCat(x)}" data-q="${esc((x.title+' '+(x.desc||'')+' '+(x.series||'')).toLowerCase())}"${x.orig?' data-o=1':''}${x.yt&&!vDurOf(x)?(YDM.set(x.id,x.yt),` data-yd="${esc(x.id)}"`):''}><div class=th>${x.thumb?`<img src="${esc(x.thumb)}" loading=lazy alt="">`:''}<span class="pl${vLk(x)?' lk':''}">${ic(vLk(x)?'lock':'tri')}</span>${vBadge(x)}${orB(x)}${vPgH(x)}${vDurOf(x)?`<em>${vFmt(vDurOf(x))}</em>`:''}</div><b>${esc(x.title)}</b><span class=mt2>${vCat(x)!=='video'?`<span class=vcat>${vCatL(x)}</span>`:''}${ic('eye')}${kf(vv[x.id]||0)}<span class=vact role=button tabindex=0 data-vsh="${esc(x.id)}" aria-label="শেয়ার">${ic('share')}</span><span class=vact role=button tabindex=0 data-vcm="${esc(x.id)}" aria-label="মন্তব্য">${icf('msg')}<k-n class=cmn data-cmk="${cmKey('v',x.id)}"></k-n></span><span class=vact role=button tabindex=0 data-vsc="${esc(x.id)}" aria-label="Super Coins">${ctile('supercoin')}</span><span class=ow>${esc(owner(x))}</span></span></button>`;
 const ydQ=[];let ydBusy=false,ydN=0;
 const ydApply=(id,d)=>{VDC[id]=d;try{localStorage.akVD=JSON.stringify(VDC)}catch{}document.querySelectorAll('.vc[data-yd="'+id+'"]').forEach(b=>{b.removeAttribute('data-yd');const th=b.querySelector('.th');if(th&&!th.querySelector('em'))th.insertAdjacentHTML('beforeend','<em>'+vFmt(d)+'</em>')})};
 const ydGet=vid=>new Promise(res=>{const id=YDM.get(vid);if(!id)return res(0);let done=false,p,h=document.createElement('div');h.style.cssText='position:fixed;left:-9999px;top:0;width:200px;height:120px;opacity:0;pointer-events:none';const inner=document.createElement('div');h.appendChild(inner);document.body.appendChild(h);const fin=d=>{if(done)return;done=true;try{p.destroy()}catch{}h.remove();res(Math.round(d)||0)};try{p=new YT.Player(inner,{videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{controls:0,playsinline:1,origin:location.origin},events:{onReady:()=>{let n=0;const iv=setInterval(()=>{let d=0;try{d=p.getDuration()}catch{}if(d>0||++n>20){clearInterval(iv);fin(d)}},300)},onError:()=>fin(0)}})}catch{fin(0)}setTimeout(()=>fin(0),10000)});
@@ -4463,7 +4475,7 @@ async function playVideo0(v){try{histAdd('v',v.id,v.title,v.thumb||'')}catch{}
  el.innerHTML=`<div class=vbar><span>${esc(v.title)}</span><button id=vx aria-label="বন্ধ">${ic('x')}</button></div><div class=vst>${v.yt?`<iframe id=vif sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex=-1 title="${esc(v.title)}" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?enablejsapi=1&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&autoplay=0&origin=${encodeURIComponent(location.origin)}"></iframe>`:v.src?`<video id=vif playsinline webkit-playsinline preload=auto tabindex=-1 src="${esc(v.src)}"></video>`:`<iframe id=vif src="https://player.vimeo.com/video/${esc(v.vid)}?${v.h?'h='+esc(v.h)+'&':''}controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&playsinline=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" tabindex=-1 title="${esc(v.title)}"></iframe>`}<div class=vsh id=vsh${v.thumb?` style="background-image:url('${esc(v.thumb)}')"`:''}></div><div class=vspin id=vspin hidden></div><div class=vfb id=vfb></div><button class=vnx id=vnx type=button hidden></button><button class=vbig id=vbig aria-label="চালান">${ic('tri')}</button><button class=vrs id=vrs hidden>⟲ শুরু থেকে দেখুন</button></div><div class=vct><button id=vpp aria-label="চালান/থামান">${ic('tri')}</button><button class=sk id=vbk aria-label="১০ সেকেন্ড পেছনে">${ic('bk10')}</button><button class=sk id=vfw aria-label="১০ সেকেন্ড সামনে">${ic('fw10')}</button><input id=vsk type=range min=0 max=1000 value=0 aria-label="সময়"><span id=vtm>${bn('0:00 / 0:00')}</span><button class=vsp id=vsp aria-label="স্পিড">1×</button><button id=vmu aria-label="শব্দ">${ic('vol')}</button><button id=vpt aria-label="পোর্ট্রেট মোড">${ic('pt')}</button><button id=vfs aria-label="ফুল স্ক্রিন">${ic('full')}</button></div>`;
  el.classList.remove('started','vload','playing','hide');el.classList.add('on');
  $('#vx').onclick=closeVP;
- {const sb=document.createElement('button');sb.id='vshr';sb.type='button';sb.setAttribute('aria-label','শেয়ার');sb.innerHTML=ic('share');sb.onclick=()=>shareCard({title:v.title,sub:owner(v),img:v.thumb});$('#vx').before(sb);const sl=document.createElement('button');sl.id='vsl';sl.type='button';sl.setAttribute('aria-label','Super Love');sl.innerHTML=ctile('superlove');sl.onclick=()=>superLove({k:'v',id:v.id,title:v.title,by:owner(v),bk:v.slBkash||'',ng:v.slNagad||''});sb.before(sl)}
+ {const sb=document.createElement('button');sb.id='vshr';sb.type='button';sb.setAttribute('aria-label','শেয়ার');sb.innerHTML=ic('share');sb.onclick=()=>shareCard({title:v.title,sub:owner(v),img:v.thumb});$('#vx').before(sb);const sl=document.createElement('button');sl.id='vsl';sl.type='button';sl.setAttribute('aria-label','Super Coins');sl.innerHTML=ctile('supercoin');sl.onclick=()=>superLove({k:'v',id:v.id,title:v.title,by:owner(v),bk:v.slBkash||'',ng:v.slNagad||''});sb.before(sl)}
  try{if(v.yt)await loadYT();else if(!v.src)await loadVimeo()}catch{$('#vtm').textContent='ভিডিও লোড করা যায়নি';return}
  if(!el.classList.contains('on'))return;
   const pl=v.yt?new YTShim($('#vif')):v.src?new HtmlShim($('#vif')):new Vimeo.Player($('#vif'));vpl=pl;if(DS())pl.ready().then(()=>pl.setQuality('360p')).catch(()=>{});let dur=0,drag=false,muted=false,counted=false,cur=0,lsv=0,lastT=null,watched=0,adW=0,adBusy=false;let VE=20;adsCfg().then(c=>{if(c.on)VE=c.ve}).catch(()=>{});
@@ -4521,6 +4533,7 @@ function toggleFav(el){const[t,id]=el.dataset.fav.split(':'),a=fav[t],i=a.indexO
 const siteClick=e=>{
  const fv=e.target.closest('[data-fav]');if(fv){toggleFav(fv);return}
  const vsh=e.target.closest('[data-vsh]');if(vsh){e.preventDefault();const x=vds.find(y=>y.id===vsh.dataset.vsh);if(x)shareCard({title:x.title,sub:owner(x),img:x.thumb});return}
+ const vsc=e.target.closest('[data-vsc]');if(vsc){e.preventDefault();const x=vds.find(y=>y.id===vsc.dataset.vsc);if(x)superLove({k:'v',id:x.id,title:x.title,by:owner(x),bk:x.slBkash||'',ng:x.slNagad||''});return}
  const vcm=e.target.closest('[data-vcm]');if(vcm){e.preventDefault();openComments('v',vcm.dataset.vcm);return}
  const ccm=e.target.closest('[data-ccm]');if(ccm){e.preventDefault();const[ck,...cr]=(ccm.dataset.ccm||'').split(':');openComments(ck,cr.join(':'));return}
  const vi=e.target.closest('[data-vid]');if(vi){const x=vds.find(y=>y.id===vi.dataset.vid);if(x)openVideo(x);return}
@@ -4643,7 +4656,7 @@ function read(pg,code,title,meta){meta=meta||{k:'c',ref:code};try{track('read',m
  if($('#okz'))$('#okz').onclick=()=>{sv();$('#m').classList.remove('on');openReader(pg,code,title,meta,0)}}
  function openReader(pg,code,title,meta,start){meta=meta||{k:'c',ref:code};start=start||0;const viewId=meta.cid||(meta.k==='f'?meta.ref:'');try{const cv0=meta.k==='f'?(comics[meta.ref]&&comics[meta.ref].cover):(lib[meta.ref]&&lib[meta.ref].cv);histAdd('c',meta.k+':'+meta.ref,title,cv0||'',{k:meta.k,ref:meta.ref})}catch{}const v=$('#v'),key=meta.k+':'+meta.ref,ar=asp[key]||[];rio?.disconnect();rtk?.disconnect();let cur=start,ready=!start,counted=false,hm=true;try{const m0=(JSON.parse(localStorage.akRmc||'{}')||{})[key];if(m0)hm=m0==='h'}catch{}const seen=new Set(),vth=pg.length>=5?Math.min(3,Math.ceil(pg.length*.2)):99;
   v.innerHTML=`<div class=bar><span>${esc(title||'')}<small id=pn></small></span><span><button id=rmb type=button aria-label="Reading mode">${hm?'<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linejoin=round><rect x=3 y=5 width=8 height=14 rx=1.5></rect><rect x=13 y=5 width=8 height=14 rx=1.5></rect></svg>':'<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linejoin=round><rect x=6 y=3 width=12 height=8 rx=1.5></rect><rect x=6 y=13 width=12 height=8 rx=1.5></rect></svg>'}</button><button id=lgsw type=button class="${(meta.langs||[]).length>1?'':'off'}" aria-label="Language">${lgIcon(meta.lg,((meta.langs||[]).find(x=>x.c===meta.lg)||{}).n)}${(meta.langs||[]).length>1?'<i class=dot></i>':''}</button><button id=fsb type=button aria-label="Fullscreen">${ic('full')}</button><button id=x aria-label="বন্ধ">${ic('x')}</button></span></div><div class=pages>${pg.map((u,i)=>`<div class=pgw data-i=${i}${ar[i]?` style="aspect-ratio:${ar[i]}"`:''}><canvas></canvas></div>`).join('')}</div>${start?`<div class=tst id=tst>পেজ ${bn(start+1)} থেকে চালু হয়েছে</div>`:''}`;
- v.insertAdjacentHTML('beforeend',`<button id=rdsl class=rd-sl type=button>${ctile('superlove')}<span>Super Love</span></button>`);v.classList.add('on');v.classList.toggle('hz',hm);
+ v.insertAdjacentHTML('beforeend',`<button id=rdsl class=rd-sl type=button aria-label="Super Coins">${ctile('supercoin')}</button>`);v.classList.add('on');v.classList.toggle('hz',hm);
  const pgs=v.querySelector('.pages'),pn=$('#pn'),show=()=>{pn.textContent=' '+bn(cur+1)+'/'+bn(pg.length);const sl=$('#rsl');if(sl)sl.value=cur+1},sv=()=>{show();seen.add(cur);if(!counted&&viewId&&seen.size>=vth){counted=true;countView(viewId)}prog[key]={p:cur,n:pg.length,t:title,k:meta.k,ref:meta.ref,cid:meta.cid,at:Date.now()};LS.set('akProg',prog)};
  rio=new IntersectionObserver(es=>es.forEach(e=>{const w=e.target;
   if(e.isIntersecting){if(!w.dataset.ld){w.dataset.ld=1;paint(w,pg[+w.dataset.i],key)}}
