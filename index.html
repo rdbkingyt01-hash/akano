@@ -3415,6 +3415,12 @@ html body #v #rdd button{display:flex;align-items:center;gap:12px;width:100%;bor
 html body #v #rdd button:active{background:#f1f1f3}
 html body #v #rdd svg{width:24px;height:24px;flex:none}
 html body #v:fullscreen #rdd,html body #v:-webkit-full-screen #rdd{display:none}
+/* ad video: fill the whole player area (works for 9:16, 1:1 and 16:9; Vimeo letterboxes inside) */
+.adg-s iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important}
+.adg-r{flex-wrap:wrap}.adg-r #adt{flex:1;min-width:0}
+.adg-r .adg-skip{position:static!important;margin-left:auto;padding:11px 22px!important;border:0!important;border-radius:999px!important;background:#fff!important;color:#111!important;box-shadow:none!important;font-size:14px;font-weight:700;opacity:1!important}
+.adg-r .adg-skip:disabled{background:#26262a!important;color:#9a9aa0!important;font-weight:500}
+.adg-skip .ic{display:none!important}
 </style>
 </head>
 <body>
@@ -4511,6 +4517,8 @@ async function readAds(item){const my=++rdT;if(!item||!item.adg||adOff())return;
   if(!on){if(started||++wait>120)clearInterval(iv);return}
   started=true;if(busy||document.visibilityState!=='visible')return;
   if(++acc>=cfg.ce*60){acc=0;busy=true;let ok=true;try{ok=await periodicAd(item,'c_'+(item.id||''))}catch{}busy=false;if(!ok&&my===rdT){const x=$('#x');if(x)x.click()}}},1000)}
+/* অ্যাপে প্রতি ৫ মিনিট পর পর বিজ্ঞাপন (অ্যাপ খোলা ও স্ক্রিন সচল থাকলে) */
+(()=>{let acc=0,busy=false,seen=null;setInterval(async()=>{try{if(busy||document.visibilityState!=='visible'||document.getElementById('adg')||document.getElementById('vif')||adOff())return;const l=LS.get('akAdLast',0);if(seen===null)seen=l;if(l!==seen){seen=l;acc=0}if(++acc<300)return;acc=0;busy=true;try{await periodicAd({},'g_app')}catch{}busy=false;seen=LS.get('akAdLast',0)}catch{busy=false}},1000)})();
 async function adGate(item,key,force){if(adOff())return true;
  const now=Date.now();
  if(!force&&now-LS.get('akAdLast',0)<12e5)return true;
@@ -4522,19 +4530,19 @@ async function adGate(item,key,force){if(adOff())return true;
  if(ok)LS.set('akAdLast',Date.now());
  return ok}
 function showImgAd(ad,item){return new Promise(res=>{const el=document.createElement('div');el.id='adg';el.className='adg';const dur=Math.max(3,ad.dur||5),sk=Math.max(0,Math.min(ad.skip!==undefined&&ad.skip!==''&&ad.skip!==null&&!isNaN(+ad.skip)?+ad.skip:5,dur-1));let done=false,t=0,iv=0;
- el.innerHTML=`<div class=adg-b><span class=adg-t>${T('বিজ্ঞাপন','Ad')}</span><small>${esc(ad.name||item.title||'')}</small><button type=button id=adx aria-label="${T('বন্ধ','Close')}">${ic('x')}</button></div><div class=adg-s style="display:grid;place-items:center;background:#000">${ad.link?`<a href="${esc(ad.link)}" target=_blank rel="noopener noreferrer" style="display:block;max-width:100%;max-height:100%">`:''}<img id=adi src="${esc(ad.img)}" alt="Ad" style="max-width:100%;max-height:100%;object-fit:contain;display:block">${ad.link?'</a>':''}<button type=button class=adg-skip id=ads hidden></button></div><div class=adg-f><div class=adg-bar><i id=adb></i></div><div class=adg-r><span id=adt></span>${ad.link?`<a class=adg-cta href="${esc(ad.link)}" target=_blank rel="noopener noreferrer">${T('বিস্তারিত দেখুন','Learn more')}</a>`:''}<button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button></div><p class=adg-n>${T('বিজ্ঞাপন শেষ হলে আপনার কমিকস/ভিডিও চালু হবে।','Your comic/video starts right after the ad.')}</p></div>`;
+ el.innerHTML=`<div class=adg-b><span class=adg-t>${T('বিজ্ঞাপন','Ad')}</span><small>${esc(ad.name||item.title||'')}</small><button type=button id=adx aria-label="${T('বন্ধ','Close')}">${ic('x')}</button></div><div class=adg-s style="display:grid;place-items:center;background:#000">${ad.link?`<a href="${esc(ad.link)}" target=_blank rel="noopener noreferrer" style="display:block;max-width:100%;max-height:100%">`:''}<img id=adi src="${esc(ad.img)}" alt="Ad" style="max-width:100%;max-height:100%;object-fit:contain;display:block">${ad.link?'</a>':''}</div><div class=adg-f><div class=adg-bar><i id=adb></i></div><div class=adg-r><span id=adt></span>${ad.link?`<a class=adg-cta href="${esc(ad.link)}" target=_blank rel="noopener noreferrer">${T('বিস্তারিত দেখুন','Learn more')}</a>`:''}<button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button><button type=button class=adg-skip id=ads hidden></button></div><p class=adg-n>${T('বিজ্ঞাপন শেষ হলে আপনার কমিকস/ভিডিও চালু হবে।','Your comic/video starts right after the ad.')}</p></div>`;
  document.body.appendChild(el);document.documentElement.classList.add('adg-on');
  const onKey=e=>{if(e.key==='Escape')fin(false)};
  const fin=ok=>{if(done)return;done=true;clearInterval(iv);el.remove();document.documentElement.classList.remove('adg-on');document.removeEventListener('keydown',onKey);res(ok)};
  document.addEventListener('keydown',onKey);$('#adx').onclick=()=>fin(false);
  const sb=$('#ads');sb.onclick=()=>{if(!sb.disabled)fin(true)};$('#adc').onclick=()=>fin(true);
  $('#adi').onerror=()=>{$('#adt').textContent=T('বিজ্ঞাপন লোড হয়নি','The ad could not load');$('#adc').hidden=false};
- iv=setInterval(()=>{t+=.1;const b=$('#adb');if(b)b.style.width=Math.min(100,t/dur*100)+'%';const rem=Math.ceil(dur-t);$('#adt').textContent=language==='en'?'Ad · '+Math.max(rem,0)+'s':'বিজ্ঞাপন · '+bn(Math.max(rem,0))+' সেকেন্ড';if(dur>sk+1){sb.hidden=false;const r=Math.ceil(sk-t);if(r>0){sb.disabled=true;sb.textContent=language==='en'?'You can skip in '+r+'s':'আরও '+bn(r)+' সেকেন্ড পর স্কিপ করা যাবে'}else{sb.disabled=false;sb.innerHTML=T('বিজ্ঞাপন স্কিপ করুন','Skip ad')+ic('arrow')}}if(t>=dur)fin(true)},100)})}
+ iv=setInterval(()=>{t+=.1;const b=$('#adb');if(b)b.style.width=Math.min(100,t/dur*100)+'%';const rem=Math.ceil(dur-t);$('#adt').textContent=language==='en'?'Ad · '+Math.max(rem,0)+'s':'বিজ্ঞাপন · '+bn(Math.max(rem,0))+' সেকেন্ড';if(dur>sk+1){sb.hidden=false;const r=Math.ceil(sk-t);if(r>0){sb.disabled=true;sb.textContent=language==='en'?'You can skip in '+r+'s':'আরও '+bn(r)+' সেকেন্ড পর স্কিপ করা যাবে'}else{sb.disabled=false;sb.innerHTML=T('বিজ্ঞাপন স্কিপ করুন','Skip ad')}}if(t>=dur)fin(true)},100)})}
 function showAd(ad,item){if(ad&&ad.img)return showImgAd(ad,item);return new Promise(async res=>{
  const el=document.createElement('div');el.id='adg';el.className='adg';
  el.innerHTML=`<div class=adg-b><span class=adg-t>${T('বিজ্ঞাপন','Ad')}</span><small>${esc(ad.name||item.title||'')}</small><button type=button id=adx aria-label="${T('বন্ধ','Close')}">${ic('x')}</button></div>
- <div class=adg-s><iframe id=adf src="https://player.vimeo.com/video/${esc(ad.vid)}?${ad.h?'h='+esc(ad.h)+'&':''}controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&playsinline=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" tabindex=-1 title="Ad"></iframe><div class=adg-sh></div><button type=button class=adg-play id=adp hidden aria-label="${T('বিজ্ঞাপন চালান','Play ad')}">${ic('tri')}</button><button type=button class=adg-skip id=ads hidden></button></div>
- <div class=adg-f><div class=adg-bar><i id=adb></i></div><div class=adg-r><span id=adt>${T('বিজ্ঞাপন লোড হচ্ছে...','Loading ad...')}</span><button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button></div><p class=adg-n>${T('বিজ্ঞাপন শেষ হলে আপনার কমিকস/ভিডিও চালু হবে।','Your comic/video starts right after the ad.')}</p></div>`;
+ <div class=adg-s><iframe id=adf src="https://player.vimeo.com/video/${esc(ad.vid)}?${ad.h?'h='+esc(ad.h)+'&':''}controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&playsinline=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" tabindex=-1 title="Ad"></iframe><div class=adg-sh></div><button type=button class=adg-play id=adp hidden aria-label="${T('বিজ্ঞাপন চালান','Play ad')}">${ic('tri')}</button></div>
+ <div class=adg-f><div class=adg-bar><i id=adb></i></div><div class=adg-r><span id=adt>${T('বিজ্ঞাপন লোড হচ্ছে...','Loading ad...')}</span><button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button><button type=button class=adg-skip id=ads hidden></button></div><p class=adg-n>${T('বিজ্ঞাপন শেষ হলে আপনার কমিকস/ভিডিও চালু হবে।','Your comic/video starts right after the ad.')}</p></div>`;
  document.body.appendChild(el);document.documentElement.classList.add('adg-on');
  if(ad.link){const a=document.createElement('a');a.className='adg-cta';a.href=ad.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent=T('বিস্তারিত দেখুন','Learn more');const r=el.querySelector('.adg-r');if(r)r.prepend(a)}
  let pl,done=false;
@@ -4550,7 +4558,7 @@ function showAd(ad,item){if(ad&&ad.img)return showImgAd(ad,item);return new Prom
  const start=()=>pl.play().then(()=>{const b=$('#adp');if(b)b.hidden=true}).catch(()=>{const b=$('#adp');if(b)b.hidden=false});
  $('#adp').onclick=start;
  const sb=$('#ads'),sk=ad.skip;
- const skipTick=sec=>{if(!sb||!(dur>sk+1))return;sb.hidden=false;const rem=sk-Math.floor(sec);if(rem>0){sb.disabled=true;sb.textContent=language==='en'?'You can skip in '+rem+'s':'আরও '+bn(rem)+' সেকেন্ড পর স্কিপ করা যাবে'}else{sb.disabled=false;sb.innerHTML=T('বিজ্ঞাপন স্কিপ করুন','Skip ad')+ic('arrow')}};
+ const skipTick=sec=>{if(!sb||!(dur>sk+1))return;sb.hidden=false;const rem=sk-Math.floor(sec);if(rem>0){sb.disabled=true;sb.textContent=language==='en'?'You can skip in '+rem+'s':'আরও '+bn(rem)+' সেকেন্ড পর স্কিপ করা যাবে'}else{sb.disabled=false;sb.innerHTML=T('বিজ্ঞাপন স্কিপ করুন','Skip ad')}};
  if(sb)sb.onclick=()=>{if(!sb.disabled)fin(true)};
  pl.on('loaded',start);
  pl.on('play',()=>{started=true;clearTimeout(t0);const b=$('#adp');if(b)b.hidden=true});
