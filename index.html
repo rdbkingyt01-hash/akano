@@ -3421,6 +3421,9 @@ html body #v:fullscreen #rdd,html body #v:-webkit-full-screen #rdd{display:none}
 .adg-r .adg-skip{position:static!important;margin-left:auto;padding:11px 22px!important;border:0!important;border-radius:999px!important;background:#fff!important;color:#111!important;box-shadow:none!important;font-size:14px;font-weight:700;opacity:1!important}
 .adg-r .adg-skip:disabled{background:#26262a!important;color:#9a9aa0!important;font-weight:500}
 .adg-skip .ic{display:none!important}
+.cm-i.bg{background:#fff6d6;border-radius:18px;padding:11px 13px;margin-left:-6px;margin-right:-6px}
+.cm-u{font-weight:600;color:#111}.cm-bg{display:inline-flex;align-items:center}.cm-bg svg{width:17px;height:17px}
+.cm-bp{display:inline-flex;align-items:center;gap:7px;font-weight:600}.cm-bp svg{width:22px;height:22px;flex:none}
 </style>
 </head>
 <body>
@@ -3716,7 +3719,7 @@ async function openComments(kind,ref){await cmAd();
  const draw=()=>{const L=$('#cml');if(!L)return;if(err){L.innerHTML=`<p class=cm-e>${T('মন্তব্য লোড করা যায়নি।','Could not load comments.')}</p>`;return}
   if($('#cmc'))$('#cmc').textContent=list.length?bn(list.length):'';
   const a=[...list].sort((x,y)=>(y.t||0)-(x.t||0)).slice(0,60);
-  const me=pfGet();L.innerHTML=a.length?a.map(c=>{const nm=String(c.n||'?'),own=me.ph&&nm===me.u;return `<div class=cm-i><span class="cm-av${own?' ph':''}" style="background:${own?'url('+me.ph+')':AVC[hc(nm)%AVC.length]}">${esc(nm.trim().charAt(0).toUpperCase())}</span><div class=cm-b><div class=cm-m><span>@${esc(nm)}</span><i>·</i><span>${cmAgo(c.t||0)}</span>${adm?`<button type=button class=cm-x data-cmx="${esc(c.t)}" aria-label="Delete">${ic('x')}</button>`:''}</div><p>${esc(c.m||'')}</p></div></div>`}).join(''):`<p class=cm-e>${T('এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্য আপনি করুন!','No comments yet. Be the first!')}</p>`};
+  const me=pfGet();L.innerHTML=a.length?a.map(c=>{const nm=String(c.n||'?'),own=me.ph&&nm===me.u,bgx=/^\[\[bg:(\d+)\]\]$/.exec(String(c.m||'')),bgn=bgx?+bgx[1]:0;return `<div class="cm-i${bgn?' bg':''}"><span class="cm-av${own?' ph':''}" style="background:${own?'url('+me.ph+')':AVC[hc(nm)%AVC.length]}">${esc(nm.trim().charAt(0).toUpperCase())}</span><div class=cm-b><div class=cm-m><span class=cm-u>@${esc(nm)}</span>${bgn?`<span class=cm-bg title="Burger">${BGI}</span>`:''}<i>·</i><span>${cmAgo(c.t||0)}</span>${adm?`<button type=button class=cm-x data-cmx="${esc(c.t)}" aria-label="Delete">${ic('x')}</button>`:''}</div><p>${bgn?`<span class=cm-bp>${BGI}${T(bn(bgn)+'টি বার্গার পাঠিয়েছেন','sent '+bgn+' burger'+(bgn>1?'s':''))}</span>`:esc(c.m||'')}</p></div></div>`}).join(''):`<p class=cm-e>${T('এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্য আপনি করুন!','No comments yet. Be the first!')}</p>`};
  $('#cml').onclick=async e=>{const x=e.target.closest('[data-cmx]');if(!x||!adm)return;const t=x.dataset.cmx;const nl=list.filter(c=>String(c.t)!==t);try{await setDoc(D('comments',key),{l:nl});list=nl;draw();CMC[key]=Math.max(0,(CMC[key]||0)-1);cacheSet('cmc',CMC);cmPaint();setDoc(D('commentCounts','all'),{c:{[key]:increment(-1)}},{merge:true}).catch(()=>{})}catch{}};
  $('#cmp').onclick=async()=>{const n=pfGet().u,m=$('#cmt').value.trim().slice(0,300),em=$('#cme'),bad=x=>{em.textContent=x};
   if($('#cmh').value)return;
@@ -3958,6 +3961,9 @@ const bgBadge=async()=>{const m=await bgMap();document.querySelectorAll('[data-v
 try{const ap=document.getElementById('app');if(ap)new MutationObserver(()=>{clearTimeout(window.__bgt);window.__bgt=setTimeout(()=>{if(document.querySelector('[data-vsc]:not([data-bgd])'))bgBadge()},250)}).observe(ap,{childList:true,subtree:true})}catch{}
 const bgNote=(el,key)=>bgMap().then(m=>{const n=+m[key]||0;if(el&&n>0){let b=el.querySelector('.bgn');if(!b){b=document.createElement('em');b.className='bgn';el.appendChild(b)}b.textContent=kf(n)}});
 const bgParse=(t,def)=>{const a=String(t||'').split(',').map(x=>x.split(':').map(Number)).filter(x=>x.length===2&&x[0]>=1&&x[1]>0);return a.length?a:def};
+const BGI='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 31c0-13 9-21 22-21s22 8 22 21z" fill="#ffc21a"/><path d="M12 40h40c0 9-5 14-12 14H24c-7 0-12-5-12-14z" fill="#ffc21a"/><rect x="6" y="29" width="52" height="8" rx="4" fill="#e8392e"/><g fill="#e8392e"><circle cx="15" cy="37" r="3.5"/><circle cx="24" cy="37" r="3.5"/><circle cx="32" cy="37" r="3.5"/><circle cx="40" cy="37" r="3.5"/><circle cx="49" cy="37" r="3.5"/></g></svg>';
+/* বার্গার পাঠালে মন্তব্যে নিজে থেকে দেখাবে (ইউজারনেমের পাশে বার্গার চিহ্ন) */
+async function bgComment(o,n,nm0){try{if(!o||!o.k||!o.id||!(n>0))return;const key=cmKey(o.k,o.id),pn=(pfGet().u||'').trim(),nm=(pn.length>=2?pn:String(nm0||'').trim()).slice(0,60);if(nm.length<2)return;const en={n:nm,m:'[[bg:'+Math.min(99,Math.round(n))+']]',t:Date.now()};await setDoc(D('comments',key),{l:arrayUnion(en)},{merge:true});CMC[key]=(CMC[key]||0)+1;cacheSet('cmc',CMC);CML=true;cmPaint();setDoc(D('commentCounts','all'),{c:{[key]:increment(1)}},{merge:true}).catch(()=>{})}catch{}}
 async function superLove(o,mode){
  let pd={};try{pd=(await dat('site','premium'))||{}}catch{}
  const bd=(()=>{try{return /Dhaka/i.test(Intl.DateTimeFormat().resolvedOptions().timeZone)||/-BD$/i.test(navigator.language||'')}catch{return true}})();
@@ -3987,7 +3993,7 @@ async function superLove(o,mode){
     return !d.pack?T('কতটি বার্গার বাছাই করুন।','Choose how many burgers.'):!d.method?T('পেমেন্টের মাধ্যম বাছাই করুন।','Choose a payment method.'):okc(d)}}],
   finish:async d=>{
    if(d.mode==='code'){const e=await bgRedeem(d.code);return e}
-   if(d.mode==='send'){const n=Math.min(+d.qty||1,bgGet());const e=await mk('SuperLove send '+o.k+':'+o.id+' '+(o.by||'').replace(/[\]\n]/g,' '),n,'BURGER','burger');if(!e)bgSet(bgGet()-n);return e}
+   if(d.mode==='send'){const n=Math.min(+d.qty||1,bgGet());const e=await mk('SuperLove send '+o.k+':'+o.id+' '+(o.by||'').replace(/[\]\n]/g,' '),n,'BURGER','burger');if(!e){bgSet(bgGet()-n);bgComment(o,n,d.name)}return e}
    const p=P(),pk=p.p.find(x=>String(x[0])===d.pack)||p.p[0];return mk('SuperLove buy '+pk[0],pk[1],p.cur,d.method)},
   done:d=>d.mode==='code'?`<div class=sl-ok>${ctile('burger')}<b>${T('বার্গার যোগ হয়েছে!','Burgers added!')}</b><span>${T('এখন আপনার বার্গার: ','You now have ')}${bgGet()}</span></div>`
    :d.mode==='send'?`<div class=sl-ok>${ctile('burger')}<b>${T('বার্গার পাঠানো হয়েছে!','Burger sent!')}</b><span>${T('ক্রিয়েটরকে সাপোর্ট করার জন্য ধন্যবাদ।','Thanks for supporting the creator.')}</span></div><div class=cr-ref><b>${esc(d.ref)}</b></div>`
