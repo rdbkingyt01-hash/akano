@@ -3397,13 +3397,17 @@ html body .vc .mt2 .vact[data-vsc]{width:auto!important;min-width:30px;padding:0
 html body .slml button svg.ct{width:32px;height:32px}
 
 /* burger + share: same size, same line */
-html body .vc .mt2 .vact[data-vsc] svg.ct{width:17px!important;height:17px!important}
+html body .vc .mt2 .vact[data-vsc] svg.ct{width:20px!important;height:20px!important}
 html body .vc .mt2 .vact[data-vsc],html body .vc .mt2 .vact[data-vsh],html body .vc .mt2 .vact[data-vcm]{height:30px;display:inline-flex;align-items:center;justify-content:center}
 html body #vp #vsl{margin-left:auto!important}
 html body #vp #vshr{margin-left:6px!important}
 html body #vp #vsl,html body #vp #vshr{width:40px;height:40px;padding:0;display:grid;place-items:center}
 html body #vp #vsl svg,html body #vp #vshr svg{width:24px!important;height:24px!important}
 html body .bar button#rdsl svg.ct{width:24px!important;height:24px!important}
+/* reader fullscreen: only the exit icon stays */
+html body #v:fullscreen .bar,html body #v:-webkit-full-screen .bar{display:flex!important;background:transparent!important;box-shadow:none!important;pointer-events:none;justify-content:flex-end}
+html body #v:fullscreen .bar>span:first-child,html body #v:fullscreen .bar button:not(#fsb),html body #v:-webkit-full-screen .bar>span:first-child,html body #v:-webkit-full-screen .bar button:not(#fsb){display:none!important}
+html body #v:fullscreen .bar #fsb,html body #v:-webkit-full-screen .bar #fsb{pointer-events:auto;background:rgba(0,0,0,.45)!important;border-radius:50%!important;padding:8px!important}
 </style>
 </head>
 <body>
