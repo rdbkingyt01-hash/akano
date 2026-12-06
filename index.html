@@ -3430,6 +3430,23 @@ html body #v:fullscreen #rdd,html body #v:-webkit-full-screen #rdd{display:none}
 .cm-bg .cm-m{color:#6a4300}.cm-bg .cm-m>span:first-child{font-weight:700;color:#3d2600}
 .cm-bk{display:inline-grid;place-items:center;margin-left:1px}.cm-bk svg{width:18px!important;height:18px!important}
 .cm-sc{margin:2px 0 0;font-weight:700;font-size:14.5px;color:#4a2f00}
+.adg-b{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.adg-b .adg-bar{flex:1;height:4px;margin:0}
+.adg-f{position:absolute!important;left:0;right:0;bottom:0;margin:0!important;padding:0 16px calc(24px + env(safe-area-inset-bottom))!important;background:none!important;display:flex;justify-content:flex-end;pointer-events:none}
+.adg-f>*{pointer-events:auto}
+.adg-r{margin:0!important;flex-wrap:nowrap!important;gap:10px;justify-content:flex-end}
+.adg #adt{display:none!important}
+.adg.err .adg-f{justify-content:space-between;background:rgba(0,0,0,.72)!important;padding-top:14px!important}
+.adg.err #adt{display:block!important;color:#fff;font-size:14px}
+.sl-sent{text-align:center;padding:36px 0 18px}
+.sl-sent .ct{width:96px;height:96px;margin:0 auto 18px}
+.sl-sent b{display:block;font-size:24px;line-height:1.25;color:#111}
+.sl-sent span{display:block;margin-top:4px;color:#8d8d93;font-size:16px}
+.sl-sent h2{margin:26px 0 0;font-size:30px;font-weight:700;color:#111}
+.cr-rq{margin-left:auto;align-self:center;font-style:normal;font-size:13px;color:#8d8d93;white-space:nowrap}
+.cr-ck a{color:#000;text-decoration:underline}
+.tc-l{margin:0;padding-left:20px;line-height:1.55;color:#333;font-size:14.5px}.tc-l li{margin:0 0 8px}
+.adg .adg-r .adg-skip{background:rgba(18,18,18,.86)!important;color:#fff!important;padding:12px 24px!important}
 </style>
 </head>
 <body>
@@ -3915,6 +3932,7 @@ const crTa=(k,l,d)=>`<div class=cr-f><div class=cr-fi><div><label>${l}</label><t
 const crDD=(k,l,o,d)=>`<div class=cr-f><div class=cr-dd data-dd=${k}><button type=button class="cr-dv${d[k]?'':' ph'}">${ctile(CRK[k]||'coin')}<span class=cr-dvt><small>${l}</small><b>${d[k]?esc((o.find(x=>x[0]===d[k])||['',d[k]])[1]):T('বাছাই করুন','Select')}</b></span>${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-dl>${o.map(x=>`<button type=button data-v="${esc(x[0])}" class="${d[k]===x[0]?'on':''}">${x[0]==='Comic'?`<i class=cr-oi>${icf('panels')}</i>`:x[0]==='Animation'?`<i class=cr-oi>${icf('play')}</i>`:CRO[x[0]]&&k!=='method'?`<i class=cr-oi>${ctile(CRO[x[0]])}</i>`:''}<span>${esc(x[1])}</span>${CHK}</button>`).join('')}</div></div></div>`;
 const crDz=d=>`<div class=cr-dz><b>${T('আপনার কাজের লিংক দিন','Paste the link to your work')}</b><small>${T('Google Drive, Vimeo, YouTube ইত্যাদি','Google Drive, Vimeo, YouTube, etc.')}</small><div class=cr-fi><div><input data-k=link type=url inputmode=url maxlength=300 value="${esc(d.link||'')}" placeholder="https://"></div></div></div>`;
 const crAc=(t,b)=>`<div class=cr-ac><button type=button class=cr-ah data-ac>${t}${crSv('<path d="M6 9l6 6 6-6"/>')}</button><div class=cr-ab><div>${b}</div></div></div>`;
+function termsOpen(){modal(`<h3 style="margin:0 0 12px">${T('শর্ত ও নিয়মাবলি','Terms and Conditions')}</h3><ol class=tc-l><li>${T('আপনার জমা দেওয়া কাজ আপনার নিজের তৈরি, অথবা সেটি প্রকাশের অধিকার আপনার আছে।','The work you submit is your own, or you have the rights to publish it.')}</li><li>${T('জমা দেওয়া সব কাজ আমরা যাচাই করব। প্রকাশ করা বা না করার সিদ্ধান্ত আমাদের।','We review every submission. We decide whether to publish it.')}</li><li>${T('আইন বা আমাদের নিয়ম ভঙ্গ করলে বা অধিকার নিয়ে সমস্যা হলে কাজটি যেকোনো সময় সরিয়ে দেওয়া হতে পারে।','We may remove a work at any time if it breaks the law or our rules, or if there is a rights issue.')}</li><li>${T('“৫০% আয়” বেছে নিলে প্রতিটি বিক্রি থেকে আপনি ৫০% পাবেন। পেমেন্টের তথ্য সঠিক দেওয়া আপনার দায়িত্ব।','With “50% earn” you receive 50% of each sale. You are responsible for giving correct payment details.')}</li><li>${T('এই শর্ত পরিবর্তন হতে পারে।','These terms may change.')}</li></ol>`)}
 const crCk=(k,t,d)=>`<label class=cr-ck><input type=checkbox data-ck=${k}${d[k]?' checked':''}><i>${CHK}</i><span>${t}</span></label>`;
 function crView(o){
  const d=o.d,n=o.steps.length;let i=0,fin=false,busy=false;
@@ -3925,6 +3943,7 @@ function crView(o){
   const cr=$('#cr');cr.scrollTop=0;cr.scrollLeft=0;cr.addEventListener('scroll',()=>{if(cr.scrollLeft)cr.scrollLeft=0});
   cr.onchange=async e=>{const fi=e.target.closest('[data-file]');if(fi&&o.file)await o.file(fi,cr,d)};
   cr.onclick=async e=>{
+   const tmb=e.target.closest('[data-terms]');if(tmb){e.preventDefault();termsOpen();return}
    const shb=e.target.closest('[data-share]');if(shb&&o.share){o.share(d);return}
    if(e.target.closest('[data-x]')){o.onx?o.onx():go(o.exit||'home');return}
    if(e.target.closest('[data-bk]')){rd();if(fin||i===0){o.onx?o.onx():go(o.exit||'home')}else{i--;draw()}return}
@@ -3983,7 +4002,7 @@ async function superLove(o,mode){
   try{await setDoc(doc(db,'subapps',r),{name:d.name.slice(0,60),email:d.email.toLowerCase().slice(0,120),phone:d.wa.slice(0,30),whatsapp:d.wa.slice(0,30),cur,amount:Math.round(qtyOrAmt*100)/100,method:String(method).slice(0,20),trx:('['+tagBody+'] '+String(d.trx||'').trim()).slice(0,100),ref:r,status:'pending',t:Date.now(),days:0});
    d.ref=r;akCtSave({email:d.email,wa:d.wa,...(akPfName()?{}:{name:d.name})});try{localStorage.akSlT=Date.now()}catch{}return''}
   catch(er){return er&&er.code==='permission-denied'?T('সার্ভারের অনুমতি নেই।','Permission denied.'):T('সংযোগে সমস্যা, আবার চেষ্টা করুন','Connection problem, please try again')}};
- crView({d,host,onx:()=>host.remove(),name:T('বার্গার পাঠান','Send a burger'),dt:T('ধন্যবাদ','Thank you'),last:T('নিশ্চিত করুন','Confirm'),
+ crView({d,host,onx:()=>host.remove(),name:T('বার্গার পাঠান','Send a burger'),dt:'',last:T('নিশ্চিত করুন','Confirm'),
   steps:[{t:T('বার্গার পাঠান','Send a burger'),
    h:d=>{const bal=bgGet(),p=P();
     const who=`<div class=sl-who>${ctile('burger')}<div><b>${esc(o.title||'')}</b>${o.by?`<small>${esc(o.by)}</small>`:''}<span>${T('আপনার বার্গার: ','Your burgers: ')}<i>${bal}</i></span></div></div>`;
@@ -4000,7 +4019,7 @@ async function superLove(o,mode){
    if(d.mode==='send'){const n=Math.min(+d.qty||1,bgGet());const e=await mk('SuperLove send '+o.k+':'+o.id+' '+(o.by||'').replace(/[\]\n]/g,' '),n,'BURGER','burger');if(!e){bgSet(bgGet()-n);bgComment(o,n,d.name)}return e}
    const p=P(),pk=p.p.find(x=>String(x[0])===d.pack)||p.p[0];return mk('SuperLove buy '+pk[0],pk[1],p.cur,d.method)},
   done:d=>d.mode==='code'?`<div class=sl-ok>${ctile('burger')}<b>${T('বার্গার যোগ হয়েছে!','Burgers added!')}</b><span>${T('এখন আপনার বার্গার: ','You now have ')}${bgGet()}</span></div>`
-   :d.mode==='send'?`<div class=sl-ok>${ctile('burger')}<b>${T('বার্গার পাঠানো হয়েছে!','Burger sent!')}</b><span>${T('ক্রিয়েটরকে সাপোর্ট করার জন্য ধন্যবাদ।','Thanks for supporting the creator.')}</span></div><div class=cr-ref><b>${esc(d.ref)}</b></div>`
+   :d.mode==='send'?`<div class="sl-ok sl-sent">${ctile('burger')}<b>${esc(o.by||o.title||T('ক্রিয়েটর','Creator'))}</b><span>${T('আপনার বার্গার পেয়েছেন','received your burgers')}</span><h2>${T('ধন্যবাদ','Thank you')}</h2></div><button type=button class="cr-go cr-wide" data-x>${T('বুঝেছি','Got it')}</button>`
    :`<div class=sl-ok>${ctile('burger')}<b>${T('আবেদন জমা হয়েছে','Request submitted')}</b><span>${T('পেমেন্ট যাচাই হলে Gmail-এ বার্গার কোড পাঠানো হবে।','Your burger code will be sent on Gmail after payment is verified.')}</span></div><div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Super Love '+d.ref)}&body=${encodeURIComponent('Reference: '+d.ref)}">${T('Gmail-এ যোগাযোগ করুন','Contact us on Gmail')}</a>`})}
 function viewSupport(){
  const bd=(()=>{try{return /Dhaka/i.test(Intl.DateTimeFormat().resolvedOptions().timeZone)||/-BD$/i.test(navigator.language||'')}catch{return true}})();
@@ -4041,9 +4060,9 @@ function viewSubmit(){
     chg:cr=>cr.querySelector('#rv1').classList.add('on'),
     ok:d=>!d.cat?T('ক্যাটাগরি বাছাই করুন।','Choose a category.'):d.title.length<2?T('শিরোনাম লিখুন।','Enter a title.'):!/^https?:\/\//i.test(d.link)?T('সঠিক লিংক দিন (https://...)','Enter a valid link (https://...)'):d.desc.length<5?T('সংক্ষিপ্ত বিবরণ লিখুন।','Add a short description.'):''},
    {t:T('প্রকাশ ও পেমেন্ট','Publish & payment'),p:T('৫০% আয় বেছে নিলে প্রতিটি বিক্রি থেকে আপনি ৫০% পাবেন।','With 50% earn you get 50% of every sale.'),
-    h:d=>crDD('model',T('প্রকাশের ধরন','Publish type'),[['earn',T('৫০% আয়','50% earn')],['free',T('ফ্রি','Free')]],d)+`<div class="cr-rv${d.model==='earn'?' on':''}" id=rv2>${crDD('method',T('পেমেন্টের মাধ্যম','Payment method'),PM,d)+crIn('acct',T('বিকাশ/নগদ নম্বর বা PayPal ইমেইল','bKash/Nagad number or PayPal email'),d,'maxlength=80')}</div>`+crCk('rights',T('এটি আমার নিজের তৈরি বা আমার অধিকার আছে','This is my own work or I have the rights to it'),d),
+    h:d=>crDD('model',T('প্রকাশের ধরন','Publish type'),[['earn',T('৫০% আয়','50% earn')],['free',T('ফ্রি','Free')]],d)+`<div class="cr-rv${d.model==='earn'?' on':''}" id=rv2>${crDD('method',T('পেমেন্টের মাধ্যম','Payment method'),PM,d)+crIn('acct',T('বিকাশ/নগদ নম্বর বা PayPal ইমেইল','bKash/Nagad number or PayPal email'),d,'maxlength=80')}</div>`+crCk('rights',T('এটি আমার নিজের তৈরি বা আমার অধিকার আছে','This is my own work or I have the rights to it'),d)+crCk('terms',T('আমি <a href="#" data-terms>শর্ত ও নিয়মাবলিতে</a> সম্মত','I agree to the <a href="#" data-terms>Terms and Conditions</a>')+'<em class=cr-rq>'+T('আবশ্যক','Required')+'</em>',d),
     chg:(cr,d)=>cr.querySelector('#rv2').classList.toggle('on',d.model==='earn'),
-    ok:d=>!d.model?T('প্রকাশের ধরন বাছাই করুন।','Choose how to publish.'):d.model==='earn'&&!d.method?T('পেমেন্টের মাধ্যম বাছাই করুন।','Choose a payment method.'):d.model==='earn'&&d.acct.length<4?T('পেমেন্ট নম্বর বা ইমেইল দিন।','Enter your payment number or email.'):!d.rights?T('অধিকারের ঘরে টিক দিন।','Please confirm you have the rights.'):''}],
+    ok:d=>!d.model?T('প্রকাশের ধরন বাছাই করুন।','Choose how to publish.'):d.model==='earn'&&!d.method?T('পেমেন্টের মাধ্যম বাছাই করুন।','Choose a payment method.'):d.model==='earn'&&d.acct.length<4?T('পেমেন্ট নম্বর বা ইমেইল দিন।','Enter your payment number or email.'):!d.rights?T('অধিকারের ঘরে টিক দিন।','Please confirm you have the rights.'):!d.terms?T('শর্ত ও নিয়মাবলিতে সম্মতির ঘরে টিক দিন।','Please agree to the Terms and Conditions.'):''}],
   finish:async d=>{const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';d.ref='SB'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>al[x%32]).join('');d.em=em;akCtSave({email:d.email,wa:d.wa,...(akPfName()?{}:{name:d.name})});
    d.msg=['Reference: '+d.ref,'Category: '+d.cat,'Publish: '+(d.model==='earn'?'50% earn':'Free'),'Title: '+d.title,'Work link: '+d.link,'Description: '+d.desc,'','Creator name: '+d.name,'Email: '+d.email,'WhatsApp: '+d.wa,'','Payment method: '+(d.method||'-'),'Payment account: '+(d.acct||'-'),d.coverFile?'Cover image: attached ('+d.coverFile.name+')':''].join('\n');try{if(d.coverFile&&navigator.canShare&&navigator.canShare({files:[d.coverFile]}))navigator.share({files:[d.coverFile],title:'Akano Submission '+d.ref,text:d.msg+'\n\nTo: '+em}).catch(()=>{});else location.href='mailto:'+em+'?subject='+encodeURIComponent('Akano Submission '+d.ref)+'&body='+encodeURIComponent(d.msg)}catch{}return''},
   done:d=>{const cs=d.coverFile&&navigator.canShare&&navigator.canShare({files:[d.coverFile]});return `<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div>${cs?`<button type=button class="cr-go cr-wide" data-share>${T('Gmail-এ পাঠান','Send by Gmail')}</button>`:`<a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Submission '+d.ref)}&body=${encodeURIComponent(d.msg)}">${T('Gmail-এ পাঠান','Send by Gmail')}</a>`}${d.coverFile&&!cs?`<a class=cr-ln download="${esc(d.coverFile.name)}" href="${d.coverUrl}">${T('কভার ছবি সেভ করুন (Gmail-এ সংযুক্ত করবেন)','Save cover image (attach it in Gmail)')}</a>`:''}`}})}
@@ -4540,27 +4559,27 @@ async function adGate(item,key,force){if(adOff())return true;
  if(ok)LS.set('akAdLast',Date.now());
  return ok}
 function showImgAd(ad,item){return new Promise(res=>{const el=document.createElement('div');el.id='adg';el.className='adg';const dur=Math.max(3,ad.dur||5),sk=Math.max(0,Math.min(15,dur-1));let done=false,t=0,iv=0;
- el.innerHTML=`<div class=adg-b><span class=adg-t>${T('বিজ্ঞাপন','Ad')}</span><small>${esc(ad.name||item.title||'')}</small></div><div class=adg-s style="display:grid;place-items:center;background:#000">${ad.link?`<a href="${esc(ad.link)}" target=_blank rel="noopener noreferrer" style="display:block;max-width:100%;max-height:100%">`:''}<img id=adi src="${esc(ad.img)}" alt="Ad" style="max-width:100%;max-height:100%;object-fit:contain;display:block">${ad.link?'</a>':''}</div><div class=adg-f><div class=adg-bar><i id=adb></i></div><div class=adg-r><span id=adt></span>${ad.link?`<a class=adg-cta href="${esc(ad.link)}" target=_blank rel="noopener noreferrer">${T('বিস্তারিত দেখুন','Learn more')}</a>`:''}<button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button><button type=button class=adg-skip id=ads hidden></button></div><p class=adg-n>${T('বিজ্ঞাপন শেষ হলে আপনার কমিকস/ভিডিও চালু হবে।','Your comic/video starts right after the ad.')}</p></div>`;
+ el.innerHTML=`<div class=adg-b><span class=adg-t>${T('বিজ্ঞাপন','Ad')}</span><div class=adg-bar><i id=adb></i></div></div><div class=adg-s style="display:grid;place-items:center;background:#000">${ad.link?`<a href="${esc(ad.link)}" target=_blank rel="noopener noreferrer" style="display:block;max-width:100%;max-height:100%">`:''}<img id=adi src="${esc(ad.img)}" alt="Ad" style="max-width:100%;max-height:100%;object-fit:contain;display:block">${ad.link?'</a>':''}</div><div class=adg-f><div class=adg-r><span id=adt></span><button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button><button type=button class=adg-skip id=ads hidden></button></div></div>`;
  document.body.appendChild(el);document.documentElement.classList.add('adg-on');
  const onKey=()=>{};
  const fin=ok=>{if(done)return;done=true;clearInterval(iv);el.remove();document.documentElement.classList.remove('adg-on');document.removeEventListener('keydown',onKey);res(ok)};
  document.addEventListener('keydown',onKey);
  const sb=$('#ads');sb.onclick=()=>{if(!sb.disabled)fin(true)};$('#adc').onclick=()=>fin(true);
- $('#adi').onerror=()=>{$('#adt').textContent=T('বিজ্ঞাপন লোড হয়নি','The ad could not load');$('#adc').hidden=false};
+ $('#adi').onerror=()=>{el.classList.add('err');$('#adt').textContent=T('বিজ্ঞাপন লোড হয়নি','The ad could not load');$('#adc').hidden=false};
  iv=setInterval(()=>{t+=.1;const b=$('#adb');if(b)b.style.width=Math.min(100,t/dur*100)+'%';const rem=Math.ceil(dur-t);$('#adt').textContent=language==='en'?'Ad · '+Math.max(rem,0)+'s':'বিজ্ঞাপন · '+bn(Math.max(rem,0))+' সেকেন্ড';if(dur>sk+1){const r=Math.ceil(sk-t);if(r>0){sb.hidden=true}else{sb.hidden=false;sb.disabled=false;sb.innerHTML=T('বিজ্ঞাপন স্কিপ করুন','Skip ad')}}if(t>=dur)fin(true)},100)})}
 function showAd(ad,item){if(ad&&ad.img)return showImgAd(ad,item);return new Promise(async res=>{
  const el=document.createElement('div');el.id='adg';el.className='adg';
- el.innerHTML=`<div class=adg-b><span class=adg-t>${T('বিজ্ঞাপন','Ad')}</span><small>${esc(ad.name||item.title||'')}</small></div>
+ el.innerHTML=`<div class=adg-b><span class=adg-t>${T('বিজ্ঞাপন','Ad')}</span><div class=adg-bar><i id=adb></i></div></div>
  <div class=adg-s><iframe id=adf src="https://player.vimeo.com/video/${esc(ad.vid)}?${ad.h?'h='+esc(ad.h)+'&':''}controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&playsinline=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" tabindex=-1 title="Ad"></iframe><div class=adg-sh></div><button type=button class=adg-play id=adp hidden aria-label="${T('বিজ্ঞাপন চালান','Play ad')}">${ic('tri')}</button></div>
- <div class=adg-f><div class=adg-bar><i id=adb></i></div><div class=adg-r><span id=adt>${T('বিজ্ঞাপন লোড হচ্ছে...','Loading ad...')}</span><button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button><button type=button class=adg-skip id=ads hidden></button></div><p class=adg-n>${T('বিজ্ঞাপন শেষ হলে আপনার কমিকস/ভিডিও চালু হবে।','Your comic/video starts right after the ad.')}</p></div>`;
+ <div class=adg-f><div class=adg-r><span id=adt>${T('বিজ্ঞাপন লোড হচ্ছে...','Loading ad...')}</span><button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button><button type=button class=adg-skip id=ads hidden></button></div></div>`;
  document.body.appendChild(el);document.documentElement.classList.add('adg-on');
- if(ad.link){const a=document.createElement('a');a.className='adg-cta';a.href=ad.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent=T('বিস্তারিত দেখুন','Learn more');const r=el.querySelector('.adg-r');if(r)r.prepend(a)}
+ 
  let pl,done=false;
  const onKey=()=>{};
  const fin=ok=>{if(done)return;done=true;try{pl&&pl.destroy()}catch{}el.remove();document.documentElement.classList.remove('adg-on');document.removeEventListener('keydown',onKey);res(ok)};
  document.addEventListener('keydown',onKey);
  
- const allow=m=>{if(done)return;$('#adt').textContent=m;const c=$('#adc');c.hidden=false;c.onclick=()=>fin(true)};
+ const allow=m=>{if(done)return;el.classList.add('err');$('#adt').textContent=m;const c=$('#adc');c.hidden=false;c.onclick=()=>fin(true)};
  try{await loadVimeo()}catch{allow(T('বিজ্ঞাপন লোড হয়নি','The ad could not load'));return}
  if(done)return;
  pl=new Vimeo.Player($('#adf'));let dur=0,started=false;
