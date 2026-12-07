@@ -3663,8 +3663,9 @@ const BN=[['home','হোম','home'],['videos','Watch','play'],['news','কো�
 const bnSet=v=>document.querySelectorAll('#bn button').forEach(b=>b.classList.toggle('on',b.dataset.bn===(BN.some(x=>x[0]===v)?v:'settings')));
 const label=(k,b)=>language==='en'?(NAV_EN[k]||LANG_EN[b]||b):b;
 const T=(b,e)=>language==='en'?e:b;
+const NVI={"play": "<svg class=ic viewBox=\"1.2 2.6 21.6 19.6\" aria-hidden=true><defs><mask id=nvwm><rect width=24 height=24 fill=#fff></rect><circle cx=6.8 cy=16.4 r=2.8 fill=#000></circle><circle cx=17.2 cy=16.4 r=2.8 fill=#000></circle></mask></defs><g mask=\"url(#nvwm)\" fill=\"currentColor\"><rect x=\"8.2\" y=\"4.6\" width=\"7.6\" height=\"6.8\" rx=\"2.4\"></rect><rect x=\"2.4\" y=\"8.6\" width=\"8.8\" height=\"12.4\" rx=\"3.8\"></rect><rect x=\"12.8\" y=\"8.6\" width=\"8.8\" height=\"12.4\" rx=\"3.8\"></rect></g></svg>"};
 function renderNavigation(){
- $('#bn').innerHTML=BN.map(([v,t,i])=>{const NL=v==='settings'?T('আরও','More'):label(v,t);return `<button data-go=${v} data-bn=${v} aria-label="${NL}" title="${NL}">${v==='faq'?'<i class=ai-nv></i>':icf(i)}<span>${NL}</span></button>`}).join('');
+ $('#bn').innerHTML=BN.map(([v,t,i])=>{const NL=v==='settings'?T('আরও','More'):label(v,t);return `<button data-go=${v} data-bn=${v} aria-label="${NL}" title="${NL}">${v==='faq'?'<i class=ai-nv></i>':(NVI[i]||icf(i))}<span>${NL}</span></button>`}).join('');
  dr.innerHTML='<div class=gh id=gh></div>';
 }
 renderNavigation();
