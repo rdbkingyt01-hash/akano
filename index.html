@@ -44,7 +44,7 @@ service cloud.firestore{match /databases/{d}/documents{
  match /comics/{x}{allow read:if true;allow create,delete:if adm();allow update:if adm()||(request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views'])&&request.resource.data.views is int&&request.resource.data.views==resource.data.get('views',0)+1);}
  match /pages/{x}{allow read:if true;allow write:if adm();}
  match /gallery/{x}{allow read:if true;allow write:if adm();}
- match /news/{x}{allow read:if true;allow write:if adm();}
+ match /news/{x}{allow read:if true;allow create,delete:if adm();allow update:if adm()||(request.resource.data.diff(resource.data).affectedKeys().hasOnly(['joins'])&&request.resource.data.joins is int&&request.resource.data.joins==resource.data.get('joins',0)+1);}
  match /orders/{x}{allow create:if request.resource.data.keys().hasOnly(['name','email','phone','whatsapp','method','lang','trx','comicId','comic','price','t'])&&request.resource.data.name is string&&request.resource.data.name.size()<200;allow read,update,delete:if adm();}
  match /codes/{c}{allow get:if true;allow list,create,delete:if adm();
   allow update:if adm()||(!('device' in resource.data)&&request.resource.data.diff(resource.data).affectedKeys().hasOnly(['device'])&&request.resource.data.device is string&&request.resource.data.device.size()<80);}
@@ -53,6 +53,12 @@ service cloud.firestore{match /databases/{d}/documents{
  match /comments/{x}{allow read:if true;allow create:if request.resource.data.keys().hasOnly(['l'])&&request.resource.data.l.size()==1&&request.resource.data.l[0].n is string&&request.resource.data.l[0].n.size()<=30&&request.resource.data.l[0].m is string&&request.resource.data.l[0].m.size()<=300;allow update:if request.resource.data.keys().hasOnly(['l'])&&request.resource.data.l.size()==resource.data.l.size()+1&&request.resource.data.l.size()<=300&&request.resource.data.l[request.resource.data.l.size()-1].n is string&&request.resource.data.l[request.resource.data.l.size()-1].n.size()<=30&&request.resource.data.l[request.resource.data.l.size()-1].m is string&&request.resource.data.l[request.resource.data.l.size()-1].m.size()<=300;allow write:if adm();}
  match /subapps/{r}{allow create:if request.resource.data.keys().hasOnly(['name','email','phone','whatsapp','cur','amount','method','trx','ref','status','t'])&&request.resource.data.status=='pending'&&request.resource.data.name is string&&request.resource.data.name.size()<100;allow read,update,delete:if adm();}
  match /coupons/{c}{allow get:if true;allow list,create,delete:if adm();allow update:if adm()||(request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used'])&&request.resource.data.used is int&&request.resource.data.used==resource.data.get('used',0)+1&&resource.data.get('active',true)==true&&(resource.data.get('max',0)==0||request.resource.data.used<=resource.data.get('max',0)));}
+ match /creatorApps/{r}{allow get:if true;allow create:if request.resource.data.keys().hasOnly(['name','email','link','works','n','ref','status','t'])&&request.resource.data.status=='pending'&&request.resource.data.name is string&&request.resource.data.name.size()<100&&request.resource.data.works is list&&request.resource.data.works.size()<=30;allow list,update,delete:if adm();}
+ match /creators/{u}{allow get:if true;
+  allow create:if request.resource.data.keys().hasOnly(['u','email','salt','hash','it','ref','t','i','kh','pic','prev','ver'])&&request.resource.data.u==u&&get(/databases/$(d)/documents/creatorApps/$(request.resource.data.ref)).data.status=='approved'&&request.resource.data.get('pic','').size()<200000&&(!('prev' in request.resource.data)||getAfter(/databases/$(d)/documents/creators/$(request.resource.data.prev[0])).data.get('moved','')==u)&&(!('ver' in request.resource.data)||('prev' in request.resource.data&&get(/databases/$(d)/documents/creators/$(request.resource.data.prev[0])).data.get('ver',false)==true));
+  allow update:if adm()||('kh' in resource.data&&!('moved' in resource.data)&&request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pk','i','kh','salt','hash','it','pic','moved','et'])&&request.resource.data.i==resource.data.i+1&&request.resource.data.pk is string&&hashing.sha256(request.resource.data.pk).toHexString().lower()==resource.data.kh&&request.resource.data.get('pic','').size()<200000);
+  allow list,delete:if adm();}
+ match /creatorResets/{r}{allow create:if request.resource.data.keys().hasOnly(['u','email','status','t'])&&request.resource.data.status=='pending';allow read,update,delete:if adm();}
  match /admins/{u}{allow get:if request.auth!=null&&request.auth.uid==u;allow list,write:if adm();}
 }}
 ধাপ ৩ - প্রথম অ্যাডমিন (একবারই):
@@ -4783,7 +4789,7 @@ const crRnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'abcdefghjk
 /* creator edit keys + verified badge (2 works at 10K views = auto, admin can also give it) */
 const crK=(p,salt,i)=>crHash(p,salt+':k'+i,60000);
 const crSha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
-const CR_AV=10000,crDocC={};
+const CR_AV=10000,CR_AUTO=false,crDocC={};
 window.crDoc=async(u,f)=>{u=String(u||'').replace(/^@+/,'').trim().toLowerCase();if(!u)return null;const k='akCrD_'+u;
  if(!f){if(crDocC[u]&&Date.now()-crDocC[u].t<6e5)return crDocC[u].d;try{const c=JSON.parse(localStorage[k]||'null');if(c&&Date.now()-c.t<6e5){crDocC[u]=c;return c.d}}catch{}}
  let d=null;try{const x=await getDoc(doc(db,'creators',u));d=x.exists()?x.data():null}catch{return crDocC[u]?crDocC[u].d:null}
@@ -4836,7 +4842,7 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
    ok:d=>{const w=[...new Set(d.w.split(/\s+/).filter(Boolean))];return!W_RE.test(d.link)?T('কাজের লিংক https:// দিয়ে শুরু হতে হবে','Work link must start with https://'):w.some(x=>!W_RE.test(x))?T('ঐচ্ছিক লিংকগুলোও https:// দিয়ে শুরু হতে হবে','Optional links must also start with https://'):''}}],
   last:T('আবেদন জমা দিন','Submit application'),dt:T('আবেদন জমা হয়েছে','Application sent'),
   finish:async d=>{const w=[...new Set(d.w.split(/\s+/).filter(Boolean))].slice(0,5);d.ref='CA'+crRnd(10).toUpperCase();akCtSave({email:d.email});
-   try{await setDoc(doc(db,'creatorApps',d.ref),{name:d.name.slice(0,100),email:d.email.toLowerCase().slice(0,120),link:d.link.slice(0,300),works:w.map(x=>x.slice(0,300)),n:w.length,ref:d.ref,status:'pending',t:Date.now()});LSs('akCrA',{ref:d.ref,status:'pending',email:d.email});return''}catch{return T('জমা হয়নি, আবার চেষ্টা করুন','Could not submit, try again.')}},
+   try{await setDoc(doc(db,'creatorApps',d.ref),{name:d.name.slice(0,100),email:d.email.toLowerCase().slice(0,120),link:d.link.slice(0,300),works:w.map(x=>x.slice(0,300)),n:w.length,ref:d.ref,status:'pending',t:Date.now()});LSs('akCrA',{ref:d.ref,status:'pending',email:d.email});return''}catch(e){const c=String((e&&e.code)||'').replace('firestore/','');try{console.error('creatorApps submit failed',e)}catch{}return c==='permission-denied'?T('জমা হয়নি (permission-denied): Firestore Rules-এ creatorApps রুল নেই বা মিলছে না। অ্যাডমিনকে জানান।','Could not submit (permission-denied): the creatorApps Firestore rule is missing or does not match. Tell the admin.'):(c==='unavailable'||c==='deadline-exceeded'||!navigator.onLine)?T('ইন্টারনেট সংযোগে সমস্যা, আবার চেষ্টা করুন','No connection. Check your internet and try again.'):T('জমা হয়নি ('+(c||'unknown')+'), আবার চেষ্টা করুন','Could not submit ('+(c||'unknown')+'), try again.')}},
   done:d=>'<div class="cr-ref"><b>'+esc(d.ref)+'</b><button type="button" data-copy="ref">'+T('কপি','Copy')+'</button></div><p class="cr-note">'+T('অ্যাডমিন আপনার কাজ যাচাই করবেন। অনুমোদন হলে প্রোফাইল থেকে অ্যাকাউন্ট খুলতে পারবেন।','The admin will review your work. Once approved, open your account from Profile.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('ঠিক আছে','Got it')+'</button>'})};
  const pend=a=>{const d={ref:a.ref};view({d,name:T('আবেদনের অবস্থা','Application status'),
   steps:[{t:T('আবেদনের অবস্থা','Application status'),h:d=>'<h2 class="cr-h">'+T('যাচাই চলছে','Under review')+'</h2><p class="cr-p">'+T('অনুমোদন হলে এখানে অ্যাকাউন্ট খোলার অপশন আসবে।','When approved, the account option appears here.')+'</p><div class="cr-ref"><b>'+esc(d.ref)+'</b><button type="button" data-copy="ref">'+T('কপি','Copy')+'</button></div>',ok:()=>''}],
@@ -4877,7 +4883,7 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
   try{vv2=await vviews(vs.map(x=>x.id))}catch{}
   const sm=(a,f)=>a.reduce((t,x)=>t+(+f(x)||0),0),vc=sm(vs,x=>vv2[x.id]),cc=sm(cs,x=>x.views),fc=sm(fs,x=>x.views||x.v),N=k=>language==='en'?String(k):bn(k);
   const hits=[...cs.map(x=>x.views),...vs.map(x=>vv2[x.id]),...fs.map(x=>x.views||x.v)].filter(v=>(+v||0)>=CR_AV).length;
-  const ver=!!(cd&&cd.ver)||VSET.has(u)||hits>=2||cs.some(c=>{try{return crL(c).some(q=>m(q[0])&&q[1])}catch{return false}})||vs.some(x=>ownerL(x).some(q=>m(q[0])&&q[1]))||fs.some(x=>(m(x.owner)&&x.owv)||(m(x.owner2)&&x.owv2));
+  const ver=!!(cd&&cd.ver)||VSET.has(u)||(CR_AUTO&&hits>=2)||cs.some(c=>{try{return crL(c).some(q=>m(q[0])&&q[1])}catch{return false}})||vs.some(x=>ownerL(x).some(q=>m(q[0])&&q[1]))||fs.some(x=>(m(x.owner)&&x.owv)||(m(x.owner2)&&x.owv2));
   if(!host)return;
   page(T('ড্যাশবোর্ড','Dashboard'),HD(ver,cd&&cd.pic)+'<div class="crd-g"><div class="crd-s w"><b>'+N(vc+cc+fc)+'</b><small>'+T('মোট ভিউ','Total views')+'</small></div><div class="crd-s"><b>'+N(vs.length)+'</b><small>'+T('ভিডিও','Videos')+' · '+N(vc)+' '+T('ভিউ','views')+'</small></div><div class="crd-s"><b>'+N(cs.length)+'</b><small>'+T('কমিকস','Comics')+' · '+N(cc)+' '+T('ভিউ','views')+'</small></div><div class="crd-s"><b>'+N(fs.length)+'</b><small>'+T('ফ্লিকস','Flicks')+' · '+N(fc)+' '+T('ভিউ','views')+'</small></div></div>'+(ver?'':'<p class="cr-p" style="margin-top:14px">'+T('২টি কাজে ১০,০০০+ ভিউ হলে ভেরিফায়েড ব্যাজ নিজে থেকেই পাবেন','You get the verified badge automatically once 2 works pass 10,000 views')+' · '+N(Math.min(hits,2))+'/'+N(2)+'</p>'),ft)};
  const edit=async()=>{const u0=crSessU();if(!u0)return intro();let f0=null;try{const x=await getDoc(doc(db,'creators',u0));f0=x.exists()?x.data():null}catch{}
@@ -4919,8 +4925,8 @@ html body .pf2 .pf2-r{display:flex;align-items:center;gap:14px;padding:15px 0}
 html body .pf2 .pf2-r+.pf2-r{border-top:1px solid #f0f0f3}
 html body .pf2 .pf2-r i{width:28px;height:28px;display:grid;place-items:center;flex:none;font-style:normal;color:#111}
 html body .pf2 .pf2-r i svg{width:28px;height:28px}
-html body .pf2 .pf2-r span{flex:1;font-size:14.5px;font-weight:400;color:#2a2a2e}
-html body .pf2 .pf2-r b{font-size:16px;font-weight:600;color:#111}
+html body .pf2 .pf2-r span{flex:1;font-size:15px;font-weight:600;color:#1f1f23}
+html body .pf2 .pf2-r b{font-size:16px;font-weight:700;color:#111}
 html body .pf2 .pf2-r i .ic{width:26px;height:26px}
 html body .pf2 .pf2-bt .pfx-ed,html body .pf2 .pf2-bt .pfx-ed.pfx-cr{background:#111!important;color:#fff!important;border:0!important;box-shadow:none!important}
 .sx+.crs-l{display:flex;flex-direction:column;gap:4px;margin:0 0 14px}
@@ -4940,32 +4946,34 @@ html body .pf2 .pf2-t{background:#fff;border-radius:20px;padding:14px 6px 12px;t
 html body .pf2 .pf2-t svg{width:28px;height:28px;display:block;margin:0 auto 8px;color:#111}
 html body .pf2 .pf2-t b{display:block;font-size:21px;font-weight:700;line-height:1.1;color:#111}
 html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:#7a7a82}
-#cpf{position:fixed;inset:0;z-index:2147482700;background:linear-gradient(180deg,#d7f1ff 0,#fff 300px) #fff;color:#111;overflow-y:auto;overscroll-behavior:contain;animation:cpin .18s ease-out}
+#cpf{position:fixed;inset:0;z-index:2147482700;background:#f4f5f8;color:#111;overflow-y:auto;overscroll-behavior:contain;animation:cpin .18s ease-out}
 @keyframes cpin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #cpf .cpf-in{max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
-#cpf .cpf-bk{width:44px;height:44px;border:0;background:none;color:#111;display:grid;place-items:center;border-radius:50%;padding:0;cursor:pointer}
-#cpf .cpf-bk svg{width:26px;height:26px}
-#cpf .cpf-av{width:104px;height:104px;border-radius:50%;margin:6px auto 0;display:grid;place-items:center;color:#fff;font-size:44px;font-weight:700;text-transform:uppercase}
-#cpf .cpf-nm{display:flex;align-items:center;justify-content:center;margin:14px 0 0;font-size:27px;font-weight:600;letter-spacing:-.01em}
-#cpf .cpf-nm .vtk{width:24px!important;height:24px!important;margin-left:7px!important;cursor:default}
-#cpf .cpf-sub{text-align:center;color:#6b6b72;font-size:14px;margin-top:4px}
-#cpf .cpf-t3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
-#cpf .cpf-t3 div{background:#fff;border-radius:20px;padding:14px 6px 12px;text-align:center;box-shadow:0 1px 0 #ececf1}
-#cpf .cpf-t3 svg{width:30px;height:30px;display:block;margin:0 auto 8px;color:#111}
-#cpf .cpf-t3 b{display:block;font-size:21px;font-weight:700;line-height:1.1}
-#cpf .cpf-t3 small{display:block;margin-top:4px;font-size:12.5px;color:#7a7a82}
-#cpf .cpf-tabs{display:flex;gap:6px;margin:22px 0 4px;border-bottom:1px solid #ececf1;overflow-x:auto;scrollbar-width:none}
-#cpf .cpf-tabs button{border:0;background:none;font:inherit;font-size:15.5px;font-weight:600;color:#7a7a82;padding:10px 14px 11px;white-space:nowrap;cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px}
-#cpf .cpf-tabs button.on{color:#111;border-bottom-color:#111}
+#cpf .cpf-bk{width:44px;height:44px;border:0;background:#ebebef;color:#111;display:grid;place-items:center;border-radius:14px;padding:0;cursor:pointer}
+#cpf .cpf-bk svg{width:24px;height:24px}
+#cpf .cpf-av{width:122px;height:122px;border-radius:50%;margin:8px auto 0;display:grid;place-items:center;color:#fff;font-size:50px;font-weight:700;text-transform:uppercase}
+html body .pf2 .pf2-sv{text-align:center;margin-top:8px;font-size:15px;font-weight:600;color:#111}
+html body .pf2 .pf2-sv[hidden]{display:none}
+html body .pf2 .pfs-id small{margin-top:4px}
+#cpf .pf2-nm{margin-top:14px}
+#cpf .cpf-tabs{margin:20px 0 6px;padding-bottom:4px}
+#cpf .qst-tab .ic,#cpf .qst-tab svg.ct{width:22px;height:22px;flex:none}
 #cpf .cpf-h{font-size:17px;font-weight:700;margin:18px 0 10px}
-#cpf .cpf-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#cpf .cpf-g.f{grid-template-columns:repeat(3,1fr);gap:8px}
+#cpf .cpf-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#cpf .cpf-g.f{grid-template-columns:repeat(3,1fr);gap:10px}
 #cpf .cpf-i{border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0}
-#cpf .cpf-i .th{display:block;width:100%;border-radius:14px;background:#e9e9ee center/cover no-repeat;overflow:hidden}
-#cpf .cpf-i.c .th{aspect-ratio:3/4}#cpf .cpf-i.v .th{aspect-ratio:16/9}#cpf .cpf-i.f .th{aspect-ratio:9/16}
-#cpf .cpf-i b{display:block;margin-top:7px;font-size:13.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#cpf .cpf-i small{display:flex;align-items:center;gap:10px;margin-top:3px;font-size:12px;color:#7a7a82}
-#cpf .cpf-i small svg{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
+#cpf .cpf-i .th{position:relative;display:block;width:100%;background:#e9e9ee center/cover no-repeat;overflow:hidden}
+#cpf .cpf-i .kd{position:absolute;left:7px;top:7px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.25);font-style:normal}
+#cpf .cpf-i .kd svg{width:19px;height:19px}
+#cpf .cpf-i.c .th{aspect-ratio:3/4;border-radius:8px;border:3px solid #14141A;box-shadow:4px 4px 0 #14141A}
+#cpf .cpf-i.v .th{aspect-ratio:16/9;border-radius:18px;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+#cpf .cpf-i.v .th::after{content:"";position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center/20px no-repeat}
+#cpf .cpf-i.f .th{aspect-ratio:9/16;border-radius:24px;box-shadow:inset 0 0 0 3px #e10600}
+#cpf .cpf-i.f .kd{left:auto;right:7px}
+#cpf .cpf-i b{display:block;margin-top:9px;font-size:13.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#cpf .cpf-i small{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;margin-top:4px;font-size:12.5px;color:#7a7a82;white-space:nowrap}
+#cpf .cpf-i small span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex:none}
+#cpf .cpf-i small svg,#cpf .cpf-i small svg.ct{width:16px!important;height:16px!important;flex:none;margin:0!important;vertical-align:0}
 #cpf .cpf-em{text-align:center;color:#8a8a90;padding:36px 0;font-size:14.5px}
 `;document.head.appendChild(st);
 
@@ -4980,11 +4988,13 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
   try{vv2=await vviews(vs.map(x=>x.id))}catch{}
   try{bm=await bgMap()}catch{}
   const hits=[...cs.map(x=>x.views),...vs.map(x=>vv2[x.id]),...fs.map(x=>x.views||x.v)].filter(v=>(+v||0)>=CR_AV).length;
-  const ver=!!(cd&&cd.ver)||VSET.has(u)||hits>=2||cs.some(c=>{try{return crL(c).some(q=>mm(q[0])&&q[1])}catch{return false}})||vs.some(x=>ownerL(x).some(q=>mm(q[0])&&q[1]))||fs.some(x=>(mm(x.owner)&&x.owv)||(mm(x.owner2)&&x.owv2));
+  const ver=!!(cd&&cd.ver)||VSET.has(u)||(CR_AUTO&&hits>=2)||cs.some(c=>{try{return crL(c).some(q=>mm(q[0])&&q[1])}catch{return false}})||vs.some(x=>ownerL(x).some(q=>mm(q[0])&&q[1]))||fs.some(x=>(mm(x.owner)&&x.owv)||(mm(x.owner2)&&x.owv2));
   const sum=(a,f)=>a.reduce((t,x)=>t+(+f(x)||0),0);
   return{u,pic:(cd&&cd.pic)||'',hits,cs,vs,fs,vv2,bm,ver,views:sum(cs,x=>x.views)+sum(vs,x=>vv2[x.id])+sum(fs,x=>x.views||x.v),up:cs.length+vs.length+fs.length,bg:sum(cs,x=>bm['c:'+x.id])+sum(vs,x=>bm['v:'+x.id])+sum(fs,x=>bm['f:'+x.id])}
  };
 
+ window.pfNm=(n,v,s,o)=>{o=o||{};return'<div class=pf2-nm><b'+(o.id?' id='+o.id:'')+'>@'+n+'</b>'+(v||'')+'</div><div class=pf2-sv'+(o.sid?' id='+o.sid:'')+(s?'':' hidden')+'>'+(s||'')+'</div>'};
+ window.pfSv=r=>{const N=kf,vd=(r.vs||[]).length+(r.fs||[]).length,cm=(r.cs||[]).length;return N(r.views||0)+' '+T('ভিউ','views')+' • '+N(vd)+' '+T('ভিডিও','videos')+(cm?' • '+N(cm)+' '+T('কমিক','comics'):'')};
  let ov=null;
  const shut=()=>{if(ov){ov.remove();ov=null;document.documentElement.classList.remove('clp-on')}};
  const BK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
@@ -5002,15 +5012,15 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
   if(!r||!r.ver){shut();aToast(T('এই ক্রিয়েটরের প্রোফাইল পাওয়া যায়নি','This creator has no public profile'));return}
   const N=kf,all={c:r.cs,v:r.vs,f:r.fs};
   const eyeS='<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 4.5C6.8 4.5 3 8.6 1.8 11.2a1.7 1.7 0 000 1.6C3 15.4 6.8 19.5 12 19.5s9-4.1 10.2-6.7a1.7 1.7 0 000-1.6C21 8.6 17.2 4.5 12 4.5zm0 3.2a4.3 4.3 0 110 8.6 4.3 4.3 0 010-8.6z"/></svg>';
+  const KI=k=>k==='c'?PF2_CM:k==='v'?NVI.play:ctile('autoplay');
   const item=(k,x)=>{const th=k==='c'?x.cover:(x.thumb||x.th||''),ttl=x.title||x.t||'',vw=k==='v'?r.vv2[x.id]:(x.views||x.v),bg=+r.bm[k+':'+x.id]||0;
-   return '<button type=button class="cpf-i '+k+'" data-k="'+k+'" data-i="'+esc(x.id)+'"><span class=th style="background-image:url(\''+esc(th||'')+'\')"></span><b>'+esc(ttl)+'</b><small><span>'+eyeS+N(vw||0)+'</span><span>'+PF2_BG+N(bg)+'</span></small></button>'};
+   return '<button type=button class="cpf-i '+k+'" data-k="'+k+'" data-i="'+esc(x.id)+'"><span class=th style="background-image:url(\''+esc(th||'')+'\')"><i class=kd>'+KI(k)+'</i></span><b>'+esc(ttl)+'</b><small><span>'+eyeS+N(vw||0)+'</span><span>'+PF2_BG+N(bg)+'</span></small></button>'};
   const sec=(k,l)=>all[k].length?'<div class=cpf-h>'+l+' · '+N(all[k].length)+'</div><div class="cpf-g'+(k==='f'?' f':'')+'">'+all[k].map(x=>item(k,x)).join('')+'</div>':'';
   const L={c:T('কমিকস','Comics'),v:T('ভিডিও','Videos'),f:T('ফ্লিকস','Flicks')};
   const body=t=>{const ks=t==='all'?['c','v','f']:[t],h=ks.map(k=>sec(k,L[k])).join('');return h||'<p class=cpf-em>'+T('এখনো কিছু আপলোড নেই','Nothing uploaded yet')+'</p>'};
-  const tb=(t,l)=>'<button type=button data-t="'+t+'"'+(t==='all'?' class=on':'')+'>'+l+'</button>';
-  ov.innerHTML='<div class=cpf-in><button type=button class=cpf-bk data-bk aria-label="Back">'+BK+'</button><div class=cpf-av style="background:'+(r.pic?'url(\''+esc(r.pic)+'\') center/cover':hue(r.u))+'">'+(r.pic?'':esc(r.u[0]))+'</div><h1 class=cpf-nm>@'+esc(r.u)+vtk()+'</h1><div class=cpf-sub>'+T('অফিসিয়াল ক্রিয়েটর','Official creator')+'</div>'
-   +'<div class=cpf-t3><div>'+PF2_EY+'<b>'+N(r.views)+'</b><small>'+T('মোট ভিউ','Total views')+'</small></div><div>'+PF2_UP+'<b>'+N(r.up)+'</b><small>'+T('আপলোড','Uploaded')+'</small></div><div>'+PF2_BG+'<b>'+N(r.bg)+'</b><small>'+T('মোট বার্গার','Total burgers')+'</small></div></div>'
-   +'<div class=cpf-tabs>'+tb('all',T('সব','All'))+(r.cs.length?tb('c',L.c+' '+N(r.cs.length)):'')+(r.vs.length?tb('v',L.v+' '+N(r.vs.length)):'')+(r.fs.length?tb('f',L.f+' '+N(r.fs.length)):'')+'</div><div id=cpfb>'+body('all')+'</div></div>';
+  const tb=(t,l,ic,n)=>'<button type="button" class="qst-tab'+(t==='all'?' on':'')+'" data-t="'+t+'">'+(ic||'')+l+(n!=null?'<small>'+N(n)+'</small>':'')+'</button>';
+  ov.innerHTML='<div class="cpf-in pf2"><button type=button class=cpf-bk data-bk aria-label="Back">'+BK+'</button><div class=cpf-av style="background:'+(r.pic?'url(\''+esc(r.pic)+'\') center/cover':hue(r.u))+'">'+(r.pic?'':esc(r.u[0]))+'</div>'+window.pfNm(esc(r.u),vtk(),window.pfSv(r))
+   +'<div class="qst-tabs cpf-tabs">'+tb('all',T('সব','All'))+(r.cs.length?tb('c',L.c,PF2_CM,r.cs.length):'')+(r.vs.length?tb('v',L.v,NVI.play,r.vs.length):'')+(r.fs.length?tb('f',L.f,ctile('autoplay'),r.fs.length):'')+'</div><div id=cpfb>'+body('all')+'</div></div>';
   ov.onclick=ev=>{
    if(ev.target.closest('[data-bk]')){shut();return}
    const tb2=ev.target.closest('.cpf-tabs [data-t]');if(tb2){ov.querySelectorAll('.cpf-tabs button').forEach(x=>x.classList.toggle('on',x===tb2));ov.querySelector('#cpfb').innerHTML=body(tb2.dataset.t);return}
@@ -6487,7 +6497,7 @@ async function about(){
 }
 const PS=b=>'<svg class=ct viewBox="0 0 24 24" aria-hidden="true">'+b+'</svg>';
 const PF2_FL=PS('<path d="M12.2 2.2c3.9 4.1 7.3 7.7 7.3 12.3a7.5 7.5 0 01-15 0c0-2.8 1.5-4.9 3.2-6.8.4 1.7 1.1 2.8 2.1 3.4-.4-3.2.3-6 2.4-8.9z" fill="#FFC21A"/><circle cx="12" cy="16.2" r="2.7" fill="#14141A"/>'),
-PF2_CM=PS('<rect x="4.6" y="2.2" width="4" height="9.4" rx="2" fill="#FFC21A"/><rect x="10" y="1.2" width="4" height="10.4" rx="2" fill="#FFC21A"/><rect x="15.4" y="2.2" width="4" height="9.4" rx="2" fill="#FFC21A"/><path d="M2 11h20v1.6l-1.5 7.3A3.6 3.6 0 0116.95 22.8H7.05a3.6 3.6 0 01-3.52-2.9L2 12.6z" fill="#14141A"/><rect x="8.2" y="15.4" width="7.6" height="2.8" rx="1.4" fill="#FFC21A"/>'),
+PF2_CM=PS('<rect x="4.6" y="2.2" width="4" height="9.4" rx="2" fill="#14141A"/><rect x="10" y="1.2" width="4" height="10.4" rx="2" fill="#14141A"/><rect x="15.4" y="2.2" width="4" height="9.4" rx="2" fill="#14141A"/><path d="M2 11h20v1.6l-1.5 7.3A3.6 3.6 0 0116.95 22.8H7.05a3.6 3.6 0 01-3.52-2.9L2 12.6z" fill="#E8362D"/><rect x="8.2" y="15.4" width="7.6" height="2.8" rx="1.4" fill="#FFC21A"/>'),
 PF2_EY=PS('<ellipse cx="7.3" cy="12" rx="4.3" ry="6.6" fill="#FFC21A"/><ellipse cx="16.7" cy="12" rx="4.3" ry="6.6" fill="#FFC21A"/><ellipse cx="8.6" cy="13.2" rx="2.1" ry="3" fill="#14141A"/><ellipse cx="18" cy="13.2" rx="2.1" ry="3" fill="#14141A"/>'),
 PF2_UP=PS('<path d="M2.6 9.6c0-1 .6-1.7 1.6-1.9L15.6 4.4v15.2L4.2 16.3c-1-.2-1.6-.9-1.6-1.9z" fill="#3DB8FF"/><rect x="14.6" y="3" width="6.8" height="18" rx="3.2" fill="#14141A"/><rect x="6.6" y="16.6" width="3.6" height="4.6" rx="1.6" fill="#3DB8FF"/>'),
 PF2_BG=ctile('burger');
@@ -6497,10 +6507,10 @@ function profile(){
  const CAM='<svg viewBox="0 0 24 24" width=18 height=18 fill=currentColor aria-hidden=true><path fill-rule="evenodd" d="M9 4a1 1 0 00-.8.4L7.1 6H5a3 3 0 00-3 3v8a3 3 0 003 3h14a3 3 0 003-3V9a3 3 0 00-3-3h-2.1l-1.1-1.6A1 1 0 0015 4H9zm3 4.5a4 4 0 110 8 4 4 0 010-8zm0 2a2 2 0 100 4 2 2 0 000-4z"/></svg>',CMX='<svg viewBox="0 0 24 24" aria-hidden=true><rect x=3 y=3 width=8 height=10 rx=2.2 fill="#1cb0f6"/><rect x=13 y=3 width=8 height=6 rx=2.2 fill="#ff9600"/><rect x=13 y=11 width=8 height=10 rx=2.2 fill="#ff5ea8"/><rect x=3 y=15 width=8 height=6 rx=2.2 fill="#58cc02"/></svg>';
  const PEN='<svg viewBox="0 0 24 24" width=18 height=18 fill=currentColor aria-hidden=true><path d="M16.9 3.3a2.4 2.4 0 013.4 3.4L8.6 18.4l-4.9 1.2a.6.6 0 01-.7-.7l1.2-4.9L16.9 3.3z"/></svg>';
  $('#app').innerHTML=`<div class="sec pfp pf2"><div class=st-top><button class=st-c data-go=settings aria-label="${T('ফিরে যান','Back')}">${ic('arrow')}</button><h1>${T('প্রোফাইল','Profile')}</h1><span class=st-c style="visibility:hidden"></span></div>
-  <div class=pfs><div class=pfs-cv id=pfCv style="background:${pfCv(p.a)}"></div><div class=pfs-hd><button type=button class=pfx-av id=pfAvB aria-label="${T('অবতার বদলান','Change avatar')}"><span id=pfAv>${pfAv(p,92)}</span><i class=pfx-cam>${CAM}</i></button></div><div class=pfs-id><div class=pf2-nm><b id=pfUn>@${esc(p.u)}</b><span id=pf2vf></span></div><small>${T('যোগ দিয়েছেন','Joined')} ${pfJoin(p)}</small><div class=pf2-bt><button type=button class=pfx-ed id=pfEd aria-label="${T('নাম বদলান','Edit name')}">${T('পরিবর্তন','Change')}</button><button type=button class="pfx-ed pfx-cr" id=pfCr>${T('ক্রিয়েটর হোন','Be a creator')}</button></div></div>
-  <div class=pf2-l id=pf2l><div class=pf2-r><i>${icf('flame')}</i><span>${T('স্ট্রিক','Streak')}</span><b>${nn(st.streak)}</b></div><div class=pf2-r><i>${PF2_CM}</i><span>${T('কমিক পড়া','Comic reads')}</span><b>${nn(st.read)}</b></div>${crSessU()?`<div class=pf2-r><i>${PF2_EY}</i><span>${T('মোট ভিউ','Total views')}</span><b data-s=views>${nn(0)}</b></div><div class=pf2-r><i>${PF2_UP}</i><span>${T('আপলোড করা','Uploaded')}</span><b data-s=up>${nn(0)}</b></div><div class=pf2-r><i>${PF2_BG}</i><span>${T('মোট বার্গার','Total burgers')}</span><b data-s=bg>${nn(0)}</b></div>`:''}</div>
+  <div class=pfs><div class=pfs-cv id=pfCv style="background:${pfCv(p.a)}"></div><div class=pfs-hd><button type=button class=pfx-av id=pfAvB aria-label="${T('অবতার বদলান','Change avatar')}"><span id=pfAv>${pfAv(p,92)}</span><i class=pfx-cam>${CAM}</i></button></div><div class=pfs-id>${window.pfNm(esc(p.u),'<span id=pf2vf></span>','',{id:'pfUn',sid:'pf2sv'})}<small>${T('যোগ দিয়েছেন','Joined')} ${pfJoin(p)}</small><div class=pf2-bt><button type=button class=pfx-ed id=pfEd aria-label="${T('নাম বদলান','Edit name')}">${T('পরিবর্তন','Change')}</button><button type=button class="pfx-ed pfx-cr" id=pfCr>${T('ক্রিয়েটর হোন','Be a creator')}</button></div></div>
+  <div class=pf2-l id=pf2l><div class=pf2-r><i>${icf('flame')}</i><span>${T('স্ট্রিক','Streak')}</span><b>${nn(st.streak)}</b></div><div class=pf2-r><i>${PF2_CM}</i><span>${T('কমিক পড়া','Comic reads')}</span><b>${nn(st.read)}</b></div></div>
   </div></div>`;
-  try{const cu=crSessU();if(cu&&window.cpStats)window.cpStats(cu).then(r=>{const g=document.getElementById('pf2l');if(!g)return;g.querySelector('[data-s=views]').textContent=kf(r.views);g.querySelector('[data-s=up]').textContent=kf(r.up);g.querySelector('[data-s=bg]').textContent=kf(r.bg);const v=document.getElementById('pf2vf');if(v&&r.ver)v.innerHTML=vtk()}).catch(()=>{})}catch{}
+  try{const cu=crSessU();if(cu&&window.cpStats)window.cpStats(cu).then(r=>{const s=document.getElementById('pf2sv');if(s){s.innerHTML=window.pfSv(r);s.hidden=false}const v=document.getElementById('pf2vf');if(v&&r.ver)v.innerHTML=vtk()}).catch(()=>{})}catch{}
  $('#pfAvB').onclick=async()=>{await avCfg();const q0=pfGet(),o=qFloat(`<h2>${T('অবতার বেছে নিন','Choose avatar')}</h2><div class=pfx-g>${AVK.filter(avShow).map(k=>`<button type=button class="pfx-o${k===q0.a?' on':''}${avOk(k)?'':' lk'}" data-av="${k}" aria-label="${T(AVN[k][0],AVN[k][1])}">${avSvg(k,64)}${avOk(k)?'':LOCKI}${(avLtd(k)&&avFreeNow(k)&&!((LS.get('akAvU',{})||{})[k]))?`<span class=pfx-ltd>${avLeft(k)||T('সীমিত','Limited')}</span>`:''}</button>`).join('')}</div>`);
   o.querySelector('.pfx-g').onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;if(!avOk(b.dataset.av)){aToast(avLtd(b.dataset.av)?T('সীমিত সময়ে কোয়েস্ট সম্পন্ন করে এই অবতার নিন','Complete a quest during this limited time to get this avatar'):T('কোয়েস্ট সম্পন্ন করে এই অবতার আনলক করুন','Complete a quest to unlock this avatar'));return}const q=pfGet();{const au=LS.get('akAvU',{})||{};if(!au[q.a]){au[q.a]=Date.now();LS.set('akAvU',au)}}q.a=b.dataset.av;if(avFreeNow(q.a)){const au2=LS.get('akAvU',{})||{};au2[q.a]=Date.now();LS.set('akAvU',au2)}LS.set('akProf',q);const a=$('#pfAv');if(a)a.innerHTML=avSvg(q.a,92);const cv=$('#pfCv');if(cv)cv.style.background=pfCv(q.a);pfHdr();o.remove()};
   list('news').then(nn=>{const nw=Date.now();nn.forEach(x=>{if(!x.ra||!AVL[x.ra]||avOk(x.ra)||(x.end&&x.end<nw))return;const b=o.querySelector('[data-av="'+x.ra+'"]');if(!b||b.querySelector('.pfx-tm'))return;let t=T('কোয়েস্ট','Quest');if(x.end){const l=x.end-nw,h=Math.ceil(l/36e5);t=h>=48?T(bn(Math.ceil(l/864e5))+' দিন',Math.ceil(l/864e5)+'d'):T(bn(h)+' ঘণ্টা',h+'h')}b.insertAdjacentHTML('beforeend','<i class=pfx-tm>'+t+'</i>')})}).catch(()=>{})};
