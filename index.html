@@ -2555,6 +2555,7 @@ button:not(:disabled):active,.card:active,.vc:active{transform:scale(.96)}
 .qst-ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
 .qst-b h2{margin-top:0}
 .qst-b p a{color:#111;text-decoration:underline;word-break:break-all}
+html body .qst-b a,html body .qst a,html body .qp-tip a,html body .qst-d a{font-weight:600!important;color:#111!important;text-decoration:underline;text-underline-offset:2px}
 .qst-top{display:flex;align-items:center;gap:12px;margin:2px 0 14px}.qst-top h1{margin:0}
 .qst-bk{flex:none;width:44px;height:44px;border-radius:14px;background:#fff;border:2px solid #e5e5e5;border-bottom:4px solid #d6d6d6;display:flex;align-items:center;justify-content:center;color:#111;padding:0;cursor:pointer}
 .qst-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 16px;padding-bottom:2px}
@@ -2926,7 +2927,7 @@ html[lang=bn] body,html[lang=bn] body *:not(input):not(textarea){letter-spacing:
 /* quest claim: black when ready */
 .dq-c.rd{background:#111!important;border-color:#111!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 /* settings rows: iOS-style font, no chevrons */
-.st-row,.st-row span,.st-row em{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Roboto','Hind Siliguri',system-ui,sans-serif!important}
+.st-row,.st-row span,.st-row em,.st-row small,.st-row b{font-family:Arial,Helvetica,'Hind Siliguri',sans-serif!important}
 .st-row{font-size:16px;font-weight:600;letter-spacing:-.01em;color:#151517}
 .st-row em{font-weight:500;font-size:15px;color:#9a9aa1}
 .st-row>.ic,.st-row>svg:not(.ic){width:21px;height:21px;color:#8e8e93}
@@ -3830,7 +3831,7 @@ async function settings(){
    ${row('flame',T('আমার ব্যাজ','My Badges'),'badges')}
    
    <button class="st-row" id=stDs type=button>${ctile('saver')}<span>${T('ডেটা সেভার','Data saver')}</span><i class="st-sw${DS()?' on':''}" role=switch aria-checked="${DS()}"></i></button>
-   <button class="st-row" id=stAp type=button>${ctile('autoplay')}<span>${T('অটোপ্লে — পরের পর্ব নিজে চলবে','Autoplay next episode')}</span><i class="st-sw${AP()?' on':''}" role=switch aria-checked="${AP()}"></i></button>
+   <button class="st-row" id=stAp type=button>${ctile('autoplay')}<span>${T('পরের পর্ব অটোপ্লে','Autoplay next episode')}</span><i class="st-sw${AP()?' on':''}" role=switch aria-checked="${AP()}"></i></button>
   </div>
   <div class=st-g>
    ${row('fragiks','Fragiks','faq')}
