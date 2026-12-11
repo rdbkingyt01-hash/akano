@@ -3748,6 +3748,12 @@ $('#sq').innerHTML=ic('search');
 /* ===== Full-screen search page (YouTube style) ===== */
 const SPH={get(){try{return JSON.parse(localStorage.akSh||'[]').filter(x=>typeof x==='string')}catch{return[]}},set(a){try{localStorage.akSh=JSON.stringify(a.slice(0,12))}catch{}},add(q){q=String(q||'').trim();if(!q)return;this.set([q,...this.get().filter(x=>x.toLowerCase()!==q.toLowerCase())])}};
 let spOn=false,spTok=0,spD=0,spSd=null;
+/* creator accounts in search: only verified creators (auto 2×10K views or admin-given) */
+function crSrch(hit,vl,fl){try{const ns=new Set(VSET),ad=q=>{if(q&&q[0]&&q[1])ns.add(q[0].toLowerCase())};
+ (vl||[]).forEach(x=>ownerL(x).forEach(ad));Object.values(comics||{}).forEach(x=>{try{crL(x).forEach(ad)}catch{}});(fl||[]).forEach(x=>{ad([x.owner,x.owv]);ad([x.owner2,x.owv2])});
+ const ls=n=>{try{const c=JSON.parse(localStorage['akCrD_'+n]||'null');return(c&&c.d)||null}catch{return null}};
+ const cr=[...ns].filter(n=>n&&n!=='akano'&&hit(n)&&!(ls(n)||{}).moved).slice(0,6);if(!cr.length)return'';
+ return `<div class=sx><div><h2>${T('ক্রিয়েটর','Creators')}</h2></div></div><div class=crs-l>${cr.map(n=>{const pic=(ls(n)||{}).pic||'';return `<button type=button class=crs-r data-cpo="${esc(n)}"><span class=crs-a${pic?` style="background-image:url('${esc(pic)}')"`:''}>${pic?'':esc(n[0])}</span><b>@${esc(n)}</b>${vtk()}</button>`}).join('')}</div>`}catch{return''}}
 const SPI={clock:'<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><circle cx=12 cy=12 r=9></circle><path d="M12 7v5l3 2"></path></svg>',nw:'<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M17 17L7 7M7 15V7h8"></path></svg>',bk:'<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>',sr:'<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round><circle cx=10.5 cy=10.5 r=6.5></circle><path d="M15.5 15.5L21 21"></path></svg>'};
 function spBuild(){if($('#sp'))return;const d=document.createElement('div');d.id='sp';d.hidden=true;
  d.innerHTML=`<div class=sp-top><button type=button id=spb aria-label="Back">${SPI.bk}</button><div class=sp-in>${SPI.sr}<input id=spq type=search enterkeyhint=search autocomplete=off autocapitalize=off spellcheck=false placeholder="${T('খুঁজুন...','Search...')}"><button type=button id=spx hidden aria-label="Clear">${ic('x')}</button><button type=button id=spm aria-label="Voice">${ic('mic')}</button></div></div><div id=spl></div>`;
@@ -3781,13 +3787,14 @@ async function spRender(commit){const q=$('#spq'),L=$('#spl');if(!q||!L)return;c
   let vm=[],cm=[],fm=[],bad=0;
   try{if(!spSd){const vr=await cache('videos',async()=>vPub(await dat('site','videos')));spSd=[...(vr.list||[])].sort(byT)}vds=spSd}catch{bad++}
   try{if(!comics||!Object.keys(comics).length){const cl=await list('comics');comics=Object.fromEntries(cl.map(x=>[x.id,x]))}}catch{bad++}
-  try{const fl=await flkLoad();fm=(fl||[]).filter(x=>hit([x.title,x.desc,x.owner,x.owner2,'flicks flick ফ্লিক',CLP.ttl].join(' ')))}catch{}
+  let fm0=[];try{const fl=await flkLoad();fm0=fl||[];fm=(fl||[]).filter(x=>hit([x.title,x.desc,x.owner,x.owner2,'flicks flick ফ্লিক',CLP.ttl].join(' ')))}catch{}
   if(!cur())return 0;
   try{vm=(spSd||[]).filter(x=>hit([x.title,x.desc,x.series].join(' ')))}catch{}
   try{cm=Object.values(comics||{}).filter(x=>x&&hit([x.title,x.name,x.series,x.desc,x.author].join(' ')))}catch{}
   try{if(vm.length)vv={...vv,...await vviews(vm.map(x=>x.id))}}catch{}
   if(!cur())return 0;
   let out='';
+  out+=crSrch(hit,spSd,fm0);
   if(cm.length){try{out+=`<div class=sx><div><h2>${T('কমিকস','Comics')}</h2></div></div><div class="rail comic-list">${collapse(cm).slice(0,12).map(cardOf).join('')}</div>`}catch{}}
   if(fm.length)out+=`<div class=sx><div><h2>${FCUP}${esc(CLP.ttl||'Flicks')}</h2></div></div><div class="flk-rail">${fm.slice(0,12).map(c=>flkCard(c)).join('')}</div>`;
   if(vm.length)out+=`<div class=sx><div><h2>Watch</h2></div></div><div class="vg hfl">${vm.map(vCard).join('')}</div>`;
@@ -4275,6 +4282,7 @@ async function home(){
    try{if(vm.length)vv={...vv,...await vviews(vm.map(x=>x.id))}}catch{}
    if(!cur())return;
    let out='';
+   out+=crSrch(hit,sd);
    if(cm.length){try{out+=`<div class=sx><div><h2>কমিকস</h2></div></div><div class="rail comic-list">${collapse(cm).slice(0,12).map(cardOf).join('')}</div>`}catch{}}
    if(vm.length)out+=`<div class=sx><div><h2>ভিডিও</h2></div></div><div class="vg hfl">${vm.map(vCard).join('')}</div>`;
    $('#sr').innerHTML=out||(bad&&!cm.length?'<p class="ld emp e-error">লোড করা যায়নি।</p>':'<p class="ld emp e-search">কিছু পাওয়া যায়নি।</p>')};
@@ -4894,6 +4902,7 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
      b.set(doc(db,'creators',nu),nd);await b.commit();LSs('akCrS',{u:nu})}
     try{localStorage.removeItem('akCrD_'+u0);localStorage.removeItem('akCrD_'+nu)}catch{}return''}catch{return T('সেভ হয়নি। Firestore Rules আপডেট করা আছে কি না দেখুন।','Could not save. Check that the Firestore rules are updated.')}},
    done:()=>'<p class="cr-note">'+T('প্রোফাইল আপডেট হয়েছে।','Your profile is updated.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('ড্যাশবোর্ডে যান','Open dashboard')+'</button>'})};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cpo]');if(b&&window.cpOpen){e.preventDefault();window.cpOpen(b.dataset.cpo)}});
  const A={ap:apply,li:login,ed:edit,out(){LSs('akCrS',null);intro()},up(){close();go('submit')}};
  document.addEventListener('click',e=>{
   if(e.target.closest&&e.target.closest('#pfCr')){e.preventDefault();hub();return}
@@ -4910,8 +4919,16 @@ html body .pf2 .pf2-r{display:flex;align-items:center;gap:14px;padding:15px 0}
 html body .pf2 .pf2-r+.pf2-r{border-top:1px solid #f0f0f3}
 html body .pf2 .pf2-r i{width:28px;height:28px;display:grid;place-items:center;flex:none;font-style:normal;color:#111}
 html body .pf2 .pf2-r i svg{width:28px;height:28px}
-html body .pf2 .pf2-r span{flex:1;font-size:16px;font-weight:400;color:#2a2a2e}
-html body .pf2 .pf2-r b{font-size:19px;font-weight:600;color:#111}
+html body .pf2 .pf2-r span{flex:1;font-size:14.5px;font-weight:400;color:#2a2a2e}
+html body .pf2 .pf2-r b{font-size:16px;font-weight:600;color:#111}
+html body .pf2 .pf2-r i .ic{width:26px;height:26px}
+html body .pf2 .pf2-bt .pfx-ed,html body .pf2 .pf2-bt .pfx-ed.pfx-cr{background:#5BC83F!important;color:#fff!important;border:0!important;box-shadow:0 3px 0 #46A52E!important}
+html body .pf2 .pf2-bt .pfx-ed:active{transform:translateY(2px);box-shadow:0 1px 0 #46A52E!important}
+.sx+.crs-l{display:flex;flex-direction:column;gap:4px;margin:0 0 14px}
+.crs-r{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;border-radius:16px;padding:10px 14px;font:inherit;color:#111;text-align:left;cursor:pointer}
+.crs-r b{font-size:15.5px;font-weight:500}
+.crs-r .vtk{width:17px;height:17px;margin-left:-6px}
+.crs-a{width:40px;height:40px;border-radius:50%;background:#111 center/cover no-repeat;color:#fff;display:grid;place-items:center;font-weight:600;text-transform:uppercase;flex:none}
 html body .pf2 .pfs-id{padding:14px 16px 0!important;text-align:center!important}
 html body .pf2 .pf2-nm{display:flex;align-items:center;justify-content:center;gap:2px;font-size:24px}
 html body .pf2 .pf2-nm b{font-size:24px!important;font-weight:600!important}
@@ -6471,9 +6488,9 @@ async function about(){
 }
 const PS=b=>'<svg class=ct viewBox="0 0 24 24" aria-hidden="true">'+b+'</svg>';
 const PF2_FL=PS('<path d="M12.2 2.2c3.9 4.1 7.3 7.7 7.3 12.3a7.5 7.5 0 01-15 0c0-2.8 1.5-4.9 3.2-6.8.4 1.7 1.1 2.8 2.1 3.4-.4-3.2.3-6 2.4-8.9z" fill="#FFC21A"/><circle cx="12" cy="16.2" r="2.7" fill="#14141A"/>'),
-PF2_CM=PS('<rect x="2.4" y="4" width="19.2" height="16" rx="3.6" fill="#14141A"/><rect x="4.6" y="6.4" width="7.2" height="6.2" rx="1.6" fill="#3DB8FF"/><rect x="13.6" y="6.6" width="5.8" height="2" rx="1" fill="#3DB8FF"/><rect x="13.6" y="10.4" width="5.8" height="2" rx="1" fill="#3DB8FF"/><rect x="4.6" y="14.6" width="14.8" height="2.6" rx="1.3" fill="#3DB8FF"/>'),
+PF2_CM=NVI.panels,
 PF2_EY=PS('<ellipse cx="7.3" cy="12" rx="4.3" ry="6.6" fill="#FFC21A"/><ellipse cx="16.7" cy="12" rx="4.3" ry="6.6" fill="#FFC21A"/><ellipse cx="8.6" cy="13.2" rx="2.1" ry="3" fill="#14141A"/><ellipse cx="18" cy="13.2" rx="2.1" ry="3" fill="#14141A"/>'),
-PF2_UP=PS('<rect x="2.6" y="12.6" width="18.8" height="8.8" rx="2.8" fill="#FF6B3D"/><rect x="6.4" y="16.1" width="2.4" height="2" rx="1" fill="#14141A"/><rect x="10.2" y="16.2" width="7.2" height="1.8" rx=".9" fill="#14141A"/><path d="M12 1.8l4.6 4.8h-3v4.6h-3.2V6.6h-3z" fill="#14141A" stroke="#14141A" stroke-width="1" stroke-linejoin="round"/>'),
+PF2_UP=PS('<path d="M2.6 9.6c0-1 .6-1.7 1.6-1.9L15.6 4.4v15.2L4.2 16.3c-1-.2-1.6-.9-1.6-1.9z" fill="#3DB8FF"/><rect x="14.6" y="3" width="6.8" height="18" rx="3.2" fill="#14141A"/><rect x="6.6" y="16.6" width="3.6" height="4.6" rx="1.6" fill="#3DB8FF"/>'),
 PF2_BG=ctile('burger');
 function profile(){
  if(!pfHas()){$('#app').innerHTML=`<div class="sec pfp"><div class=st-top><button class=st-c data-go=settings aria-label="${T('ফিরে যান','Back')}">${ic('arrow')}</button><h1>${T('প্রোফাইল','Profile')}</h1><span class=st-c style="visibility:hidden"></span></div><div class=pfs><div class=pfs-id style="text-align:center;padding:48px 16px 32px"><span class=pf-mav style="display:inline-grid;width:92px;height:92px">${ctile('headset')}</span><p style="margin:16px 0 4px;font-size:16px;font-weight:600">${T('এখনো প্রোফাইল বানানো হয়নি','You have not created a profile yet')}</p><small style="color:#777">${T('একটি ইউজারনেম দিলেই প্রোফাইল তৈরি হবে','Pick a username and your profile is created')}</small><button type=button class=qbtn id=pfMk style="max-width:280px;margin:22px auto 0">${T('প্রোফাইল বানান','Create profile')}</button></div></div></div>`;const mk=()=>pfCreate(()=>profile());$('#pfMk').onclick=mk;setTimeout(mk,150);return}
@@ -6482,7 +6499,7 @@ function profile(){
  const PEN='<svg viewBox="0 0 24 24" width=18 height=18 fill=currentColor aria-hidden=true><path d="M16.9 3.3a2.4 2.4 0 013.4 3.4L8.6 18.4l-4.9 1.2a.6.6 0 01-.7-.7l1.2-4.9L16.9 3.3z"/></svg>';
  $('#app').innerHTML=`<div class="sec pfp pf2"><div class=st-top><button class=st-c data-go=settings aria-label="${T('ফিরে যান','Back')}">${ic('arrow')}</button><h1>${T('প্রোফাইল','Profile')}</h1><span class=st-c style="visibility:hidden"></span></div>
   <div class=pfs><div class=pfs-cv id=pfCv style="background:${pfCv(p.a)}"></div><div class=pfs-hd><button type=button class=pfx-av id=pfAvB aria-label="${T('অবতার বদলান','Change avatar')}"><span id=pfAv>${pfAv(p,92)}</span><i class=pfx-cam>${CAM}</i></button></div><div class=pfs-id><div class=pf2-nm><b id=pfUn>@${esc(p.u)}</b><span id=pf2vf></span></div><small>${T('যোগ দিয়েছেন','Joined')} ${pfJoin(p)}</small><div class=pf2-bt><button type=button class=pfx-ed id=pfEd aria-label="${T('নাম বদলান','Edit name')}">${T('পরিবর্তন','Change')}</button><button type=button class="pfx-ed pfx-cr" id=pfCr>${T('ক্রিয়েটর হোন','Be a creator')}</button></div></div>
-  <div class=pf2-l id=pf2l><div class=pf2-r><i>${PF2_FL}</i><span>${T('স্ট্রিক','Streak')}</span><b>${nn(st.streak)}</b></div><div class=pf2-r><i>${PF2_CM}</i><span>${T('কমিক পড়া','Comic reads')}</span><b>${nn(st.read)}</b></div>${crSessU()?`<div class=pf2-r><i>${PF2_EY}</i><span>${T('মোট ভিউ','Total views')}</span><b data-s=views>${nn(0)}</b></div><div class=pf2-r><i>${PF2_UP}</i><span>${T('আপলোড করা','Uploaded')}</span><b data-s=up>${nn(0)}</b></div><div class=pf2-r><i>${PF2_BG}</i><span>${T('মোট বার্গার','Total burgers')}</span><b data-s=bg>${nn(0)}</b></div>`:''}</div>
+  <div class=pf2-l id=pf2l><div class=pf2-r><i>${icf('flame')}</i><span>${T('স্ট্রিক','Streak')}</span><b>${nn(st.streak)}</b></div><div class=pf2-r><i style="color:#5BC83F">${PF2_CM}</i><span>${T('কমিক পড়া','Comic reads')}</span><b>${nn(st.read)}</b></div>${crSessU()?`<div class=pf2-r><i>${PF2_EY}</i><span>${T('মোট ভিউ','Total views')}</span><b data-s=views>${nn(0)}</b></div><div class=pf2-r><i>${PF2_UP}</i><span>${T('আপলোড করা','Uploaded')}</span><b data-s=up>${nn(0)}</b></div><div class=pf2-r><i>${PF2_BG}</i><span>${T('মোট বার্গার','Total burgers')}</span><b data-s=bg>${nn(0)}</b></div>`:''}</div>
   </div></div>`;
   try{const cu=crSessU();if(cu&&window.cpStats)window.cpStats(cu).then(r=>{const g=document.getElementById('pf2l');if(!g)return;g.querySelector('[data-s=views]').textContent=kf(r.views);g.querySelector('[data-s=up]').textContent=kf(r.up);g.querySelector('[data-s=bg]').textContent=kf(r.bg);const v=document.getElementById('pf2vf');if(v&&r.ver)v.innerHTML=vtk()}).catch(()=>{})}catch{}
  $('#pfAvB').onclick=async()=>{await avCfg();const q0=pfGet(),o=qFloat(`<h2>${T('অবতার বেছে নিন','Choose avatar')}</h2><div class=pfx-g>${AVK.filter(avShow).map(k=>`<button type=button class="pfx-o${k===q0.a?' on':''}${avOk(k)?'':' lk'}" data-av="${k}" aria-label="${T(AVN[k][0],AVN[k][1])}">${avSvg(k,64)}${avOk(k)?'':LOCKI}${(avLtd(k)&&avFreeNow(k)&&!((LS.get('akAvU',{})||{})[k]))?`<span class=pfx-ltd>${avLeft(k)||T('সীমিত','Limited')}</span>`:''}</button>`).join('')}</div>`);
