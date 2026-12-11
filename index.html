@@ -6086,17 +6086,57 @@ async function pfShare(){
 {const b=document.getElementById('pfb');if(b){b.onclick=()=>go('profile');pfHdr()}}
 
 function badges(){
- const s=stGet(),cs=curStreak(s),en=language==='en',set=new Set(s.days),t0=dayNum(todayS());
+ const s=stGet(),cs=curStreak(s),en=language==='en',t0=dayNum(todayS());
  const wk=['র','সো','ম','বু','বৃ','শু','শ'],wke=['S','M','T','W','T','F','S'];
- const wkN=cs>0?Math.floor((cs-1)/7)+1:1,inW=cs>0?((cs-1)%7)+1:0,base=t0-Math.max(inW-1,0),dots=[0,1,2,3,4,5,6].map(k=>{const d=new Date((base+k)*864e5),has=k<inW;return `<span class="bdot${has?' on':''}"><i>${has?icf('flame'):''}</i><small>${(en?wke:wk)[d.getUTCDay()]}</small></span>`}).join('');
-  const cnt=afCnt(),first=!LS.get('akAfDay',''),left=Math.max(0,afU()-Date.now()),lh=Math.floor(left/36e5),lm=Math.floor(left%36e5/6e4);
- const af=afOn()?`<div class=bd-af on><b>${T('বিজ্ঞাপনমুক্ত চালু আছে','Ad-free is on')}</b><span>${T('আর '+bn(lh)+' ঘণ্টা '+bn(lm)+' মিনিট বাকি',lh+'h '+lm+'m left')}</span></div>`:
-    `<div class=bd-af><b>${first?T('৭ দিন টানা লগইনে ১২ ঘণ্টা বিজ্ঞাপনমুক্ত','Log in 7 days in a row for 12 hours ad-free'):T('পরের পুরস্কার: আবার ৭ দিন লগইন করুন','Next reward: log in 7 more days')}</b><div class=bd-bar><i style=width:${Math.round(Math.min(100,cnt/7*100))}%></i></div><span>${T('আর '+bn(7-cnt)+' দিন বাকি · পুরস্কার কোয়েস্টে নিজে থেকেই চালু হবে',(7-cnt)+' more day'+(7-cnt===1?'':'s')+' to go · the reward turns on by itself (see Quests)')}</span></div>`;
- $('#app').innerHTML=`<div class="sec bdg"><div class=st-top><button class=st-c data-go=settings aria-label="${T('ফিরে যান','Back')}">${ic('arrow')}</button><h1>${T('আমার ব্যাজ','My Badges')}</h1><span class=st-c style="visibility:hidden"></span></div>
- <div class=bd-hero><div class=bd-fl>${icf('flame')}</div><div class=bd-n><b>${bn(cs)}</b><span>${T('দিনের স্ট্রিক','day streak')} · ${T('সপ্তাহ','Week')} ${bn(wkN)}</span></div><div class=bd-dots>${dots}</div><small>${T('সবচেয়ে বেশি: ','Best: ')}${bn(s.best)} ${T('দিন','days')}</small></div>
+ const wkN=cs>0?Math.floor((cs-1)/7)+1:1,inW=cs>0?((cs-1)%7)+1:0,base=t0-Math.max(inW-1,0),tdK=Math.max(inW-1,0);
+ const dots=[0,1,2,3,4,5,6].map(k=>{const d=new Date((base+k)*864e5),has=k<inW;return `<span class="bx-d${has?' on':''}${k===tdK?' td':''}"><i>${has?icf('flame'):''}</i><small>${(en?wke:wk)[d.getUTCDay()]}</small></span>`}).join('');
+ const cnt=Math.min(7,afCnt()),first=!LS.get('akAfDay',''),left=Math.max(0,afU()-Date.now()),lh=Math.floor(left/36e5),lm=Math.floor(left%36e5/6e4);
+ const seg=[0,1,2,3,4,5,6].map(k=>`<i class="${k<cnt?'on':''}"></i>`).join('');
+ const af=afOn()?`<div class="bx-card bx-rw on"><span class=bx-ri>${ctile('gift')}</span><div class=bx-rt><b>${T('বিজ্ঞাপনমুক্ত চালু আছে','Ad-free is on')}</b><small>${T('আর '+bn(lh)+' ঘণ্টা '+bn(lm)+' মিনিট বাকি',lh+'h '+lm+'m left')}</small></div></div>`
+  :`<div class="bx-card bx-rw"><div class=bx-rh><span class=bx-ri>${ctile('gift')}</span><div class=bx-rt><b>${first?T('১২ ঘণ্টা বিজ্ঞাপনমুক্ত','12 hours ad-free'):T('পরের পুরস্কার','Next reward')}</b><small>${T('টানা ৭ দিন লগইন করুন','Log in 7 days in a row')}</small></div><em>${bn(cnt)}/${bn(7)}</em></div><div class=bx-seg>${seg}</div><small class=bx-ft>${T('আর '+bn(7-cnt)+' দিন · পুরস্কার নিজে থেকেই চালু হবে',(7-cnt)+' more day'+(7-cnt===1?'':'s')+' · turns on by itself')}</small></div>`;
+ const tot=(s.days&&s.days.length)||0;
+ $('#app').innerHTML=`<div class="sec bdg2"><div class=st-top><button class=st-c data-go=settings aria-label="${T('ফিরে যান','Back')}">${ic('arrow')}</button><h1>${T('আমার ব্যাজ','My Badges')}</h1><span class=st-c style="visibility:hidden"></span></div>
+ <div class="bx-card bx-hero"><div class=bx-top><div class=bx-num><b>${bn(cs)}</b><span>${T('দিনের স্ট্রিক','day streak')}</span></div><div class="bx-fl${cs>0?'':' off'}">${icf('flame')}</div></div><div class=bx-week>${dots}</div></div>
+ <div class=bx-stats><div class=bx-card><small>${T('সপ্তাহ','Week')}</small><b>${bn(wkN)}</b></div><div class=bx-card><small>${T('সেরা স্ট্রিক','Best')}</small><b>${bn(s.best||0)}</b></div><div class=bx-card><small>${T('মোট দিন','Total days')}</small><b>${bn(tot)}</b></div></div>
  ${af}
- <p class=note style="text-align:center;color:#888;font-size:12.5px">${T('প্রতিদিন অ্যাপে এলে স্ট্রিক বাড়ে। এই তথ্য শুধু আপনার ফোনে থাকে।','Your streak grows when you visit every day. This data stays on your phone only.')}</p></div>`;
+ <p class=bx-note>${T('প্রতিদিন অ্যাপে এলে স্ট্রিক বাড়ে। এই তথ্য শুধু আপনার ফোনে থাকে।','Your streak grows when you visit every day. This data stays on your phone only.')}</p></div>`;
  }
+(()=>{const st=document.createElement('style');st.textContent=`
+html body .bdg2{max-width:560px;margin:0 auto;padding-bottom:110px}
+html body .bdg2 .bx-card{background:#fff;border-radius:22px;padding:16px;border:0;box-shadow:none}
+html body .bdg2 .bx-hero{padding:22px 20px 18px;margin:4px 0 12px}
+html body .bdg2 .bx-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html body .bdg2 .bx-num b{display:block;font-size:56px;line-height:1;font-weight:700;letter-spacing:-.03em;color:#111}
+html body .bdg2 .bx-num span{display:block;margin-top:6px;font-size:14px;color:#8a8a92;font-weight:500}
+html body .bdg2 .bx-fl{width:64px;height:64px;display:grid;place-items:center;border-radius:20px;background:#fff4ec}
+html body .bdg2 .bx-fl svg{width:38px!important;height:38px!important}
+html body .bdg2 .bx-fl.off{background:#f2f2f4;filter:grayscale(1);opacity:.55}
+html body .bdg2 .bx-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:20px}
+html body .bdg2 .bx-d{display:flex;flex-direction:column;align-items:center;gap:6px}
+html body .bdg2 .bx-d i{width:34px;height:34px;border-radius:50%;background:#f2f2f4;display:grid;place-items:center;box-sizing:border-box}
+html body .bdg2 .bx-d.on i{background:#fff4ec}
+html body .bdg2 .bx-d i svg{width:18px!important;height:18px!important}
+html body .bdg2 .bx-d.td i{box-shadow:0 0 0 2px #111 inset}
+html body .bdg2 .bx-d small{font-size:11.5px;color:#9a9aa2;font-weight:500}
+html body .bdg2 .bx-d.td small{color:#111;font-weight:700}
+html body .bdg2 .bx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+html body .bdg2 .bx-stats .bx-card{padding:14px 14px 12px}
+html body .bdg2 .bx-stats small{display:block;font-size:12px;color:#8a8a92;font-weight:500}
+html body .bdg2 .bx-stats b{display:block;margin-top:4px;font-size:22px;font-weight:700;color:#111;letter-spacing:-.02em}
+html body .bdg2 .bx-rh,html body .bdg2 .bx-rw.on{display:flex;align-items:center;gap:12px}
+html body .bdg2 .bx-ri{flex:none;width:44px;height:44px;border-radius:14px;background:#f5f6f8;display:grid;place-items:center}
+html body .bdg2 .bx-ri .ct{width:26px!important;height:26px!important}
+html body .bdg2 .bx-rt{flex:1;min-width:0}
+html body .bdg2 .bx-rt b{display:block;font-size:15px;font-weight:700;color:#111}
+html body .bdg2 .bx-rt small{display:block;margin-top:2px;font-size:12.5px;color:#8a8a92}
+html body .bdg2 .bx-rh em{font-style:normal;font-size:13px;font-weight:700;color:#111;background:#f2f2f4;padding:5px 10px;border-radius:99px}
+html body .bdg2 .bx-seg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:14px 0 10px}
+html body .bdg2 .bx-seg i{height:8px;border-radius:99px;background:#ececef}
+html body .bdg2 .bx-seg i.on{background:#e10600}
+html body .bdg2 .bx-ft{display:block;font-size:12px;color:#9a9aa2}
+html body .bdg2 .bx-rw.on .bx-ri{background:#e8f8ee}
+html body .bdg2 .bx-note{text-align:center;color:#a0a0a8;font-size:12px;margin:18px 12px 0;line-height:1.5}
+`;document.head.appendChild(st)})();
 function touchDay(){track('')}
 
 // ================= শেয়ার কার্ড =================
