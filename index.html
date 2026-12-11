@@ -3828,7 +3828,6 @@ async function settings(){
    <button type=button class=st-up data-go=premium><span class=st-upi>${ic('spark')}</span><span class=st-upt><b>Akano Plus</b><small>${isPrem()?(dl()<=5?T(bn(dl())+' দিন বাকি · নবায়ন করুন',dl()+' days left · renew'):T('সক্রিয় · ধন্যবাদ!','Active · thank you!')):T('বিজ্ঞাপনমুক্ত · সব পেইড অ্যানিমেশন ও কমিকস','Ad-free · all paid animation & comics')}</small></span><span class=st-upb><i><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 19V6M6 11l6-6 6 6"/></svg></i>${isPrem()?(dl()<=5?T('নবায়ন','Renew'):T('দেখুন','View')):T('আপগ্রেড','Upgrade')}</span></button>
    ${row('ct:bookmark','Saved','saved')}
    
-   ${row('flame',T('আমার ব্যাজ','My Badges'),'badges')}
    
    <button class="st-row" id=stDs type=button>${ctile('saver')}<span>${T('ডেটা সেভার','Data saver')}</span><i class="st-sw${DS()?' on':''}" role=switch aria-checked="${DS()}"></i></button>
    <button class="st-row" id=stAp type=button>${ctile('autoplay')}<span>${T('পরের পর্ব অটোপ্লে','Autoplay next episode')}</span><i class="st-sw${AP()?' on':''}" role=switch aria-checked="${AP()}"></i></button>
@@ -4207,8 +4206,10 @@ const DS=()=>LS.get('akDS',false);
 let fav=LS.get('akFav',{}),prog=LS.get('akProg',{}),asp=LS.get('akAsp',{});fav.c=fav.c||[];fav.h=fav.h||[];
 const vwH=q=>{let h=5381;for(let i=0;i<q.length;i++)h=((h<<5)+h+q.charCodeAt(i))|0;return(h>>>0).toString(36)};
 const vwCk=()=>{try{const m=document.cookie.match(/(?:^|; )akv=([^;]*)/);return m?m[1].split('.').filter(Boolean):[]}catch{return[]}};
-const vwSeen=(t,id)=>{const m=LS.get(t==='c'?'akVw':'akVv',{});return !!m[id]||vwCk().includes(vwH(t+id))};
-const vwMark=(t,id)=>{try{const k=vwH(t+id),a=vwCk().filter(x=>x!==k);a.unshift(k);document.cookie='akv='+a.slice(0,90).join('.')+';max-age=31536000;path=/;SameSite=Lax'}catch{}};
+const VWC=16*36e5;
+const vwCc=()=>{try{const m=document.cookie.match(/(?:^|; )akvc=([^;]*)/);return m?m[1].split('.').filter(Boolean).map(x=>x.split('_')):[]}catch{return[]}};
+const vwSeen=(t,id)=>{if(t==='c'){const n=Date.now(),m=LS.get('akVw',{}),ts=+m[id]||0;if(ts&&n-ts<VWC)return true;const k=vwH('c'+id);return vwCc().some(x=>x[0]===k&&n-(parseInt(x[1],36)||0)<VWC)}const m=LS.get('akVv',{});return !!m[id]||vwCk().includes(vwH(t+id))};
+const vwMark=(t,id)=>{if(t==='c'){try{const n=Date.now(),k=vwH('c'+id),a=vwCc().filter(x=>x[0]!==k&&n-(parseInt(x[1],36)||0)<VWC);a.unshift([k,n.toString(36)]);document.cookie='akvc='+a.slice(0,90).map(x=>x.join('_')).join('.')+';max-age='+(VWC/1e3)+';path=/;SameSite=Lax'}catch{}return}try{const k=vwH(t+id),a=vwCk().filter(x=>x!==k);a.unshift(k);document.cookie='akv='+a.slice(0,90).join('.')+';max-age=31536000;path=/;SameSite=Lax'}catch{}};
 const vwOk=()=>{try{if(navigator.webdriver||document.visibilityState!=='visible')return false;const n=Date.now(),a=LS.get('akVr',[]).filter(x=>n-x<6e5);if(a.length>=8)return false;a.push(n);LS.set('akVr',a)}catch{}return true};
 const countView=id=>{if(!id||vwSeen('c',id)||!vwOk())return;const m=LS.get('akVw',{});m[id]=Date.now();LS.set('akVw',m);vwMark('c',id);
  updateDoc(doc(db,'comics',id),{views:increment(1)}).then(()=>{const x=comics[id];if(x)x.views=(+x.views||0)+1;
@@ -4684,19 +4685,29 @@ async function openFlicks(start){
  const upd=()=>{};
  const ifr=(u,cl)=>'<iframe'+(cl?' class="'+cl+'"':'')+' src="'+u+'" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="flick"></iframe>';
  const embed=x=>{const m=muted?1:0,v=encodeURIComponent(x.vid||'');switch(x.k){
-  case 'y':return ifr('https://www.youtube.com/embed/'+x.vid+'?autoplay=1&mute='+m+'&controls=0&playsinline=1&rel=0&modestbranding=1&loop=1&playlist='+x.vid+'&enablejsapi=1&iv_load_policy=3&fs=0&disablekb=1&cc_load_policy=0&origin='+encodeURIComponent(location.origin),'yt');
-  case 'd':return ifr('https://www.dailymotion.com/embed/video/'+v+'?autoplay=1&mute='+m+'&controls=0&loop=1&ui-logo=0&ui-start-screen-info=0&sharing-enable=0&queue-enable=0&queue-autoplay-next=0');
+  case 'y':return ifr('https://www.youtube.com/embed/'+x.vid+'?autoplay=1&mute='+m+'&controls=0&playsinline=1&rel=0&modestbranding=1&loop=1&playlist='+x.vid+'&enablejsapi=1&vq=hd1080&iv_load_policy=3&fs=0&disablekb=1&cc_load_policy=0&origin='+encodeURIComponent(location.origin),'yt');
+  case 'd':return ifr('https://www.dailymotion.com/embed/video/'+v+'?autoplay=1&quality=1080&mute='+m+'&controls=0&loop=1&ui-logo=0&ui-start-screen-info=0&sharing-enable=0&queue-enable=0&queue-autoplay-next=0');
   case 'f':return ifr('https://www.facebook.com/plugins/video.php?href='+v+'&show_text=false&autoplay=true&mute='+m);
   case 't':return ifr('https://www.tiktok.com/embed/v2/'+v);
   case 'i':return ifr('https://www.instagram.com/reel/'+v+'/embed/');
   case 's':return ifr('https://streamable.com/e/'+v+'?autoplay=1&loop=1&muted='+m);
-  case 'm':return '<video src="'+esc(x.vid)+'" autoplay loop playsinline'+(muted?' muted':'')+' style="width:100%;height:100%;object-fit:contain;background:#000"></video>';
-  default:return ifr('https://player.vimeo.com/video/'+x.vid+'?'+(x.h?'h='+x.h+'&':'')+'autoplay=1&autopause=0&loop=1&playsinline=1&title=0&byline=0&portrait=0&controls=0&muted='+m)}};
+  case 'm':return '<video src="'+esc(x.vid)+'" autoplay loop playsinline preload="auto"'+(muted?' muted':'')+' style="width:100%;height:100%;object-fit:contain;background:#000"></video>';
+  default:return ifr('https://player.vimeo.com/video/'+x.vid+'?'+(x.h?'h='+x.h+'&':'')+'autoplay=1&autopause=0&loop=1&playsinline=1&quality=1080p&title=0&byline=0&portrait=0&controls=0&muted='+m)}};
  const ctl=a=>{if(cur<0)return;const x=L[cur],p=F.children[cur].querySelector('.clp-pl');if(!p)return;
   if(x.k==='m'){const v=p.querySelector('video');if(!v)return;if(a==='pause')v.pause();else if(a==='play')v.play().catch(()=>{});else v.muted=muted;return}
   const f=p.querySelector('iframe');if(!f)return;
   if(x.k==='y'||!x.k){const y=x.k==='y';try{f.contentWindow.postMessage(JSON.stringify(y?{event:'command',func:a==='pause'?'pauseVideo':a==='play'?'playVideo':muted?'mute':'unMute',args:''}:a==='mute'?{method:'setVolume',value:muted?0:1}:{method:a}),'*')}catch{}}
   else if(a==='mute'&&(x.k==='d'||x.k==='s'||x.k==='f'))p.innerHTML=embed(x)};
+let spd=+LS.get('akFsp',1)||1;
+const canSp=x=>!!x&&!x.ad&&!'dftis'.includes(x.k||'v'),fsp=n=>Number(n).toFixed(2).replace(/0$/,'').replace(/\.0$/,'.0')+'x';
+const spApply=()=>{if(cur<0||!c||c.ad)return;const p=F.children[cur]&&F.children[cur].querySelector('.clp-pl');if(!p)return;
+ if(c.k==='m'){const v=p.querySelector('video');if(v){try{v.defaultPlaybackRate=spd;v.playbackRate=spd}catch{}}return}
+ const f=p.querySelector('iframe');if(!f||!f.contentWindow)return;const w=f.contentWindow;
+ try{if(c.k==='y'){w.postMessage(JSON.stringify({event:'command',func:'setPlaybackRate',args:[spd]}),'*');w.postMessage(JSON.stringify({event:'command',func:'setPlaybackQuality',args:['hd1080']}),'*')}
+ else if(canSp(c)){w.postMessage(JSON.stringify({method:'setPlaybackRate',value:spd}),'*');w.postMessage(JSON.stringify({method:'setQuality',value:'1080p'}),'*')}}catch{}};
+const spKick=i=>{[0,500,1400,3000].forEach(t=>setTimeout(()=>{if(cur===i)spApply()},t));const f=F.children[i]&&F.children[i].querySelector('iframe');if(f)f.addEventListener('load',()=>{if(cur===i)spApply()})};
+const mnH=(id,x,sub)=>{if(sub)return '<div style="padding:4px 12px 6px;font-size:12px;font-weight:700;color:#8a8a92">'+T('প্লেব্যাক গতি','Playback speed')+'</div>'+[1,1.25,1.5,1.75,2].map(n=>'<button type="button" data-fsp="'+n+'"><span style="flex:1">'+(n===1?T('স্বাভাবিক','Normal')+' · ':'')+fsp(n)+'</span>'+(n===spd?'<b>✓</b>':'')+'</button>').join('');
+ const on=FSV.has(id);return '<button type="button" data-fsv="'+esc(id)+'">'+ctile('bookmark')+'<span>'+(on?T('সেভ হয়েছে ✓','Saved ✓'):T('সেভ করুন','Save'))+'</span></button><button type="button" data-fsh="'+esc(id)+'">'+ctile('cactus')+'<span>'+T('শেয়ার','Share')+'</span></button>'+(canSp(x)?'<button type="button" data-fspo="'+esc(id)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M9 3h6"/></svg><span>'+T('গতি','Speed')+' · '+fsp(spd)+'</span></button>':'')+(x.bg?'<button type="button" data-fbg="'+esc(id)+'">'+ctile('burger')+'<span>'+T('বার্গার পাঠান','Send a burger')+'</span></button>':'')};
  const lock=s=>{const p=!isPrem();s.querySelector('.clp-pl').innerHTML='<div class="clp-lk"><h3>'+T('আজকের লিমিট শেষ','Daily limit reached')+'</h3><p>'+(p?T('ফ্রিতে প্রতিদিন '+bn(CLP.lf)+'টি ফ্লিক দেখা যায়। Plus-এ প্রতিদিন '+bn(CLP.lp)+'টি।','Free accounts can watch '+CLP.lf+' flicks a day. Plus gets '+CLP.lp+'.'):T('আগামীকাল আবার নতুন ফ্লিক দেখতে পারবেন।','Come back tomorrow for more flicks.'))+'</p>'+(p?'<button type="button" data-up="1">'+T('Plus-এ আপগ্রেড','Upgrade to Plus')+'</button>':'')+'</div>'};
  let alerted=false;
  const alertUp=()=>{if(alerted)return;alerted=true;const p=!isPrem(),d=document.createElement('div');d.className='clp-al';d.innerHTML='<div><h3>'+T('আজকের লিমিট শেষ','Daily limit reached')+'</h3><p>'+(p?T('ফ্রিতে প্রতিদিন '+bn(CLP.lf)+'টি ফ্লিক দেখা যায়। Plus-এ প্রতিদিন '+bn(CLP.lp)+'টি।','Free accounts can watch '+CLP.lf+' flicks a day. Plus gets '+CLP.lp+'.'):T('আগামীকাল আবার নতুন ফ্লিক দেখতে পারবেন।','Come back tomorrow for more flicks.'))+'</p>'+(p?'<button type="button" data-up="1">'+T('Plus-এ আপগ্রেড','Upgrade to Plus')+'</button>':'')+'<button type="button" class="o" data-al="1">OK</button></div>';ov.appendChild(d)};
@@ -4709,7 +4720,7 @@ async function openFlicks(start){
   if(!st.s.includes(c.id)){if(st.s.length>=clpLim()){lock(s);alertUp();return}st.s.push(c.id);clpSet(st)}
   try{histAdd('f',c.id,c.title||'',c.thumb||'')}catch{}
   upd();
-  s.querySelector('.clp-pl').innerHTML=embed(c);
+  s.querySelector('.clp-pl').innerHTML=embed(c);spKick(i);
  };
  const go1=d=>F.scrollBy({top:d*F.clientHeight,behavior:'smooth'});
  const tgl=()=>{const s=F.children[cur];if(!s||!c||c.ad||!'yvm'.includes(c.k||'v')||s.querySelector('.clp-lk'))return;const ps=s.classList.toggle('ps');ctl(ps?'pause':'play')};
@@ -4733,8 +4744,10 @@ async function openFlicks(start){
   const om=ov.querySelector('.clp-mn');
   const fsh=e.target.closest('[data-fsh]');if(fsh){const x=L.find(y=>y.id===fsh.dataset.fsh);if(om)om.remove();if(x)flkShare(x);return}
   const fbg=e.target.closest('[data-fbg]');if(fbg){const x=L.find(y=>y.id===fbg.dataset.fbg);if(om)om.remove();if(x){if(cur>=0&&!F.children[cur].classList.contains('ps')){F.children[cur].classList.add('ps');ctl('pause')}let by='';try{by=String(x.owner||'akano').replace(/^@+/,'')}catch{}slMenu({k:'f',id:x.id,title:x.title||'Flicks',by})}return}
+  const fso=e.target.closest('[data-fspo]');if(fso&&om){const x=L.find(y=>y.id===fso.dataset.fspo)||{};om.innerHTML=mnH(fso.dataset.fspo,x,1);return}
+  const fsq=e.target.closest('[data-fsp]');if(fsq){spd=+fsq.dataset.fsp||1;LS.set('akFsp',spd);spApply();if(om)om.remove();return}
   const fsv=e.target.closest('[data-fsv]');if(fsv){const x=L.find(y=>y.id===fsv.dataset.fsv);if(x){const on=FSV.tog(x);fsv.querySelector('span').textContent=on?T('সেভ হয়েছে ✓','Saved ✓'):T('সেভ করুন','Save')}return}
-  const fmo=e.target.closest('[data-fmo]');if(fmo){if(om){om.remove();return}const id=fmo.dataset.fmo,x=L.find(y=>y.id===id)||{},on=FSV.has(id),m=document.createElement('div');m.className='clp-mn';m.innerHTML='<button type="button" data-fsv="'+esc(id)+'">'+ctile('bookmark')+'<span>'+(on?T('সেভ হয়েছে ✓','Saved ✓'):T('সেভ করুন','Save'))+'</span></button><button type="button" data-fsh="'+esc(id)+'">'+ctile('cactus')+'<span>'+T('শেয়ার','Share')+'</span></button>'+(x.bg?'<button type="button" data-fbg="'+esc(id)+'">'+ctile('burger')+'<span>'+T('বার্গার পাঠান','Send a burger')+'</span></button>':'');fmo.closest('.clp-w').appendChild(m);return}
+  const fmo=e.target.closest('[data-fmo]');if(fmo){if(om){om.remove();return}const id=fmo.dataset.fmo,x=L.find(y=>y.id===id)||{},m=document.createElement('div');m.className='clp-mn';m.dataset.id=id;m.innerHTML=mnH(id,x,0);fmo.closest('.clp-w').appendChild(m);return}
   if(om&&!e.target.closest('.clp-mn')){om.remove();return}
   if(e.target.closest('.clp-hit'))tgl();
  };
@@ -5194,7 +5207,7 @@ function kbData(){return [
  {c:'app',qb:'ভাষা কীভাবে বদলাব? বাংলা ইংরেজি',qe:'How do I change the language? Bangla English',k:'ভাষা language ইংরেজি english বাংলা bangla টগল toggle',ab:'হেডারে সার্চের পাশের গ্লোব আইকনে ট্যাপ করলে বাংলা ও ইংরেজি বদলায়। সেটিংস থেকেও বদলানো যায়।',ae:'Tap the globe icon next to search in the header to switch between Bangla and English. You can also do it from Settings.'},
  {c:'app',qb:'ডেটা সেভার কী? কম নেট খরচ করব কীভাবে?',qe:'What is Data Saver? How do I use less data?',k:'ডেটা data সেভার saver নেট কম internet খরচ কোয়ালিটি quality slow ধীর',ab:'সেটিংসে “ডেটা সেভার” চালু করলে ছবি ছোট সাইজে লোড হয় এবং ভিডিও কম কোয়ালিটিতে চলে, ফলে নেট কম খরচ হয়।',ae:'Turn on \u201cData saver\u201d in Settings: images load smaller and videos play at lower quality, so you use less data.',go:[['settings','সেটিংস','Settings']]},
  {c:'app',qb:'ইন্টারনেট ছাড়া কি দেখা যায়? অফলাইন',qe:'Can I use it offline?',k:'অফলাইন offline ইন্টারনেট internet ছাড়া নেট নেই',ab:'একবার দেখা তালিকা, কভার ও ছবি ইন্টারনেট ছাড়াও দেখা যায়। কেনা কমিকস বা ভিডিও চালাতে কোড যাচাইয়ের জন্য ইন্টারনেট লাগতে পারে।',ae:'Lists, covers and images you have seen before also open without internet. Purchased comics or videos may need internet to verify the code.'},
- {c:'app',qb:'স্ট্রিক কীভাবে কাজ করে?',qe:'How does the streak work?',k:'স্ট্রিক streak ব্যাজ badge আগুন fire প্রতিদিন daily',ab:'প্রতিদিন অ্যাপে এলে আপনার স্ট্রিক বাড়ে। কোনো দিন বাদ গেলে স্ট্রিক আবার ১ থেকে শুরু হয়। সেটিংসের “আমার ব্যাজ” থেকে দেখুন; এই তথ্য শুধু আপনার ফোনে থাকে। প্রতি ৭ দিন টানা লগইন করলে ১২ ঘণ্টা বিজ্ঞাপনমুক্ত পুরস্কার নেওয়া যায়।',ae:'Your streak grows when you open the app every day. If you miss a day it starts again from 1. See it under \u201cMy Badges\u201d in Settings; this data stays on your phone only. Every 7 days in a row you can claim 12 hours ad-free.',go:[['badges','আমার ব্যাজ','My Badges']]},
+ {c:'app',qb:'স্ট্রিক কীভাবে কাজ করে?',qe:'How does the streak work?',k:'স্ট্রিক streak ব্যাজ badge আগুন fire প্রতিদিন daily',ab:'প্রতিদিন অ্যাপে এলে আপনার স্ট্রিক বাড়ে। কোনো দিন বাদ গেলে স্ট্রিক আবার ১ থেকে শুরু হয়। প্রোফাইল ও ডেইলি কোয়েস্ট থেকে দেখুন; এই তথ্য শুধু আপনার ফোনে থাকে। প্রতি ৭ দিন টানা লগইন করলে ১২ ঘণ্টা বিজ্ঞাপনমুক্ত পুরস্কার নেওয়া যায়।',ae:'Your streak grows when you open the app every day. If you miss a day it starts again from 1. See it in your Profile and Daily Quests; this data stays on your phone only. Every 7 days in a row you can claim 12 hours ad-free.',go:[['profile','প্রোফাইল','Profile']]},
  {c:'app',qb:'শেয়ার কার্ড কীভাবে বানাব?',qe:'How do I make a share card?',k:'শেয়ার share কার্ড card ফেসবুক facebook হোয়াটসঅ্যাপ whatsapp ছবি image',ab:'কমিকস বা ভিডিওর পেজে “শেয়ার” বাটনে ট্যাপ করলে একটি সুন্দর শেয়ার কার্ড ছবি তৈরি হয়, যা ফেসবুক বা হোয়াটসঅ্যাপে পাঠানো যায়।',ae:'Tap \u201cShare\u201d on a comic or video page to create a share card image you can send on Facebook or WhatsApp.'},
  {c:'buy',qb:'কেনা কমিকস বা ভিডিও আবার কোথায় পাব? লাইব্রেরি',qe:'Where do I find purchased comics or videos? Library',k:'লাইব্রেরি library পারচেজ purchased কেনা মেয়াদ expire ২০ দিন',ab:'কেনা কমিকস সেটিংসের “পারচেজ লাইব্রেরি”-তে ২০ দিনের জন্য জমা থাকে (কোডের মেয়াদ অনুযায়ী)। সেখান থেকেই আবার পড়তে পারবেন।',ae:'Purchased comics are kept in \u201cLibrary\u201d under Settings for 20 days (as per the code validity). You can read them again from there.',go:[['lib','পারচেজ লাইব্রেরি','Library']]},
  {c:'buy',qb:'বিজ্ঞাপন কেন দেখায়?',qe:'Why do I see an ad?',k:'বিজ্ঞাপন ad ads advertisement vimeo',ab:'কিছু ফ্রি কমিকস বা ভিডিওর সাথে প্রতি ২০ মিনিট পর পর একটি ছোট বিজ্ঞাপন আসে। কিছুক্ষণ পর “বিজ্ঞাপন স্কিপ করুন” বাটন চাপা যায়। কেনা কনটেন্টে বিজ্ঞাপন থাকে না।',ae:'Some free comics or videos show a short ad every 20 minutes. After a few seconds you can tap \u201cSkip ad\u201d. Purchased content has no ads.'},
@@ -5363,7 +5376,7 @@ function aSmall(q,nq,nw){
 function aPersonal(nq,qt,K){
  const mine=/(আমার|amar|^আমি| my |^my |^ami )/.test(' '+nq);
  if(/(স্ট্রিক|streak|strik)/.test(nq)&&(mine||/(কত|koto|how|current|বর্তমান)/.test(nq))){const s=stGet(),c=curStreak(s),b=Math.max(s.best||0,c);
-  return aAns(T(`আপনার বর্তমান স্ট্রিক ${bn(c)} দিন${b>c?`, সর্বোচ্চ ${bn(b)} দিন`:''}। এ পর্যন্ত ${bn(Object.keys(s.read).length)}টি কমিকস পড়েছেন ও ${bn(Object.keys(s.watch).length)}টি ভিডিও দেখেছেন।`,`Your current streak is ${c} day${c===1?'':'s'}${b>c?`, best ${b}`:''}. You have read ${Object.keys(s.read).length} comics and watched ${Object.keys(s.watch).length} videos so far.`),[['badges','ব্যাজ দেখুন','See badges']])}
+  return aAns(T(`আপনার বর্তমান স্ট্রিক ${bn(c)} দিন${b>c?`, সর্বোচ্চ ${bn(b)} দিন`:''}। এ পর্যন্ত ${bn(Object.keys(s.read).length)}টি কমিকস পড়েছেন ও ${bn(Object.keys(s.watch).length)}টি ভিডিও দেখেছেন।`,`Your current streak is ${c} day${c===1?'':'s'}${b>c?`, best ${b}`:''}. You have read ${Object.keys(s.read).length} comics and watched ${Object.keys(s.watch).length} videos so far.`),[['profile','প্রোফাইল দেখুন','View profile']])}
  if(mine&&/(লাইব্রেরি|library|কেনা|purchased|মেয়াদ|expire|বাকি|baki|kena)/.test(nq)){const nw=nowT(),act=Object.values(lib).filter(o=>o&&o.e>nw).sort((a,b)=>a.e-b.e);
   if(!act.length)return aAns(T('আপনার লাইব্রেরিতে এখন কোনো চালু কমিকস বা ভিডিও নেই।','You have no active comics or videos in your library right now.'),[['lib','লাইব্রেরি','Library']]);
   return aAns(T('আপনার লাইব্রেরি: ','Your library: ')+act.slice(0,5).map(o=>`${o.t} — ${bn(Math.ceil((o.e-nw)/864e5))} ${T('দিন বাকি','days left')}`).join(' | '),[['lib','লাইব্রেরি খুলুন','Open library']])}
