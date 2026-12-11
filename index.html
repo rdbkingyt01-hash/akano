@@ -4827,7 +4827,7 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
  const mount=()=>{close();host=document.createElement('div');host.id='crx';document.body.appendChild(host);document.documentElement.classList.add('clp-on');return host};
  const BK=()=>crSv('<path d="M19 12H5M11 6l-6 6 6 6"/>');
  const page=(t,body,foot)=>{if(!host)mount();host.innerHTML='<div class="cr" id="cr"><div class="cr-card"><div class="cr-bar"><button type="button" class="cr-bk" data-bk2 aria-label="Back">'+BK()+'</button><span>'+t+'</span></div><div class="cr-bd">'+body+'</div><div class="cr-ft">'+foot+'</div></div></div>'};
- const view=o=>{mount();crView({host,onx:()=>hub(),...o})};
+ const view=o=>{mount();crView({host,onx:()=>{const s=crSessU(),a=LSg('akCrA');if(s)hub();else if(a&&a.ref&&a.status!=='rejected')close();else intro()},...o})};
  const row=(ic,l,b)=>'<div class="cr-f"><div class="cr-fi">'+ctile(ic)+'<div><label>'+l+'</label><b>'+b+'</b></div></div></div>';
  const hub=()=>{const s=crSessU(),a=LSg('akCrA');
   if(s)return dash(s);
@@ -6513,7 +6513,7 @@ function profile(){
  const PEN='<svg viewBox="0 0 24 24" width=18 height=18 fill=currentColor aria-hidden=true><path d="M16.9 3.3a2.4 2.4 0 013.4 3.4L8.6 18.4l-4.9 1.2a.6.6 0 01-.7-.7l1.2-4.9L16.9 3.3z"/></svg>';
  $('#app').innerHTML=`<div class="sec pfp pf2"><div class=st-top><button class=st-c data-go=settings aria-label="${T('ফিরে যান','Back')}">${ic('arrow')}</button><h1>${T('প্রোফাইল','Profile')}</h1><span class=st-c style="visibility:hidden"></span></div>
   <div class=pfs><div class=pfs-cv id=pfCv style="background:${pfCv(p.a)}"></div><div class=pfs-hd><button type=button class=pfx-av id=pfAvB aria-label="${T('অবতার বদলান','Change avatar')}"><span id=pfAv>${pfAv(p,92)}</span><i class=pfx-cam>${CAM}</i></button></div><div class=pfs-id>${window.pfNm(esc(p.u),'<span id=pf2vf></span>','',{id:'pfUn',sid:'pf2sv'})}<small>${T('যোগ দিয়েছেন','Joined')} ${pfJoin(p)}</small><div class=pf2-bt><button type=button class=pfx-ed id=pfEd aria-label="${T('নাম বদলান','Edit name')}">${T('পরিবর্তন','Change')}</button><button type=button class="pfx-ed pfx-cr" id=pfCr>${T('ক্রিয়েটর হোন','Be a creator')}</button></div></div>
-  <div class=pf2-l id=pf2l><div class=pf2-r><i>${icf('flame')}</i><span>${T('স্ট্রিক','Streak')}</span><b>${nn(st.streak)}</b></div><div class=pf2-r><i>${PF2_CM}</i><span>${T('কমিক পড়া','Comic reads')}</span><b>${nn(st.read)}</b></div></div>
+  
   </div></div>`;
   try{const cu=crSessU();if(cu&&window.cpStats)window.cpStats(cu).then(r=>{const s=document.getElementById('pf2sv');if(s){s.innerHTML=window.pfSv(r);s.hidden=false}const v=document.getElementById('pf2vf');if(v&&r.ver)v.innerHTML=vtk()}).catch(()=>{})}catch{}
  $('#pfAvB').onclick=async()=>{await avCfg();const q0=pfGet(),o=qFloat(`<h2>${T('অবতার বেছে নিন','Choose avatar')}</h2><div class=pfx-g>${AVK.filter(avShow).map(k=>`<button type=button class="pfx-o${k===q0.a?' on':''}${avOk(k)?'':' lk'}" data-av="${k}" aria-label="${T(AVN[k][0],AVN[k][1])}">${avSvg(k,64)}${avOk(k)?'':LOCKI}${(avLtd(k)&&avFreeNow(k)&&!((LS.get('akAvU',{})||{})[k]))?`<span class=pfx-ltd>${avLeft(k)||T('সীমিত','Limited')}</span>`:''}</button>`).join('')}</div>`);
@@ -6786,5 +6786,16 @@ addEventListener('beforeprint',hide);addEventListener('afterprint',show);
 document.addEventListener('copy',e=>{if(rdOn())e.preventDefault()},true)}catch{}
 
 </script>
+<style>
+/* profile cleanup + room above the floating nav */
+html body .pf2{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+html body .pf2 .pfs{margin-bottom:0!important;padding-bottom:0!important}
+html body .pf2 .pfs-id small{font-size:14px;color:#8b8d97}
+html body .pf2 .pf2-bt{margin-top:18px;gap:10px}
+html body .pf2 .pf2-bt .pfx-ed{padding:13px 26px!important;font-size:15.5px!important;font-weight:600!important;border-radius:999px!important}
+html body main#app{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))!important}
+html body .qst-tabs,html body .chp{scroll-padding:0 16px}
+@media(min-width:900px){html body main#app{padding-bottom:60px!important}}
+</style>
 </body>
 </html>
