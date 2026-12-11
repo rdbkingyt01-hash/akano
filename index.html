@@ -4756,7 +4756,7 @@ html body .pfs .pfx-st+.pfx-st{border-left:1px solid #ececf1!important}
   e.preventDefault();e.stopPropagation();
   shut();
   const c=document.createElement('div');c.id='vfcard';c.setAttribute('role','status');
-  c.innerHTML=vtk()+'<div>'+T('ভেরিফাইড ক্রিয়েটর','Verified creator')+'<small>'+T('অ্যাকানো যাচাই করেছে','Verified by Akano')+'</small></div>';
+  c.innerHTML=vtk()+'<div>'+T('ভেরিফাইড ক্রিয়েটর','Verified creator')+'</div>';
   document.body.appendChild(c);
   const r=b.getBoundingClientRect(),w=c.offsetWidth,h=c.offsetHeight;
   let x=r.left+r.width/2-w/2,y=r.bottom+10;
@@ -4766,6 +4766,84 @@ html body .pfs .pfx-st+.pfx-st{border-left:1px solid #ececf1!important}
   tm=setTimeout(shut,3000);
  },true);
  addEventListener('scroll',shut,true);
+})();
+
+const crHash=async(p,salt,it)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:it||150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const crRnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+
+/* ===== v13: Be a creator (apply -> approve -> account -> dashboard) ===== */
+(()=>{
+ const st=document.createElement('style');st.textContent=`
+.pfx-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+html body .pfs .pfx-ed.pfx-cr{background:#111!important;color:#fff!important}
+#crx{position:fixed;inset:0;z-index:2147482500;background:#f4f5f8;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#crx .crx-in{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 64px) 18px 40px;position:relative;color:#111;font-family:'Hind Siliguri',Roboto,system-ui,sans-serif}
+#crx .crx-x{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1);font-size:18px;cursor:pointer;z-index:2}
+#crx h1{font-size:26px;font-weight:700;margin:0 0 6px;line-height:1.2}#crx p.s{margin:0 0 18px;color:#6b6b75;font-size:14.5px;line-height:1.5}
+#crx .card2{background:#fff;border-radius:24px;padding:18px;margin-bottom:14px}
+#crx label{display:block;font-size:12.5px;font-weight:600;color:#6b6b75;margin:12px 0 6px}
+#crx input,#crx textarea{width:100%;border:0;background:#f1f2f6;border-radius:14px;padding:13px 14px;font:inherit;font-size:15px;color:#111;outline:0;box-sizing:border-box}
+#crx textarea{min-height:110px;resize:vertical}
+#crx .go{display:block;width:100%;margin-top:18px;border:0;border-radius:16px;background:#111;color:#fff;font:inherit;font-weight:700;font-size:15.5px;padding:15px;cursor:pointer}
+#crx .go.l{background:#fff;color:#111;margin-top:10px}#crx .go:disabled{opacity:.5}
+#crx .lk{background:none;border:0;color:#6b6b75;font:inherit;font-size:13.5px;margin-top:14px;cursor:pointer;text-decoration:underline;padding:0}
+#crx .msg{font-size:13.5px;margin-top:12px;color:#c4161c;min-height:1em}#crx .msg.ok{color:#1a8f3c}
+#crx .hd{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+#crx .av{width:64px;height:64px;border-radius:20px;background:#111;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:700;text-transform:uppercase;flex:none}
+#crx .nm{font-size:20px;font-weight:600;display:flex;align-items:center}
+#crx .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#crx .stc{background:#fff;border-radius:22px;padding:16px}#crx .stc b{display:block;font-size:30px;font-weight:700;line-height:1}#crx .stc small{display:block;margin-top:6px;color:#6b6b75;font-size:13px}
+#crx .stc.w{grid-column:1/-1;background:#111;color:#fff}#crx .stc.w small{color:#bbb}
+#crx .rw{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f0f3;font-size:14.5px}#crx .rw:last-child{border:0}
+#crx .bd{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:600;background:#fff4d6;color:#8a6200}
+`;document.head.appendChild(st);
+ const LSg=k=>{try{return JSON.parse(localStorage[k]||'null')}catch{return null}},LSs=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage[k]=JSON.stringify(v)}catch{}};
+ const U_RE=/^[a-z0-9_.]{3,20}$/,E_RE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/,W_RE=/^https:\/\/\S+$/i;
+ let o=null;
+ const shut=()=>{if(o){o.remove();o=null;document.documentElement.classList.remove('clp-on')}};
+ const show=h=>{if(!o){o=document.createElement('div');o.id='crx';document.body.appendChild(o);document.documentElement.classList.add('clp-on')}o.innerHTML='<div class="crx-in"><button type="button" class="crx-x" data-a="x" aria-label="Close">\u2715</button>'+h+'</div>';o.scrollTop=0};
+ const msg=(t,ok)=>{const m=o&&o.querySelector('.msg');if(m){m.textContent=t;m.className='msg'+(ok?' ok':'')}};
+ const val=n=>(o.querySelector('[name='+n+']')||{}).value||'';
+ const inp=(n,l,ph,ty)=>'<label>'+l+'</label><input name="'+n+'" type="'+(ty||'text')+'" placeholder="'+(ph||'')+'" autocomplete="off" autocapitalize="off" spellcheck="false">';
+ const hub=()=>{const s=LSg('akCrS'),a=LSg('akCrA');
+  if(s&&s.u)return dash(s.u);
+  if(a&&a.ref){if(a.status==='approved')return mk(a);if(a.status==='rejected'){LSs('akCrA',null)}else return pend(a)}
+  intro()};
+ const intro=()=>show('<h1>'+T('ক্রিয়েটর হোন','Be a creator')+'</h1><p class="s">'+T('আপনার কমিকস, ভিডিও বা ফ্লিক Akano-তে প্রকাশ করুন এবং কত ভিউ পেলেন দেখুন।','Publish your comics, videos or flicks on Akano and see your views.')+'</p><div class="card2"><div class="rw"><span>'+T('ইমেইল ও কাজের লিংক','Email and work link')+'</span><b>\u2713</b></div><div class="rw"><span>'+T('কমপক্ষে ৫টি ভিডিও/কমিকস','At least 5 videos/comics')+'</span><b>\u2713</b></div><div class="rw"><span>'+T('অ্যাডমিন যাচাই','Admin review')+'</span><b>\u2713</b></div></div><button class="go" data-a="ap">'+T('আবেদন করুন','Apply now')+'</button><button class="go l" data-a="li">'+T('ক্রিয়েটর লগইন','Creator log in')+'</button>');
+ const apply=()=>show('<h1>'+T('ক্রিয়েটর আবেদন','Creator application')+'</h1><p class="s">'+T('সব তথ্য সত্যি দিন। যাচাইয়ের পর অনুমোদন পেলে অ্যাকাউন্ট খুলতে পারবেন।','Give accurate details. Once approved you can open your account.')+'</p><div class="card2">'+inp('n',T('পুরো নাম','Full name'))+inp('e','Email','you@gmail.com','email')+inp('l',T('কাজের লিংক (https://)','Work link (https://)'),'https://')+'<label>'+T('আপলোড করা কমপক্ষে ৫টি ভিডিও/কমিকসের লিংক (প্রতি লাইনে একটি)','Links to at least 5 uploaded videos/comics (one per line)')+'</label><textarea name="w" placeholder="https://..."></textarea><p class="msg"></p><button class="go" data-a="sub">'+T('আবেদন জমা দিন','Submit application')+'</button></div>');
+ const pend=a=>show('<h1>'+T('আবেদন যাচাই চলছে','Application under review')+'</h1><p class="s">'+T('অ্যাডমিন আপনার কাজ যাচাই করছেন। অনুমোদন হলে এখানে অ্যাকাউন্ট খোলার অপশন আসবে।','The admin is reviewing your work. When approved, the account option appears here.')+'</p><div class="card2"><span class="bd">'+T('অপেক্ষমাণ','Pending')+'</span><div class="rw" style="margin-top:10px"><span>'+T('রেফারেন্স','Reference')+'</span><b>'+esc(a.ref)+'</b></div><p class="msg"></p><button class="go" data-a="chk">'+T('স্ট্যাটাস দেখুন','Check status')+'</button></div>');
+ const mk=a=>show('<h1>'+T('অ্যাকাউন্ট খুলুন','Create your account')+'</h1><p class="s">'+T('অভিনন্দন, আবেদন অনুমোদিত! ইউজারনেম বেছে নিন ও পাসওয়ার্ড দিন। পাসওয়ার্ড মনে রাখুন।','Approved! Pick a username and set a password. Remember it.')+'</p><div class="card2">'+inp('u',T('ইউজারনেম (a-z, 0-9, _ .)','Username (a-z, 0-9, _ .)'))+inp('e','Email',a.email||'','email')+inp('p',T('পাসওয়ার্ড (৮+ অক্ষর)','Password (8+ chars)'),'','password')+inp('p2',T('পাসওয়ার্ড আবার','Repeat password'),'','password')+'<p class="msg"></p><button class="go" data-a="mka">'+T('অ্যাকাউন্ট তৈরি করুন','Create account')+'</button></div>');
+ const login=()=>show('<h1>'+T('ক্রিয়েটর লগইন','Creator log in')+'</h1><div class="card2">'+inp('u',T('ইউজারনেম','Username'))+inp('p',T('পাসওয়ার্ড','Password'),'','password')+'<p class="msg"></p><button class="go" data-a="lg">'+T('লগইন','Log in')+'</button><button class="lk" data-a="fg">'+T('পাসওয়ার্ড ভুলে গেছেন?','Forgot password?')+'</button></div>');
+ const forgot=()=>show('<h1>'+T('পাসওয়ার্ড রিসেট','Reset password')+'</h1><p class="s">'+T('ইউজারনেম ও ইমেইল দিন। অ্যাডমিন যাচাই করে নতুন পাসওয়ার্ড আপনার ইমেইলে পাঠাবেন।','Enter your username and email. The admin will verify and email you a new password.')+'</p><div class="card2">'+inp('u',T('ইউজারনেম','Username'))+inp('e','Email','','email')+'<p class="msg"></p><button class="go" data-a="fgs">'+T('অনুরোধ পাঠান','Send request')+'</button></div>');
+ const dash=async u=>{show('<div class="hd"><div class="av">'+esc(u[0])+'</div><div><div class="nm">@'+esc(u)+vtk()+'</div><small style="color:#6b6b75">'+T('অফিসিয়াল ক্রিয়েটর','Official creator')+'</small></div></div><p class="s">'+T('লোড হচ্ছে...','Loading...')+'</p>');
+  const m=n=>String(n||'').replace(/^@+/,'').trim().toLowerCase()===u;let cs=[],vs=[],fs=[],vv2={};
+  try{cs=(await list('comics')).filter(c=>{try{return crL(c).some(q=>m(q[0]))}catch{return m(c.owner)}})}catch{}
+  try{const d=await cache('videos',async()=>vPub(await dat('site','videos')));vs=(d.list||[]).filter(x=>ownerL(x).some(q=>m(q[0])))}catch{}
+  try{fs=(await flkLoad()).filter(x=>m(x.owner)||m(x.owner2))}catch{}
+  try{vv2=await vviews(vs.map(x=>x.id))}catch{}
+  const sm=(a,f)=>a.reduce((t,x)=>t+(+f(x)||0),0),vc=sm(vs,x=>vv2[x.id]),cc=sm(cs,x=>x.views),fc=sm(fs,x=>x.views||x.v),N=k=>(language==='en'?String(k):bn(k));
+  if(!o)return;
+  show('<div class="hd"><div class="av">'+esc(u[0])+'</div><div><div class="nm">@'+esc(u)+vtk()+'</div><small style="color:#6b6b75">'+T('অফিসিয়াল ক্রিয়েটর','Official creator')+'</small></div></div><div class="g"><div class="stc w"><b>'+N(vc+cc+fc)+'</b><small>'+T('মোট ভিউ','Total views')+'</small></div><div class="stc"><b>'+N(vs.length)+'</b><small>'+T('ভিডিও','Videos')+'</small></div><div class="stc"><b>'+N(cs.length)+'</b><small>'+T('কমিকস','Comics')+'</small></div><div class="stc"><b>'+N(fs.length)+'</b><small>'+T('ফ্লিকস','Flicks')+'</small></div><div class="stc"><b>'+N(vc)+' / '+N(cc)+' / '+N(fc)+'</b><small>'+T('ভিউ: ভিডিও / কমিকস / ফ্লিক','Views: video / comic / flick')+'</small></div></div><button class="go l" data-a="out">'+T('লগ আউট','Log out')+'</button>')};
+ const A={
+  x:shut,ap:apply,li:login,fg:forgot,
+  async sub(b){const n=val('n').trim(),e=val('e').trim().toLowerCase(),l=val('l').trim(),w=[...new Set(val('w').split(/\s+/).filter(Boolean))];
+   if(n.length<2)return msg(T('নাম দিন','Enter your name'));if(!E_RE.test(e))return msg(T('সঠিক ইমেইল দিন','Enter a valid email'));if(!W_RE.test(l))return msg(T('কাজের লিংক https:// দিয়ে শুরু হতে হবে','Work link must start with https://'));
+   if(w.length<5||w.some(x=>!W_RE.test(x)))return msg(T('কমপক্ষে ৫টি সঠিক (https://) লিংক দিন','Add at least 5 valid https:// links'));
+   b.disabled=true;const ref='CA'+crRnd(10).toUpperCase();
+   try{await setDoc(doc(db,'creatorApps',ref),{name:n.slice(0,100),email:e,link:l.slice(0,300),works:w.slice(0,30).map(x=>x.slice(0,300)),n:w.length,ref,status:'pending',t:Date.now()});LSs('akCrA',{ref,status:'pending',email:e});pend({ref})}catch{b.disabled=false;msg(T('জমা হয়নি, আবার চেষ্টা করুন','Could not submit, try again'))}},
+  async chk(b){const a=LSg('akCrA');if(!a)return;b.disabled=true;try{const s=await getDoc(doc(db,'creatorApps',a.ref));if(!s.exists()){b.disabled=false;return msg(T('আবেদন পাওয়া যায়নি','Application not found'))}const d=s.data();a.status=d.status;a.email=d.email;LSs('akCrA',a);if(d.status==='pending'){b.disabled=false;msg(T('এখনও যাচাই চলছে','Still under review'),1)}else hub()}catch{b.disabled=false;msg(T('সংযোগে সমস্যা','Connection problem'))}},
+  async mka(b){const a=LSg('akCrA'),u=val('u').trim().toLowerCase(),e=val('e').trim().toLowerCase(),p=val('p'),p2=val('p2');
+   if(!U_RE.test(u))return msg(T('ইউজারনেম ৩–২০ অক্ষর: a-z, 0-9, _ .','Username: 3–20 chars, a-z 0-9 _ .'));if(!E_RE.test(e))return msg(T('সঠিক ইমেইল দিন','Enter a valid email'));if(p.length<8)return msg(T('পাসওয়ার্ড কমপক্ষে ৮ অক্ষর','Password needs 8+ characters'));if(p!==p2)return msg(T('দুই পাসওয়ার্ড মেলেনি','Passwords do not match'));
+   b.disabled=true;try{if((await getDoc(doc(db,'creators',u))).exists()){b.disabled=false;return msg(T('এই ইউজারনেম নেওয়া হয়ে গেছে','Username already taken'))}
+    const salt=crRnd(16),hash=await crHash(p,salt);await setDoc(doc(db,'creators',u),{u,email:e,salt,hash,it:150000,ref:a.ref,t:Date.now()});LSs('akCrS',{u});LSs('akCrA',null);dash(u)}catch{b.disabled=false;msg(T('তৈরি করা যায়নি','Could not create the account'))}},
+  async lg(b){const u=val('u').trim().toLowerCase(),p=val('p');if(!u||!p)return msg(T('ইউজারনেম ও পাসওয়ার্ড দিন','Enter username and password'));b.disabled=true;
+   try{const s=await getDoc(doc(db,'creators',u));if(!s.exists()||(await crHash(p,s.data().salt,s.data().it))!==s.data().hash){b.disabled=false;return msg(T('ইউজারনেম বা পাসওয়ার্ড ভুল','Wrong username or password'))}LSs('akCrS',{u});dash(u)}catch{b.disabled=false;msg(T('সংযোগে সমস্যা','Connection problem'))}},
+  async fgs(b){const u=val('u').trim().toLowerCase(),e=val('e').trim().toLowerCase();if(!U_RE.test(u)||!E_RE.test(e))return msg(T('ইউজারনেম ও ইমেইল দিন','Enter username and email'));b.disabled=true;
+   try{await setDoc(doc(collection(db,'creatorResets')),{u,email:e,status:'pending',t:Date.now()});msg(T('অনুরোধ পাঠানো হয়েছে। অ্যাডমিন যাচাই করে ইমেইলে নতুন পাসওয়ার্ড দেবেন।','Request sent. The admin will email you a new password after verifying.'),1)}catch{b.disabled=false;msg(T('পাঠানো যায়নি','Could not send'))}},
+  out(){LSs('akCrS',null);intro()}};
+ document.addEventListener('click',e=>{
+  if(e.target.closest&&e.target.closest('#pfCr')){e.preventDefault();hub();return}
+  const b=e.target.closest&&e.target.closest('#crx [data-a]');if(b&&A[b.dataset.a]){e.preventDefault();A[b.dataset.a](b)}});
 })();
 
 /* ===== TV mode: remote (D-pad / Back / OK) navigation ===== */
@@ -6236,7 +6314,7 @@ function profile(){
  const CAM='<svg viewBox="0 0 24 24" width=18 height=18 fill=currentColor aria-hidden=true><path fill-rule="evenodd" d="M9 4a1 1 0 00-.8.4L7.1 6H5a3 3 0 00-3 3v8a3 3 0 003 3h14a3 3 0 003-3V9a3 3 0 00-3-3h-2.1l-1.1-1.6A1 1 0 0015 4H9zm3 4.5a4 4 0 110 8 4 4 0 010-8zm0 2a2 2 0 100 4 2 2 0 000-4z"/></svg>',CMX='<svg viewBox="0 0 24 24" aria-hidden=true><rect x=3 y=3 width=8 height=10 rx=2.2 fill="#1cb0f6"/><rect x=13 y=3 width=8 height=6 rx=2.2 fill="#ff9600"/><rect x=13 y=11 width=8 height=10 rx=2.2 fill="#ff5ea8"/><rect x=3 y=15 width=8 height=6 rx=2.2 fill="#58cc02"/></svg>';
  const PEN='<svg viewBox="0 0 24 24" width=18 height=18 fill=currentColor aria-hidden=true><path d="M16.9 3.3a2.4 2.4 0 013.4 3.4L8.6 18.4l-4.9 1.2a.6.6 0 01-.7-.7l1.2-4.9L16.9 3.3z"/></svg>';
  $('#app').innerHTML=`<div class="sec pfp"><div class=st-top><button class=st-c data-go=settings aria-label="${T('ফিরে যান','Back')}">${ic('arrow')}</button><h1>${T('প্রোফাইল','Profile')}</h1><span class=st-c style="visibility:hidden"></span></div>
-  <div class=pfs><div class=pfs-cv id=pfCv style="background:${pfCv(p.a)}"></div><div class=pfs-hd><button type=button class=pfx-av id=pfAvB aria-label="${T('অবতার বদলান','Change avatar')}"><span id=pfAv>${pfAv(p,92)}</span><i class=pfx-cam>${CAM}</i></button></div><div class=pfs-id><div class=pfs-nm><b id=pfUn>@${esc(p.u)}</b><button type=button class=pfx-ed id=pfEd aria-label="${T('নাম বদলান','Edit name')}">${T('পরিবর্তন','Change')}</button></div><small>${T('যোগ দিয়েছেন','Joined')} ${pfJoin(p)} · ${T('লেভেল '+bn(lvOf(xpGet())),'Level '+lvOf(xpGet()))}</small></div>
+  <div class=pfs><div class=pfs-cv id=pfCv style="background:${pfCv(p.a)}"></div><div class=pfs-hd><button type=button class=pfx-av id=pfAvB aria-label="${T('অবতার বদলান','Change avatar')}"><span id=pfAv>${pfAv(p,92)}</span><i class=pfx-cam>${CAM}</i></button></div><div class=pfs-id><div class=pfs-nm><b id=pfUn>@${esc(p.u)}</b><div class=pfx-btns><button type=button class=pfx-ed id=pfEd aria-label="${T('নাম বদলান','Edit name')}">${T('পরিবর্তন','Change')}</button><button type=button class="pfx-ed pfx-cr" id=pfCr>${T('ক্রিয়েটর হোন','Be a creator')}</button></div></div><small>${T('যোগ দিয়েছেন','Joined')} ${pfJoin(p)} · ${T('লেভেল '+bn(lvOf(xpGet())),'Level '+lvOf(xpGet()))}</small></div>
   <div class=pfx-grid style="margin-top:16px">
    <div class=pfx-st><div class=pfx-r><span class=pfx-fl>${icf('flame')}</span><b>${nn(st.streak)}</b></div><small>${T('স্ট্রিক','Streak')}</small></div>
    <div class=pfx-st><div class=pfx-r><span class=pfx-fa>${avCrop('box',30)}</span><b>${nn(st.read)}</b></div><small>${T('কমিকস','Comics')}</small></div>
