@@ -4766,8 +4766,8 @@ html body .pfs .pfx-st+.pfx-st{border-left:1px solid #ececf1!important}
 #clp .clp-own .vtk{pointer-events:auto;cursor:pointer}
 .vtk{cursor:pointer}
 `;document.head.appendChild(st);
-  const x=document.createElement('style');x.textContent=`#vfcard{border:0!important;outline:0!important;box-shadow:none!important}.vtk path:first-of-type{fill:#F0392F!important}.qst,.dq-l>*{margin-bottom:22px!important}#cr:has(.crp-up),#cr:has(.crp-up) .cr-fi{background:#000!important;color:#fff!important}#cr select{width:100%;background:transparent;color:inherit;border:0;font:inherit}#cr select option{color:#000}`;document.head.appendChild(x);
-  x.textContent+=`html body #cr .cr-dd .cr-dv{pointer-events:none;background:transparent!important}#cr .cr-dd .cr-dv>svg:not(.ct){display:none}#cr .cr-dd .cr-dv b{display:none}html body #cr .cr-dd .cr-dl{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;position:static!important;max-height:none!important;height:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;overflow:visible!important;box-shadow:none!important;background:transparent!important;padding:6px!important}html body #cr .cr-dd .cr-dl button{display:flex!important;align-items:center;gap:8px;background:#fff!important;color:#111!important;border:1px solid #e9e9ec!important;border-radius:16px;padding:12px!important;text-align:left}html body #cr .cr-dd .cr-dl button.on{border:2px solid #F0392F!important}#cr .cr-dl button .ct{width:22px;height:22px;flex:none}`;
+  const x=document.createElement('style');x.textContent=`#vfcard{border:0!important;outline:0!important;box-shadow:none!important}.vtk path:first-of-type{fill:#F0392F!important}.qst,.dq-l>*{margin-bottom:22px!important}#cr select{width:100%;background:transparent;color:inherit;border:0;font:inherit}#cr select option{color:#000}`;document.head.appendChild(x);
+  
   let ut;document.addEventListener('input',e=>{const el=e.target;if(!el.matches||!el.matches('#cr input[data-k=u]'))return;clearTimeout(ut);el.setCustomValidity('');let m=el.parentNode.querySelector('.uw');if(m)m.remove();const u=el.value.trim().toLowerCase();if(u.length<3||!document.querySelector('#cr [data-k=name]'))return;ut=setTimeout(async()=>{try{if((await getDoc(doc(db,'creators',u))).exists()&&el.value.trim().toLowerCase()===u){m=document.createElement('small');m.className='uw';m.style.cssText='display:block;color:#F0392F';m.textContent=T('⚠️ এই ইউজারনেম নেওয়া হয়ে গেছে','⚠️ Username already taken');el.parentNode.appendChild(m)}}catch{}},900)});
  let tm=0;
  const shut=()=>{clearTimeout(tm);const c=document.getElementById('vfcard');if(c)c.remove()};
@@ -4825,7 +4825,7 @@ const crSessU=()=>{try{return(JSON.parse(localStorage.akCrS||'null')||{}).u||''}
 html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28s ease-out}
 @keyframes crmid{from{opacity:.4;transform:translateY(40px)}to{opacity:1;transform:none}}
 `;document.head.appendChild(st);
- const LSg=k=>{try{return JSON.parse(localStorage[k]||'null')}catch{return null}},LSs=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage[k]=JSON.stringify(v)}catch{}};
+ const LSg=k=>{try{return JSON.parse(localStorage[k]||'null')}catch{return null}},LSs=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage[k]=JSON.stringify(v);if(k==='akCrS'&&v&&v.u){let p=null;try{p=JSON.parse(localStorage.akProf||'null')}catch{}p=(p&&typeof p==='object')?p:{};p.u=v.u;p.cr=1;localStorage.akProf=JSON.stringify(p);localStorage.akUn=v.u}}catch{}};
  const U_RE=/^[a-z0-9_.]{3,20}$/,E_RE=/^\S+@\S+\.\S+$/,W_RE=/^https:\/\/\S+$/i;
  let host=null;
  const close=()=>{if(host){host.remove();host=null;document.documentElement.classList.remove('clp-on')}};
@@ -4835,7 +4835,7 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
  const view=o=>{mount();crView({host,onx:()=>{const s=crSessU(),a=LSg('akCrA');if(s)hub();else if(a&&a.ref&&a.status!=='rejected')close();else intro()},...o})};
  const row=(ic,l,b)=>'<div class="cr-f"><div class="cr-fi">'+ctile(ic)+'<div><label>'+l+'</label><b>'+b+'</b></div></div></div>';
  const hub=()=>{const s=crSessU(),a=LSg('akCrA');
-  if(s)return dash(s);
+  if(s){close();go('profile');return}
   if(a&&a.ref){if(a.status==='approved')return mk(a);if(a.status==='rejected')LSs('akCrA',null);else return pend(a)}
   intro()};
  const intro=()=>page(T('ক্রিয়েটর হোন','Be a creator'),row('mail','1',T('ইমেইল ও কাজের লিংক','Email and work link'))+row('folder','2',T('কাজ আগে থেকে কোথাও আপলোড করা থাকতে হবে · ১টি লিংক যথেষ্ট','Your work must already be uploaded · 1 link is enough'))+row('check','3',T('আমাদের টিম যাচাই করবে, তারপর অ্যাকাউন্ট','Our team will review, then your account')),'<button type="button" class="cr-go" data-a="ap">'+T('আবেদন করুন','Apply')+'</button><button type="button" class="cr-cn" data-a="li">'+T('ক্রিয়েটর লগইন','Creator log in')+'</button>');
@@ -4864,24 +4864,25 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
   view({d,name:T('অ্যাকাউন্ট খুলুন','Create account'),
   steps:[{t:T('অ্যাকাউন্ট','Account'),h:d=>'<h2 class="cr-h">'+T('ইউজারনেম বেছে নিন','Pick your username')+'</h2><p class="cr-p">'+T('এটিই আপনার কাজের নামে দেখাবে।','This is the name shown on your work.')+'</p>'+crIn('u',T('ইউজারনেম (a-z, 0-9, _ .)','Username (a-z, 0-9, _ .)'),d,'maxlength=20 autocomplete=username','creator')+crIn('email','Gmail',d,'type=email maxlength=120 autocomplete=email inputmode=email'),
    ok:d=>!U_RE.test(d.u.toLowerCase())?T('ইউজারনেম ৩–২০ অক্ষর: a-z, 0-9, _ .','Username: 3–20 chars, a-z 0-9 _ .'):!E_RE.test(d.email)?T('সঠিক Gmail দিন','Enter a valid Gmail.'):''},
-   {t:T('পাসওয়ার্ড','Password'),h:d=>'<h2 class="cr-h">'+T('পাসওয়ার্ড দিন','Set a password')+'</h2><p class="cr-p">'+T('পাসওয়ার্ড মনে রাখুন। ভুলে গেলে লগইন পেজ থেকে রিসেট চাইতে পারবেন।','Remember it. If you forget, request a reset from the log in page.')+'</p>'+crIn('p',T('পাসওয়ার্ড (৮+ অক্ষর)','Password (8+ chars)'),d,'type=password autocomplete=new-password','lock')+crIn('p2',T('পাসওয়ার্ড আবার','Repeat password'),d,'type=password autocomplete=new-password','lock'),
+   {t:T('পাসওয়ার্ড','Password'),h:d=>'<h2 class="cr-h">'+T('পাসওয়ার্ড দিন','Set a password')+'</h2><p class="cr-p">'+T('পাসওয়ার্ড মনে রাখুন। ভুলে গেলে লগইন পেজ থেকে রিসেট চাইতে পারবেন।','Remember it. If you forget, request a reset from the log in page.')+'</p>'+crIn('p',T('পাসওয়ার্ড (৮+ অক্ষর)','Password (8+ chars)'),d,'type=password autocomplete=new-password','lockr')+crIn('p2',T('পাসওয়ার্ড আবার','Repeat password'),d,'type=password autocomplete=new-password','lockr'),
    ok:d=>d.p.length<8?T('পাসওয়ার্ড কমপক্ষে ৮ অক্ষর','Password needs 8+ characters.'):d.p!==d.p2?T('দুই পাসওয়ার্ড মেলেনি','Passwords do not match.'):''}],
   last:T('অ্যাকাউন্ট তৈরি করুন','Create account'),dt:T('তৈরি হয়েছে','Account ready'),
   finish:async d=>{const u=d.u.toLowerCase();try{if((await getDoc(doc(db,'creators',u))).exists())return T('এই ইউজারনেম নেওয়া হয়ে গেছে','Username already taken.');const salt=crRnd(16);await setDoc(doc(db,'creators',u),{u,email:d.email.toLowerCase(),salt,hash:await crHash(d.p,salt),it:150000,ref:a.ref,t:Date.now(),i:1,kh:await crSha(await crK(d.p,salt,1))});LSs('akCrS',{u});LSs('akCrA',null);return''}catch{return T('তৈরি করা যায়নি','Could not create the account.')}},
-  done:d=>'<p class="cr-note">@'+esc(d.u.toLowerCase())+' '+T('আপনার ক্রিয়েটর অ্যাকাউন্ট তৈরি হয়েছে।','is now your creator account.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('ড্যাশবোর্ডে যান','Open dashboard')+'</button>'})};
+  done:d=>'<p class="cr-note">@'+esc(d.u.toLowerCase())+' '+T('আপনার ক্রিয়েটর অ্যাকাউন্ট তৈরি হয়েছে।','is now your creator account.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('প্রোফাইলে যান','Open profile')+'</button>'})};
  const login=()=>{const d={u:'',p:''};
   view({d,mid:1,name:T('ক্রিয়েটর লগইন','Creator log in'),
   steps:[{t:T('লগইন','Log in'),h:d=>crIn('u',T('ইউজারনেম','Username'),d,'maxlength=20 autocomplete=username','creator')+crIn('p',T('পাসওয়ার্ড','Password'),d,'type=password autocomplete=current-password','lockr')+'<button type="button" class="cr-ln" data-fgt>'+T('পাসওয়ার্ড ভুলে গেছেন?','Forgot password?')+'</button>',ok:d=>!d.u||!d.p?T('ইউজারনেম ও পাসওয়ার্ড দিন','Enter username and password.'):''}],
   last:T('লগইন','Log in'),dt:T('স্বাগতম','Welcome'),
   finish:async d=>{const u=d.u.toLowerCase();try{const x=await getDoc(doc(db,'creators',u));if(x.exists()&&x.data().moved)return T('এই ইউজারনেম বদলে @'+x.data().moved+' হয়েছে, নতুন নামে লগইন করুন','This username changed to @'+x.data().moved+'. Log in with the new one.');if(!x.exists()||(await crHash(d.p,x.data().salt,x.data().it))!==x.data().hash)return T('ইউজারনেম বা পাসওয়ার্ড ভুল','Wrong username or password.');LSs('akCrS',{u});return''}catch{return T('সংযোগে সমস্যা','Connection problem.')}},
-  done:d=>'<p class="cr-note">@'+esc(d.u.toLowerCase())+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('ড্যাশবোর্ডে যান','Open dashboard')+'</button>'})};
+  done:d=>'<p class="cr-note">@'+esc(d.u.toLowerCase())+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('প্রোফাইলে যান','Open profile')+'</button>'})};
  const forgot=()=>{const d={u:'',email:''};
   view({d,name:T('পাসওয়ার্ড রিসেট','Reset password'),
   steps:[{t:T('পাসওয়ার্ড রিসেট','Reset password'),h:d=>'<p class="cr-p">'+T('ইউজারনেম ও Gmail দিন। আমাদের টিম যাচাই করে নতুন পাসওয়ার্ড Gmail-এ পাঠাবে।','Enter your username and Gmail. Our team will verify and email you a new password.')+'</p>'+crIn('u',T('ইউজারনেম','Username'),d,'maxlength=20','creator')+crIn('email','Gmail',d,'type=email maxlength=120 inputmode=email'),ok:d=>!U_RE.test(d.u.toLowerCase())||!E_RE.test(d.email)?T('ইউজারনেম ও সঠিক Gmail দিন','Enter your username and a valid Gmail.'):''}],
   last:T('অনুরোধ পাঠান','Send request'),dt:T('অনুরোধ পাঠানো হয়েছে','Request sent'),
   finish:async d=>{try{await setDoc(doc(collection(db,'creatorResets')),{u:d.u.toLowerCase(),email:d.email.toLowerCase(),status:'pending',t:Date.now()});return''}catch{return T('পাঠানো যায়নি','Could not send.')}},
   done:()=>'<p class="cr-note">'+T('অনুরোধ পাঠানো হয়েছে। অ্যাডমিন যাচাই করে Gmail-এ নতুন পাসওয়ার্ড দেবেন।','Request sent. The admin will email you a new password after verifying.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('ঠিক আছে','Got it')+'</button>'})};
- const dash=async u=>{
+ const dash=()=>{close();go('profile')};
+ const dash0=async u=>{
   const HD=(v,pic)=>'<div class="crd-hd"><div class="crd-av"'+(pic?' style="background-image:url(\''+esc(pic)+'\')"':'')+'>'+(pic?'':esc(u[0]))+'</div><div style="flex:1;min-width:0"><div class="crd-nm">@'+esc(u)+(v?vtk():'')+'</div><small>'+(v?T('ভেরিফায়েড ক্রিয়েটর','Verified creator'):T('ক্রিয়েটর','Creator'))+'</small></div><button type="button" class="crd-ed" data-a="ed">'+T('এডিট','Edit')+'</button></div>';
   const ft='<button type="button" class="cr-go" data-a="up">'+T('আপলোড করুন','Upload')+'</button><button type="button" class="cr-cn" data-a="out">'+T('লগ আউট','Log out')+'</button>';
   page(T('ড্যাশবোর্ড','Dashboard'),HD(false,'')+'<p class="cr-p">'+T('লোড হচ্ছে...','Loading...')+'</p>',ft);
@@ -4902,7 +4903,7 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
   const d={u:u0,op:'',p:'',p2:'',pic:f0.pic||''};
   view({d,name:T('প্রোফাইল এডিট','Edit profile'),onx:()=>dash(crSessU()),
    file:async(inp,cr,d)=>{const f=inp.files&&inp.files[0];if(!f)return;try{d.pic=await crPic(f);const im=cr.querySelector('#crpv');if(im){im.style.backgroundImage="url('"+d.pic+"')";im.textContent=''}}catch{aToast(T('ছবিটি পড়া যায়নি','Could not read that image'))}},
-   steps:[{t:T('প্রোফাইল এডিট','Edit profile'),h:d=>'<label class="cr-f crp-up"><input type=file accept="image/*" data-file hidden><span class="crp-av" id="crpv" style="'+(d.pic?"background-image:url('"+esc(d.pic)+"')":'')+'">'+(d.pic?'':esc(u0[0]))+'</span><span class=cr-upt><b>'+T('প্রোফাইল ছবি','Profile picture')+'</b><small>'+T('ট্যাপ করে ছবি আপলোড করুন','Tap to upload a photo')+'</small></span></label>'+crIn('u',T('ইউজারনেম','Username'),d,'maxlength=20 autocomplete=username','creator')+crIn('p',T('নতুন পাসওয়ার্ড (ঐচ্ছিক)','New password (optional)'),d,'type=password autocomplete=new-password','lock')+crIn('p2',T('নতুন পাসওয়ার্ড আবার','Repeat new password'),d,'type=password autocomplete=new-password','lock')+crIn('op',T('বর্তমান পাসওয়ার্ড (জরুরি)','Current password (required)'),d,'type=password autocomplete=current-password','lockr'),
+   steps:[{t:T('প্রোফাইল এডিট','Edit profile'),h:d=>'<label class="cr-f crp-up"><input type=file accept="image/*" data-file hidden><span class="crp-av" id="crpv" style="'+(d.pic?"background-image:url('"+esc(d.pic)+"')":'')+'">'+(d.pic?'':esc(u0[0]))+'</span><span class=cr-upt><b>'+T('প্রোফাইল ছবি','Profile picture')+'</b><small>'+T('ট্যাপ করে ছবি আপলোড করুন','Tap to upload a photo')+'</small></span></label>'+crIn('u',T('ইউজারনেম','Username'),d,'maxlength=20 autocomplete=username','creator')+crIn('p',T('নতুন পাসওয়ার্ড (ঐচ্ছিক)','New password (optional)'),d,'type=password autocomplete=new-password','lockr')+crIn('p2',T('নতুন পাসওয়ার্ড আবার','Repeat new password'),d,'type=password autocomplete=new-password','lockr')+crIn('op',T('বর্তমান পাসওয়ার্ড (জরুরি)','Current password (required)'),d,'type=password autocomplete=current-password','lockr'),
     ok:d=>!U_RE.test(d.u.toLowerCase())?T('ইউজারনেম ৩–২০ অক্ষর: a-z, 0-9, _ .','Username: 3–20 chars, a-z 0-9 _ .'):d.p&&d.p.length<8?T('নতুন পাসওয়ার্ড কমপক্ষে ৮ অক্ষর','New password needs 8+ characters.'):d.p!==d.p2?T('দুই পাসওয়ার্ড মেলেনি','Passwords do not match.'):!d.op?T('বর্তমান পাসওয়ার্ড দিন','Enter your current password.'):''}],
    last:T('সেভ করুন','Save'),dt:T('সেভ হয়েছে','Saved'),
    finish:async d=>{const nu=d.u.toLowerCase();try{
@@ -4918,9 +4919,64 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
      const nd={u:nu,email:f.email||'',salt,hash,it,ref:f.ref,t:f.t||Date.now(),i:i1,kh,prev:[u0,...(Array.isArray(f.prev)?f.prev:[])].filter(z=>z!==nu).slice(0,10)},pc=up.pic!==undefined?up.pic:(f.pic||'');if(pc)nd.pic=pc;if(f.ver)nd.ver=true;
      b.set(doc(db,'creators',nu),nd);await b.commit();LSs('akCrS',{u:nu})}
     try{localStorage.removeItem('akCrD_'+u0);localStorage.removeItem('akCrD_'+nu)}catch{}return''}catch{return T('সেভ হয়নি। Firestore Rules আপডেট করা আছে কি না দেখুন।','Could not save. Check that the Firestore rules are updated.')}},
-   done:()=>'<p class="cr-note">'+T('প্রোফাইল আপডেট হয়েছে।','Your profile is updated.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('ড্যাশবোর্ডে যান','Open dashboard')+'</button>'})};
+   done:()=>'<p class="cr-note">'+T('প্রোফাইল আপডেট হয়েছে।','Your profile is updated.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('প্রোফাইলে যান','Open profile')+'</button>'})};
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cpo]');if(b&&window.cpOpen){e.preventDefault();window.cpOpen(b.dataset.cpo)}});
- const A={ap:apply,li:login,ed:edit,out(){LSs('akCrS',null);intro()},up(){close();go('submit')}};
+
+ const pfCss=document.createElement('style');pfCss.textContent=`
+html body .pf3{padding:0 20px 90px}
+html body .pf3 .pf3-tp{display:flex;justify-content:flex-end;gap:10px;min-height:44px}
+html body .pf3 .pf3-ib{width:42px;height:42px;border:0;border-radius:50%;background:#f1f1f3;color:#111;display:grid;place-items:center;cursor:pointer}
+html body .pf3 .pf3-ib svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html body .pf3 .pfs-hd{display:flex!important;justify-content:flex-start!important;align-items:flex-start!important;margin:6px 0 0!important;padding:0!important;text-align:left!important}
+html body .pf3 .pfx-av{margin:0!important;position:relative}
+html body .pf3 .pfs-id{text-align:left!important;align-items:flex-start!important;padding:12px 0 0!important}
+html body .pf3 .pf2-bt{display:flex;gap:10px;justify-content:flex-start!important;margin-top:14px;flex-wrap:wrap}
+html body .pf3 .pfx-ed{background:#f1f1f3!important;color:#111!important;border:0!important;border-radius:999px;padding:10px 18px;font:inherit;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+html body .pf3 .pfx-ed svg{width:16px;height:16px}
+html body .pf3 .pfx-cr{background:#111!important;color:#fff!important}
+.pf3-tabs{display:flex;margin:26px 0 16px;border-bottom:1px solid #ececef}
+.pf3-tabs button{flex:1;border:0;background:none;padding:12px 0;display:grid;place-items:center;cursor:pointer;position:relative;opacity:.5}
+.pf3-tabs button.on{opacity:1}.pf3-tabs button.on:after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2px;background:#111;border-radius:2px}
+.pf3-tabs .ct{width:26px;height:26px}
+.pf3-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pf3-t{position:relative;border:0;padding:0;border-radius:22px;overflow:hidden;aspect-ratio:3/3.9;background:linear-gradient(135deg,#2b2b30,#111);cursor:pointer;text-align:left;color:#fff}
+.pf3-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf3-t:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.82))}
+.pf3-t span{position:absolute;left:12px;right:12px;bottom:11px;z-index:1;display:block}
+.pf3-t small{display:block;opacity:.8;font-size:12px}.pf3-t b{display:block;font-size:14.5px;font-weight:700;line-height:1.25}
+.pf3-em{grid-column:1/-1;text-align:center;color:#8a8a90;padding:30px 0;font-size:14px}
+`;document.head.appendChild(pfCss);
+ window.crEdit=()=>edit();
+ window.crOut=()=>{LSs('akCrS',null);go('profile')};
+ window.pfEditV=()=>{const p=pfGet(),d={u:p.u};view({d,name:T('প্রোফাইল এডিট','Edit profile'),onx:()=>{close();go('profile')},
+  steps:[{t:T('প্রোফাইল এডিট','Edit profile'),h:d=>crIn('u',T('ইউজারনেম','Username'),d,'maxlength=20 autocomplete=username','creator')+'<p class="cr-p">'+T('৩–২০ অক্ষর: a–z, 0–9, _ এবং .','3–20 characters: a–z, 0–9, _ and .')+'</p>',
+   ok:d=>PF_RE.test(String(d.u||'').trim().toLowerCase())?'':T('৩–২০ অক্ষর, শুধু a–z, 0–9, _ এবং .','3–20 characters, only a–z, 0–9, _ and .')}],
+  last:T('সেভ করুন','Save'),dt:T('সেভ হয়েছে','Saved'),
+  finish:async d=>{const v=d.u.trim().toLowerCase(),q=pfGet();q.u=v;LS.set('akProf',q);try{localStorage.akUn=v}catch{}return''},
+  done:()=>'<p class="cr-note">'+T('প্রোফাইল আপডেট হয়েছে।','Your profile is updated.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('প্রোফাইলে যান','Open profile')+'</button>'})};
+ window.crProfile=async(box)=>{const u=crSessU();if(!u||!box)return;
+  box.innerHTML='<p class="pf3-em">'+T('লোড হচ্ছে...','Loading...')+'</p>';
+  let cd=null;try{cd=await window.crDoc(u,1)}catch{}
+  if(cd&&cd.moved){LSs('akCrS',{u:cd.moved});return window.crProfile(box)}
+  const NS=new Set([u,...((cd&&cd.prev)||[])]),m=n=>NS.has(String(n||'').replace(/^@+/,'').trim().toLowerCase());let cs=[],vs=[],fs=[],vv2={};
+  try{cs=(await list('comics')).filter(c=>{try{return crL(c).some(q=>m(q[0]))}catch{return m(c.owner)}})}catch{}
+  try{const d=await cache('videos',async()=>vPub(await dat('site','videos')));vs=(d.list||[]).filter(x=>ownerL(x).some(q=>m(q[0])))}catch{}
+  try{fs=(await flkLoad()).filter(x=>m(x.owner)||m(x.owner2))}catch{}
+  try{vv2=await vviews(vs.map(x=>x.id))}catch{}
+  if(!box.isConnected)return;
+  const N=k=>language==='en'?String(k):bn(k);
+  const av=document.getElementById('pfAv');if(av&&cd&&cd.pic)av.innerHTML='<img src="'+esc(cd.pic)+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">';
+  const tile=(k,id,img,t,v)=>'<button type="button" class="pf3-t" data-fo="'+k+'" data-id="'+esc(id)+'">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy">':'')+'<span><small>'+N(v||0)+' '+T('ভিউ','views')+'</small><b>'+esc(t||'')+'</b></span></button>';
+  const L={f:fs.map(x=>tile('v',x.vid,x.th||x.thumb||x.cover||x.img||'',x.title||x.t||'',x.views||x.v)),
+   c:cs.map(x=>tile('c',x.id,x.cover||x.thumb||'',x.title,x.views)),
+   v:vs.map(x=>tile('v',x.id,x.thumb||'',x.title,vv2[x.id]))};
+  const tabs=[['f',PF2_FL],['c',PF2_CM],['v',PF2_EY]];
+  const draw=k=>{box.querySelector('.pf3-g').innerHTML=L[k].join('')||'<p class="pf3-em">'+T('এখনো কিছু নেই','Nothing here yet')+'</p>';box.querySelectorAll('.pf3-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tb===k))};
+  box.innerHTML='<div class="pf3-tabs">'+tabs.map(t=>'<button type="button" data-tb="'+t[0]+'" aria-label="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><div class="pf3-g"></div>';
+  box.querySelector('.pf3-tabs').onclick=e=>{const b=e.target.closest('[data-tb]');if(b)draw(b.dataset.tb)};
+  box.querySelector('.pf3-g').onclick=e=>{const b=e.target.closest('[data-fo]');if(b&&b.dataset.id)flkOpenLink(b.dataset.fo,b.dataset.id)};
+  draw('f')};
+ const A={ap:apply,li:login,ed:edit,out(){LSs('akCrS',null);close();go('profile')},up(){close();go('submit')}};
  document.addEventListener('click',e=>{
   if(e.target.closest&&e.target.closest('#pfCr')){e.preventDefault();hub();return}
   const t=e.target.closest&&e.target.closest('#crx [data-a],#crx [data-bk2],#crx [data-fgt]');if(!t)return;
@@ -6523,14 +6579,13 @@ function profile(){
  const CAM='<svg viewBox="0 0 24 24" width=18 height=18 fill=currentColor aria-hidden=true><path fill-rule="evenodd" d="M9 4a1 1 0 00-.8.4L7.1 6H5a3 3 0 00-3 3v8a3 3 0 003 3h14a3 3 0 003-3V9a3 3 0 00-3-3h-2.1l-1.1-1.6A1 1 0 0015 4H9zm3 4.5a4 4 0 110 8 4 4 0 010-8zm0 2a2 2 0 100 4 2 2 0 000-4z"/></svg>',CMX='<svg viewBox="0 0 24 24" aria-hidden=true><rect x=3 y=3 width=8 height=10 rx=2.2 fill="#1cb0f6"/><rect x=13 y=3 width=8 height=6 rx=2.2 fill="#ff9600"/><rect x=13 y=11 width=8 height=10 rx=2.2 fill="#ff5ea8"/><rect x=3 y=15 width=8 height=6 rx=2.2 fill="#58cc02"/></svg>';
  const PEN='<svg viewBox="0 0 24 24" width=18 height=18 fill=currentColor aria-hidden=true><path d="M16.9 3.3a2.4 2.4 0 013.4 3.4L8.6 18.4l-4.9 1.2a.6.6 0 01-.7-.7l1.2-4.9L16.9 3.3z"/></svg>';
  $('#app').innerHTML=`<div class="sec pfp pf2"><div class=st-top><button class=st-c data-go=settings aria-label="${T('ফিরে যান','Back')}">${ic('arrow')}</button><h1>${T('প্রোফাইল','Profile')}</h1><span class=st-c style="visibility:hidden"></span></div>
-  <div class=pfs><div class=pfs-cv id=pfCv style="background:${pfCv(p.a)}"></div><div class=pfs-hd><button type=button class=pfx-av id=pfAvB aria-label="${T('অবতার বদলান','Change avatar')}"><span id=pfAv>${pfAv(p,92)}</span><i class=pfx-cam>${CAM}</i></button></div><div class=pfs-id>${window.pfNm(esc(p.u),'<span id=pf2vf></span>','',{id:'pfUn',sid:'pf2sv'})}<small>${T('যোগ দিয়েছেন','Joined')} ${pfJoin(p)}</small><div class=pf2-bt><button type=button class=pfx-ed id=pfEd aria-label="${T('নাম বদলান','Edit name')}">${T('পরিবর্তন','Change')}</button><button type=button class="pfx-ed pfx-cr" id=pfCr>${T('ক্রিয়েটর হোন','Be a creator')}</button></div></div>
-  
-  </div></div>`;
+  <div class="pfs pf3">${crSessU()?`<div class=pf3-tp><button type=button class=pf3-ib id=pfUp aria-label="${T('আপলোড','Upload')}"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg></button><button type=button class=pf3-ib id=pfOut aria-label="${T('লগ আউট','Log out')}"><svg viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4M15 8l4 4-4 4M19 12H9"/></svg></button></div>`:'<div class=pf3-tp></div>'}<div class=pfs-hd><button type=button class=pfx-av id=pfAvB aria-label="${T('অবতার বদলান','Change avatar')}"><span id=pfAv>${pfAv(p,92)}</span><i class=pfx-cam>${CAM}</i></button></div><div class=pfs-id>${window.pfNm(esc(p.u),'<span id=pf2vf></span>','',{id:'pfUn',sid:'pf2sv'})}<small>${T('যোগ দিয়েছেন','Joined')} ${pfJoin(p)}</small><div class=pf2-bt><button type=button class=pfx-ed id=pfEd aria-label="${T('এডিট','Edit')}">${PEN}${T('এডিট','Edit')}</button>${crSessU()?'':`<button type=button class="pfx-ed pfx-cr" id=pfCr>${T('ক্রিয়েটর হোন','Be a creator')}</button>`}</div></div>${crSessU()?'<div id=pfCrW></div>':''}</div></div>`;
   try{const cu=crSessU();if(cu&&window.cpStats)window.cpStats(cu).then(r=>{const s=document.getElementById('pf2sv');if(s){s.innerHTML=window.pfSv(r);s.hidden=false}const v=document.getElementById('pf2vf');if(v&&r.ver)v.innerHTML=vtk()}).catch(()=>{})}catch{}
- $('#pfAvB').onclick=async()=>{await avCfg();const q0=pfGet(),o=qFloat(`<h2>${T('অবতার বেছে নিন','Choose avatar')}</h2><div class=pfx-g>${AVK.filter(avShow).map(k=>`<button type=button class="pfx-o${k===q0.a?' on':''}${avOk(k)?'':' lk'}" data-av="${k}" aria-label="${T(AVN[k][0],AVN[k][1])}">${avSvg(k,64)}${avOk(k)?'':LOCKI}${(avLtd(k)&&avFreeNow(k)&&!((LS.get('akAvU',{})||{})[k]))?`<span class=pfx-ltd>${avLeft(k)||T('সীমিত','Limited')}</span>`:''}</button>`).join('')}</div>`);
+ {const u1=$('#pfUp'),o1=$('#pfOut'),w1=$('#pfCrW');if(u1)u1.onclick=()=>go('submit');if(o1)o1.onclick=()=>window.crOut();if(w1&&window.crProfile)window.crProfile(w1)}
+$('#pfAvB').onclick=async()=>{await avCfg();const q0=pfGet(),o=qFloat(`<h2>${T('অবতার বেছে নিন','Choose avatar')}</h2><div class=pfx-g>${AVK.filter(avShow).map(k=>`<button type=button class="pfx-o${k===q0.a?' on':''}${avOk(k)?'':' lk'}" data-av="${k}" aria-label="${T(AVN[k][0],AVN[k][1])}">${avSvg(k,64)}${avOk(k)?'':LOCKI}${(avLtd(k)&&avFreeNow(k)&&!((LS.get('akAvU',{})||{})[k]))?`<span class=pfx-ltd>${avLeft(k)||T('সীমিত','Limited')}</span>`:''}</button>`).join('')}</div>`);
   o.querySelector('.pfx-g').onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;if(!avOk(b.dataset.av)){aToast(avLtd(b.dataset.av)?T('সীমিত সময়ে কোয়েস্ট সম্পন্ন করে এই অবতার নিন','Complete a quest during this limited time to get this avatar'):T('কোয়েস্ট সম্পন্ন করে এই অবতার আনলক করুন','Complete a quest to unlock this avatar'));return}const q=pfGet();{const au=LS.get('akAvU',{})||{};if(!au[q.a]){au[q.a]=Date.now();LS.set('akAvU',au)}}q.a=b.dataset.av;if(avFreeNow(q.a)){const au2=LS.get('akAvU',{})||{};au2[q.a]=Date.now();LS.set('akAvU',au2)}LS.set('akProf',q);const a=$('#pfAv');if(a)a.innerHTML=avSvg(q.a,92);const cv=$('#pfCv');if(cv)cv.style.background=pfCv(q.a);pfHdr();o.remove()};
   list('news').then(nn=>{const nw=Date.now();nn.forEach(x=>{if(!x.ra||!AVL[x.ra]||avOk(x.ra)||(x.end&&x.end<nw))return;const b=o.querySelector('[data-av="'+x.ra+'"]');if(!b||b.querySelector('.pfx-tm'))return;let t=T('কোয়েস্ট','Quest');if(x.end){const l=x.end-nw,h=Math.ceil(l/36e5);t=h>=48?T(bn(Math.ceil(l/864e5))+' দিন',Math.ceil(l/864e5)+'d'):T(bn(h)+' ঘণ্টা',h+'h')}b.insertAdjacentHTML('beforeend','<i class=pfx-tm>'+t+'</i>')})}).catch(()=>{})};
- $('#pfEd').onclick=()=>{const o=qFloat(`<h2>${T('নাম বদলান','Edit name')}</h2><input class=qin id=pfIn maxlength=20 autocomplete=off autocapitalize=off spellcheck=false value="${esc(pfGet().u)}" aria-label="${T('ইউজারনেম','Username')}"><p id=pfMsg style="margin:0 2px 10px;font-size:13px;color:#777">${T('৩–২০ অক্ষর: a–z, ০–৯ (0–9), _ এবং . — মন্তব্যেও এই নাম দেখাবে','3–20 characters: a–z, 0–9, _ and . — also shown on your comments')}</p><button type=button class=qbtn id=pfSv>${T('সেভ করুন','Save')}</button>`);
+ $('#pfEd').onclick=()=>{if(crSessU())return window.crEdit();if(window.pfEditV)return window.pfEditV();const o=qFloat(`<h2>${T('নাম বদলান','Edit name')}</h2><input class=qin id=pfIn maxlength=20 autocomplete=off autocapitalize=off spellcheck=false value="${esc(pfGet().u)}" aria-label="${T('ইউজারনেম','Username')}"><p id=pfMsg style="margin:0 2px 10px;font-size:13px;color:#777">${T('৩–২০ অক্ষর: a–z, ০–৯ (0–9), _ এবং . — মন্তব্যেও এই নাম দেখাবে','3–20 characters: a–z, 0–9, _ and . — also shown on your comments')}</p><button type=button class=qbtn id=pfSv>${T('সেভ করুন','Save')}</button>`);
   const inp=o.querySelector('#pfIn'),msg=o.querySelector('#pfMsg');
   const save=()=>{const v=inp.value.trim().toLowerCase();if(!PF_RE.test(v)){msg.textContent=T('৩–২০ অক্ষর, শুধু a–z, ০–৯ (0–9), _ এবং .','3–20 characters, only a–z, 0–9, _ and .');msg.style.color='#c4161c';return}
    const q=pfGet();q.u=v;LS.set('akProf',q);try{localStorage.akUn=v}catch{}const n=$('#pfUn');if(n)n.textContent='@'+v;pfHdr();o.remove();aToast(T('নাম সেভ হয়েছে','Name saved'))};
