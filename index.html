@@ -4723,20 +4723,50 @@ html body #v #rdd .rdc{border-bottom-color:#f0f0f2}
 (()=>{const s=document.createElement('style');s.textContent=`
 html body .pfs{background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:0 0 16px!important;margin:6px 0 14px!important}
 html body .pfs .pfs-cv{display:none!important}
-html body .pfs .pfs-hd{display:flex!important;justify-content:center!important;align-items:center!important;margin:18px 0 0!important;padding:0!important}
-html body .pfs .pfx-av,html body .pfs .pfx-av #pfAv{width:150px!important;height:150px!important;border-radius:36px!important}
-html body .pfs .pfx-av #pfAv{border:0!important;background:#e9ebf5!important;overflow:hidden}
+html body .pfs .pfs-hd{display:flex!important;justify-content:center!important;align-items:center!important;margin:10px 0 0!important;padding:0!important}
+html body .pfs .pfx-av,html body .pfs .pfx-av #pfAv{width:122px!important;height:122px!important;border-radius:30px!important}
+html body .pfs .pfx-av,html body .pfs .pfx-av #pfAv{border:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden}
 html body .pfs .pfx-av #pfAv .avs,html body .pfs .pfx-av #pfAv svg{width:100%!important;height:100%!important}
-html body .pfs .pfx-cam{right:-6px!important;bottom:-6px!important;width:34px!important;height:34px!important;border:0!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;border-radius:50%!important}
+html body .pfs .pfx-av{overflow:visible!important}html body .pfs .pfx-cam{right:-2px!important;bottom:2px!important;width:38px!important;height:38px!important;border:2px solid #e5e5e5!important;box-shadow:none!important;border-radius:12px!important;background:#fff!important}
 html body .pfs .pfs-id{padding:16px 16px 0!important;text-align:center!important}
 html body .pfs .pfs-nm{display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important}
-html body .pfs .pfs-id b{font-size:24px!important;font-weight:700!important;max-width:100%}
+html body .pfs .pfs-id b{font-size:21px!important;font-weight:500!important;max-width:100%}
 html body .pfs .pfx-ed{background:#fff!important;color:#3a3a42!important;border-radius:999px!important;padding:8px 22px!important;font-size:13.5px!important;margin:0!important;font-weight:600!important}
 html body .pfs .pfs-id small{margin-top:10px!important;font-size:13px!important}
 html body .pfs .pfx-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:0!important;background:#fff;border-radius:26px;padding:12px 4px!important;margin:22px 0 0!important}
 html body .pfs .pfx-st{background:none!important;border-radius:0!important;min-height:0!important}
 html body .pfs .pfx-st+.pfx-st{border-left:1px solid #ececf1!important}
 `;document.head.appendChild(s)})();
+
+/* ===== v12: tap the verified badge -> small "Verified" card ===== */
+(()=>{
+ const st=document.createElement('style');st.textContent=`
+#vfcard{position:fixed;z-index:2147483200;display:flex;align-items:center;gap:8px;background:#fff;color:#111;font-size:14px;font-weight:600;line-height:1.2;padding:10px 14px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.28);max-width:calc(100vw - 24px);animation:vfin .14s ease-out}
+#vfcard .vtk{width:20px!important;height:20px!important;margin:0!important;flex:none}
+#vfcard small{display:block;font-size:12px;font-weight:500;color:#707078;margin-top:2px}
+@keyframes vfin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#clp .clp-own .vtk{pointer-events:auto;cursor:pointer}
+.vtk{cursor:pointer}
+`;document.head.appendChild(st);
+ let tm=0;
+ const shut=()=>{clearTimeout(tm);const c=document.getElementById('vfcard');if(c)c.remove()};
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.vtk');
+  if(!b||b.closest('#vfcard')){if(!(e.target.closest&&e.target.closest('#vfcard')))shut();return}
+  e.preventDefault();e.stopPropagation();
+  shut();
+  const c=document.createElement('div');c.id='vfcard';c.setAttribute('role','status');
+  c.innerHTML=vtk()+'<div>'+T('ভেরিফাইড ক্রিয়েটর','Verified creator')+'<small>'+T('অ্যাকানো যাচাই করেছে','Verified by Akano')+'</small></div>';
+  document.body.appendChild(c);
+  const r=b.getBoundingClientRect(),w=c.offsetWidth,h=c.offsetHeight;
+  let x=r.left+r.width/2-w/2,y=r.bottom+10;
+  x=Math.max(12,Math.min(x,innerWidth-w-12));
+  if(y+h>innerHeight-12)y=Math.max(12,r.top-h-10);
+  c.style.left=x+'px';c.style.top=y+'px';
+  tm=setTimeout(shut,3000);
+ },true);
+ addEventListener('scroll',shut,true);
+})();
 
 /* ===== TV mode: remote (D-pad / Back / OK) navigation ===== */
 (()=>{
