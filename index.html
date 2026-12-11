@@ -4833,7 +4833,7 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
   if(s)return dash(s);
   if(a&&a.ref){if(a.status==='approved')return mk(a);if(a.status==='rejected')LSs('akCrA',null);else return pend(a)}
   intro()};
- const intro=()=>page(T('ক্রিয়েটর হোন','Be a creator'),row('mail','1',T('ইমেইল ও কাজের লিংক','Email and work link'))+row('folder','2',T('কাজ আগে থেকে কোথাও আপলোড করা থাকতে হবে · ১টি লিংক যথেষ্ট','Your work must already be uploaded · 1 link is enough'))+row('check','3',T('অ্যাডমিন যাচাই, তারপর অ্যাকাউন্ট','Admin review, then your account')),'<button type="button" class="cr-go" data-a="ap">'+T('আবেদন করুন','Apply')+'</button><button type="button" class="cr-cn" data-a="li">'+T('ক্রিয়েটর লগইন','Creator log in')+'</button>');
+ const intro=()=>page(T('ক্রিয়েটর হোন','Be a creator'),row('mail','1',T('ইমেইল ও কাজের লিংক','Email and work link'))+row('folder','2',T('কাজ আগে থেকে কোথাও আপলোড করা থাকতে হবে · ১টি লিংক যথেষ্ট','Your work must already be uploaded · 1 link is enough'))+row('check','3',T('আমাদের টিম যাচাই করবে, তারপর অ্যাকাউন্ট','Our team will review, then your account')),'<button type="button" class="cr-go" data-a="ap">'+T('আবেদন করুন','Apply')+'</button><button type="button" class="cr-cn" data-a="li">'+T('ক্রিয়েটর লগইন','Creator log in')+'</button>');
  const apply=()=>{const d={name:akName(),email:akCt().email||'',link:'',w:''};
   view({d,name:T('ক্রিয়েটর আবেদন','Creator application'),
   steps:[{t:T('আপনার তথ্য','Your details'),h:d=>crIn('name',T('পুরো নাম','Full name'),d,'maxlength=60 autocomplete=name')+crIn('email','Gmail',d,'type=email maxlength=120 autocomplete=email inputmode=email'),
@@ -4843,7 +4843,7 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
   last:T('আবেদন জমা দিন','Submit application'),dt:T('আবেদন জমা হয়েছে','Application sent'),
   finish:async d=>{const w=[...new Set(d.w.split(/\s+/).filter(Boolean))].slice(0,5);d.ref='CA'+crRnd(10).toUpperCase();akCtSave({email:d.email});
    try{await setDoc(doc(db,'creatorApps',d.ref),{name:d.name.slice(0,100),email:d.email.toLowerCase().slice(0,120),link:d.link.slice(0,300),works:w.map(x=>x.slice(0,300)),n:w.length,ref:d.ref,status:'pending',t:Date.now()});LSs('akCrA',{ref:d.ref,status:'pending',email:d.email});return''}catch(e){const c=String((e&&e.code)||'').replace('firestore/','');try{console.error('creatorApps submit failed',e)}catch{}return c==='permission-denied'?T('জমা হয়নি (permission-denied): Firestore Rules-এ creatorApps রুল নেই বা মিলছে না। অ্যাডমিনকে জানান।','Could not submit (permission-denied): the creatorApps Firestore rule is missing or does not match. Tell the admin.'):(c==='unavailable'||c==='deadline-exceeded'||!navigator.onLine)?T('ইন্টারনেট সংযোগে সমস্যা, আবার চেষ্টা করুন','No connection. Check your internet and try again.'):T('জমা হয়নি ('+(c||'unknown')+'), আবার চেষ্টা করুন','Could not submit ('+(c||'unknown')+'), try again.')}},
-  done:d=>'<div class="cr-ref"><b>'+esc(d.ref)+'</b><button type="button" data-copy="ref">'+T('কপি','Copy')+'</button></div><p class="cr-note">'+T('অ্যাডমিন আপনার কাজ যাচাই করবেন। অনুমোদন হলে প্রোফাইল থেকে অ্যাকাউন্ট খুলতে পারবেন।','The admin will review your work. Once approved, open your account from Profile.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('ঠিক আছে','Got it')+'</button>'})};
+  done:d=>'<div class="cr-ref"><b>'+esc(d.ref)+'</b><button type="button" data-copy="ref">'+T('কপি','Copy')+'</button></div><p class="cr-note">'+T('আমাদের টিম আপনার কাজ যাচাই করবে। অনুমোদন হলে প্রোফাইল থেকে অ্যাকাউন্ট খুলতে পারবেন।','Our team will review your work. Once approved, open your account from Profile.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('ঠিক আছে','Got it')+'</button>'})};
  const pend=a=>{const d={ref:a.ref};view({d,name:T('আবেদনের অবস্থা','Application status'),
   steps:[{t:T('আবেদনের অবস্থা','Application status'),h:d=>'<h2 class="cr-h">'+T('যাচাই চলছে','Under review')+'</h2><p class="cr-p">'+T('অনুমোদন হলে এখানে অ্যাকাউন্ট খোলার অপশন আসবে।','When approved, the account option appears here.')+'</p><div class="cr-ref"><b>'+esc(d.ref)+'</b><button type="button" data-copy="ref">'+T('কপি','Copy')+'</button></div>',ok:()=>''}],
   last:T('স্ট্যাটাস দেখুন','Check status'),dt:T('অবস্থা','Status'),
@@ -4866,7 +4866,7 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
   done:d=>'<p class="cr-note">@'+esc(d.u.toLowerCase())+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('ড্যাশবোর্ডে যান','Open dashboard')+'</button>'})};
  const forgot=()=>{const d={u:'',email:''};
   view({d,name:T('পাসওয়ার্ড রিসেট','Reset password'),
-  steps:[{t:T('পাসওয়ার্ড রিসেট','Reset password'),h:d=>'<p class="cr-p">'+T('ইউজারনেম ও Gmail দিন। অ্যাডমিন যাচাই করে নতুন পাসওয়ার্ড Gmail-এ পাঠাবেন।','Enter your username and Gmail. The admin will verify and email you a new password.')+'</p>'+crIn('u',T('ইউজারনেম','Username'),d,'maxlength=20','creator')+crIn('email','Gmail',d,'type=email maxlength=120 inputmode=email'),ok:d=>!U_RE.test(d.u.toLowerCase())||!E_RE.test(d.email)?T('ইউজারনেম ও সঠিক Gmail দিন','Enter your username and a valid Gmail.'):''}],
+  steps:[{t:T('পাসওয়ার্ড রিসেট','Reset password'),h:d=>'<p class="cr-p">'+T('ইউজারনেম ও Gmail দিন। আমাদের টিম যাচাই করে নতুন পাসওয়ার্ড Gmail-এ পাঠাবে।','Enter your username and Gmail. Our team will verify and email you a new password.')+'</p>'+crIn('u',T('ইউজারনেম','Username'),d,'maxlength=20','creator')+crIn('email','Gmail',d,'type=email maxlength=120 inputmode=email'),ok:d=>!U_RE.test(d.u.toLowerCase())||!E_RE.test(d.email)?T('ইউজারনেম ও সঠিক Gmail দিন','Enter your username and a valid Gmail.'):''}],
   last:T('অনুরোধ পাঠান','Send request'),dt:T('অনুরোধ পাঠানো হয়েছে','Request sent'),
   finish:async d=>{try{await setDoc(doc(collection(db,'creatorResets')),{u:d.u.toLowerCase(),email:d.email.toLowerCase(),status:'pending',t:Date.now()});return''}catch{return T('পাঠানো যায়নি','Could not send.')}},
   done:()=>'<p class="cr-note">'+T('অনুরোধ পাঠানো হয়েছে। অ্যাডমিন যাচাই করে Gmail-এ নতুন পাসওয়ার্ড দেবেন।','Request sent. The admin will email you a new password after verifying.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('ঠিক আছে','Got it')+'</button>'})};
@@ -6797,5 +6797,13 @@ html body main#app{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))!
 html body .qst-tabs,html body .chp{scroll-padding:0 16px}
 @media(min-width:900px){html body main#app{padding-bottom:60px!important}}
 </style>
-</body>
+<style id=ak-fix>
+.pfx-ltd{display:none!important}
+#vfcard{box-shadow:none!important;border:1px solid #e9e9ec!important}
+html body .pf2 .pf2-bt{display:flex;justify-content:center;gap:10px;margin-top:16px}
+html body .pf2 .pf2-bt .pfx-ed,html body .pf2 .pf2-bt .pfx-ed.pfx-cr{background:#1b1b1d!important;color:#fff!important;border:0!important;box-shadow:none!important;border-radius:999px!important;padding:13px 28px!important;font-size:15px!important;font-weight:500!important;letter-spacing:-.005em;line-height:1.2;transition:transform .12s ease,opacity .12s ease}
+html body .pf2 .pf2-bt .pfx-ed:active{transform:scale(.97);opacity:.9}
+html body .pf2 .pf2-nm b,html body .pf2 .pfs-id b{font-weight:500!important;letter-spacing:-.01em}
+html body .pf2 .pfs-id small{font-weight:400!important;color:#85858c!important}
+</style></body>
 </html>
