@@ -3012,8 +3012,8 @@ html body .card .mt:has(.cbm) .vact .ic{width:15px;height:15px}
 html body .card .mt:has(.cbm) .cbm{flex:none;width:24px;height:26px;margin:-6px 0 -6px 2px}
 .cbm{--x:0}
 html body .cbm svg,html body .vact.vbm svg{width:17px!important;height:17px!important;fill:none!important;stroke:none!important}
-html body .card .mt .cbm svg{width:16px!important;height:16px!important}
-html body .card .mt:has(.cbm) .cbm{width:22px;height:24px}
+html body .card .mt .cbm svg{width:20px!important;height:20px!important}
+html body .card .mt:has(.cbm) .cbm{width:25px;height:26px}
 #clp .clp-mn .fck{width:17px!important;height:17px!important;margin-left:6px;vertical-align:-3px;flex:none}
 #clp .clp-mn button>b{margin-left:auto;display:inline-flex}
 html body .cbm:not(.on) svg,html body .vact.vbm:not(.on) svg,html body .favb:not(.on) svg.ct{filter:grayscale(1);opacity:.5}
@@ -3033,7 +3033,8 @@ html body .vc .mt2{font-size:13px!important}
 html body .vc .mt2 .ic{width:14px!important;height:14px!important}
 html body .vc .mt2 .vact .ic{width:15px!important;height:15px!important}
 html body .vc .mt2 k-n,html body .vc .mt2 .cmn{font-size:13px!important}
-html body .vc .mt2 .vact.vbm svg,html body .vc .mt2 .vact[data-vsc] svg.ct{width:18px!important;height:18px!important}
+html body .vc .mt2 .vact.vbm svg{width:20px!important;height:20px!important}
+html body .vc .mt2 .vact[data-vsc] svg.ct{width:18px!important;height:18px!important}
 html body .qfo{z-index:2147483000}
 .ow2r{display:flex;align-items:center;gap:4px;padding:13px 4px;font-size:16px;font-weight:600;border-bottom:1px solid #eee}.ow2r:last-child{border-bottom:0}
 .ow2r .vtk{width:16px;height:16px;flex:none}
@@ -3856,7 +3857,7 @@ async function settings(){
   ${pfRow()}
   <div class=st-g>
    <div class=st-row id=stLangW>${ic('globe')}<span>${T('ভাষা','Language')}</span><button type=button id=stLang class=lg-v>${en?'English':'বাংলা'}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class=lg-m><button type=button data-l=bn class="${en?'':'on'}">বাংলা<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type=button data-l=en class="${en?'on':''}">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>
-   <button type=button class=st-up data-go=premium><span class=st-upi>${ic('spark')}</span><span class=st-upt><b>Akano Plus</b><small>${isPrem()?(dl()<=5?T(bn(dl())+' দিন বাকি · নবায়ন করুন',dl()+' days left · renew'):T('সক্রিয় · ধন্যবাদ!','Active · thank you!')):T('বিজ্ঞাপনমুক্ত · সব পেইড অ্যানিমেশন ও কমিকস','Ad-free · all paid animation & comics')}</small></span><span class=st-upb><i><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 19V6M6 11l6-6 6 6"/></svg></i>${isPrem()?(dl()<=5?T('নবায়ন','Renew'):T('দেখুন','View')):T('আপগ্রেড','Upgrade')}</span></button>
+   <button type=button class=st-up data-go=premium><span class=st-upi><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-linecap=round aria-hidden=true><path d="M10 5v10M5 10h10" stroke-width=3.4 /><path d="M18.5 16.1v4.8M16.1 18.5h4.8" stroke-width=2.3 /></svg></span><span class=st-upt><b>Akano Plus</b><small>${isPrem()?(dl()<=5?T(bn(dl())+' দিন বাকি · নবায়ন করুন',dl()+' days left · renew'):T('সক্রিয় · ধন্যবাদ!','Active · thank you!')):T('বিজ্ঞাপনমুক্ত · সব পেইড অ্যানিমেশন ও কমিকস','Ad-free · all paid animation & comics')}</small></span><span class=st-upb><i><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 19V6M6 11l6-6 6 6"/></svg></i>${isPrem()?(dl()<=5?T('নবায়ন','Renew'):T('দেখুন','View')):T('আপগ্রেড','Upgrade')}</span></button>
    ${row('ct:bookmark','Saved','saved')}
    
    
