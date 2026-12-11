@@ -4016,7 +4016,7 @@ function crView(o){
  const AW=crSv('<path d="M19 12H5M11 6l-6 6 6 6"/>'),AR=crSv('<path d="M5 12h14M13 6l6 6-6 6"/>');
  const draw=()=>{const st=o.steps[i],pc=Math.round((i+1)/n*100);
   (o.host||$('#app')).innerHTML=`<div class=cr id=cr><div class=cr-card><div class=cr-bar><button type=button class=cr-bk data-bk aria-label="${T('ফিরে যান','Back')}">${AW}</button><span>${fin?o.dt:st.t}</span></div>${fin?`<div class=cr-bd>${o.done(d)}</div>`:`<div class=cr-bd>${st.h(d)}</div><div class=cr-ft><p class=cr-er id=cre></p><button type=button class=cr-go id=crg>${i===n-1?o.last:T('পরবর্তী','Next')}</button><button type=button class=cr-cn data-x>${T('বাতিল','Cancel')}</button></div>`}</div></div>`;
-  const cr=$('#cr');cr.scrollTop=0;cr.scrollLeft=0;cr.addEventListener('scroll',()=>{if(cr.scrollLeft)cr.scrollLeft=0});
+  const cr=$('#cr');cr.scrollTop=0;cr.scrollLeft=0;if(o.mid){const ck=()=>{const a=cr.querySelectorAll('[data-k]');cr.classList.toggle('cr-mid',a.length>0&&[...a].every(x=>(x.value||'').trim()))};cr.addEventListener('input',ck);ck()}cr.addEventListener('scroll',()=>{if(cr.scrollLeft)cr.scrollLeft=0});
   cr.onchange=async e=>{const fi=e.target.closest('[data-file]');if(fi&&o.file)await o.file(fi,cr,d)};
   cr.onclick=async e=>{
    const tmb=e.target.closest('[data-terms]');if(tmb){e.preventDefault();termsOpen();return}
@@ -4548,7 +4548,7 @@ function vPgUpd(id){const r=LS.get('akVpos',{})[id];document.querySelectorAll('.
 const vPgH=x=>{const r=LS.get('akVpos',{})[x.id];return r?`<i class=vpg style="width:${Math.min(100,Math.round(r.p/r.d*100))}%"></i>`:''};
 const ownerL=x=>{const a=[[x&&x.owner,x&&x.owv],[x&&x.owner2,x&&x.owv2]].map(([n,v])=>[String(n||'').trim().replace(/^@+/,''),!!v]).filter(q=>q[0]);return a.length?a:[['akano',false]]};
 const owner=x=>ownerL(x).map(q=>'@'+q[0]).join(' & ');
-const vtk=()=>'<svg class=vtk viewBox="0 0 24 24" role=img aria-label="Verified"><rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#2fbf4f"/><path d="M6.6 12.6l3.7 3.7 7.1-7.9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const vtk=()=>'<svg class=vtk viewBox="0 0 24 24" role=img aria-label="Verified"><path d="M23.05 12.00 L22.97 12.57 L22.74 13.13 L22.39 13.65 L21.98 14.12 L21.56 14.56 L21.19 14.98 L20.89 15.41 L20.70 15.88 L20.61 16.38 L20.57 16.95 L20.56 17.56 L20.51 18.18 L20.39 18.80 L20.16 19.35 L19.82 19.82 L19.35 20.16 L18.80 20.39 L18.18 20.51 L17.56 20.56 L16.95 20.57 L16.38 20.61 L15.88 20.70 L15.41 20.89 L14.98 21.19 L14.56 21.56 L14.12 21.98 L13.65 22.39 L13.13 22.74 L12.57 22.97 L12.00 23.05 L11.43 22.97 L10.87 22.74 L10.35 22.39 L9.88 21.98 L9.44 21.56 L9.02 21.19 L8.59 20.89 L8.12 20.70 L7.62 20.61 L7.05 20.57 L6.44 20.56 L5.82 20.51 L5.20 20.39 L4.65 20.16 L4.18 19.82 L3.84 19.35 L3.61 18.80 L3.49 18.18 L3.44 17.56 L3.43 16.95 L3.39 16.38 L3.30 15.88 L3.11 15.41 L2.81 14.98 L2.44 14.56 L2.02 14.12 L1.61 13.65 L1.26 13.13 L1.03 12.57 L0.95 12.00 L1.03 11.43 L1.26 10.87 L1.61 10.35 L2.02 9.88 L2.44 9.44 L2.81 9.02 L3.11 8.59 L3.30 8.12 L3.39 7.62 L3.43 7.05 L3.44 6.44 L3.49 5.82 L3.61 5.20 L3.84 4.65 L4.18 4.18 L4.65 3.84 L5.20 3.61 L5.82 3.49 L6.44 3.44 L7.05 3.43 L7.62 3.39 L8.12 3.30 L8.59 3.11 L9.02 2.81 L9.44 2.44 L9.88 2.02 L10.35 1.61 L10.87 1.26 L11.43 1.03 L12.00 0.95 L12.57 1.03 L13.13 1.26 L13.65 1.61 L14.12 2.02 L14.56 2.44 L14.98 2.81 L15.41 3.11 L15.88 3.30 L16.38 3.39 L16.95 3.43 L17.56 3.44 L18.18 3.49 L18.80 3.61 L19.35 3.84 L19.82 4.18 L20.16 4.65 L20.39 5.20 L20.51 5.82 L20.56 6.44 L20.57 7.05 L20.61 7.62 L20.70 8.12 L20.89 8.59 L21.19 9.02 L21.56 9.44 L21.98 9.88 L22.39 10.35 L22.74 10.87 L22.97 11.43Z" fill="#5BC83F"/><path d="M7.6 12.4l3 3 5.8-6.4" fill="none" stroke="#17330f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ownerH=x=>{const a=ownerL(x),f=a[0],nm=q=>'<span class=own>'+esc('@'+q[0])+'</span>'+(q[1]?vtk():'');return a.length>1?`<span class=ow2 role=button tabindex=0 data-ow2="${esc(JSON.stringify(a))}">${nm(f)}<em>+${a.length-1}</em></span>`:nm(f)};
 const crL=c=>[[c&&c.creator,c&&c.crv],[c&&c.creator2,c&&c.crv2]].map(([n,v])=>[String(n||'').trim().replace(/^@+/,''),!!v]).filter(q=>q[0]);
 const crTxt=c=>crL(c).map(q=>'@'+q[0]).join(' & ');
@@ -4775,8 +4775,9 @@ const crRnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'abcdefghjk
 const crSessU=()=>{try{return(JSON.parse(localStorage.akCrS||'null')||{}).u||''}catch{return''}};
 (()=>{
  Object.assign(CTI,{
+   lockr:'<rect x="4.5" y="10.5" width="15" height="10.5" rx="3.2" fill="#F0392F"/><path d="M8 10.5V8a4 4 0 018 0v2.5" fill="none" stroke="#14141A" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="15.7" r="1.6" fill="#14141A"/>',
   lock:'<rect x="4.5" y="10.5" width="15" height="10.5" rx="3.2" fill="#FFCE54"/><path d="M8 10.5V8a4 4 0 018 0v2.5" fill="none" stroke="#14141A" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="15.7" r="1.6" fill="#14141A"/>',
-  link:'<rect x="2.4" y="8.6" width="11.4" height="6.8" rx="3.4" fill="none" stroke="#1565D8" stroke-width="2.6"/><rect x="10.2" y="8.6" width="11.4" height="6.8" rx="3.4" fill="none" stroke="#3DB8FF" stroke-width="2.6"/>'});
+  link:'<g transform="translate(12 12.4) rotate(45) scale(.84) translate(-12 -12.5)"><rect x="7.6" y="2.2" width="3" height="7.6" rx="1.5" fill="#14141A"/><rect x="13.4" y="2.2" width="3" height="7.6" rx="1.5" fill="#14141A"/><path d="M5.2 11.2H18.8V12.6C18.8 17.4 15.8 20 12 20C8.2 20 5.2 17.4 5.2 12.6Z" fill="#5EE56F"/><rect x="10.6" y="19" width="2.8" height="5" rx="1.4" fill="#5EE56F"/><path d="M8 13.4C8 15.4 9 16.9 10.4 17.6" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/></g>'});
  const st=document.createElement('style');st.textContent=`
 #crx{position:fixed;inset:0;z-index:2147482500}
 #crx .crd-hd{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
@@ -4786,6 +4787,8 @@ const crSessU=()=>{try{return(JSON.parse(localStorage.akCrS||'null')||{}).u||''}
 #crx .crd-s{background:#f5f5f6;border-radius:20px;padding:15px 16px}#crx .crd-s b{display:block;font-size:28px;font-weight:700;line-height:1.1}#crx .crd-s small{display:block;margin-top:5px;color:#6b6b72;font-size:13px}
 #crx .crd-s.w{grid-column:1/-1;background:#111;color:#fff}#crx .crd-s.w small{color:#bbb}
 #crx .cr-fi b{display:block;font-size:15.5px;font-weight:600}
+html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28s ease-out}
+@keyframes crmid{from{opacity:.4;transform:translateY(40px)}to{opacity:1;transform:none}}
 `;document.head.appendChild(st);
  const LSg=k=>{try{return JSON.parse(localStorage[k]||'null')}catch{return null}},LSs=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage[k]=JSON.stringify(v)}catch{}};
  const U_RE=/^[a-z0-9_.]{3,20}$/,E_RE=/^\S+@\S+\.\S+$/,W_RE=/^https:\/\/\S+$/i;
@@ -4800,7 +4803,7 @@ const crSessU=()=>{try{return(JSON.parse(localStorage.akCrS||'null')||{}).u||''}
   if(s)return dash(s);
   if(a&&a.ref){if(a.status==='approved')return mk(a);if(a.status==='rejected')LSs('akCrA',null);else return pend(a)}
   intro()};
- const intro=()=>page(T('ক্রিয়েটর হোন','Be a creator'),'<h2 class="cr-h">'+T('Akano-র অফিসিয়াল ক্রিয়েটর','Become an official Akano creator')+'</h2><p class="cr-p">'+T('আপনার কাজ প্রকাশ করুন এবং কত ভিউ পেলেন দেখুন।','Publish your work and see how many views it gets.')+'</p>'+row('mail','1',T('ইমেইল ও কাজের লিংক','Email and work link'))+row('folder','2',T('কমপক্ষে ৫টি ভিডিও/কমিকস আপলোড করা থাকতে হবে','At least 5 videos/comics already uploaded'))+row('check','3',T('অ্যাডমিন যাচাই, তারপর অ্যাকাউন্ট','Admin review, then your account')),'<button type="button" class="cr-go" data-a="ap">'+T('আবেদন করুন','Apply')+'</button><button type="button" class="cr-cn" data-a="li">'+T('ক্রিয়েটর লগইন','Creator log in')+'</button>');
+ const intro=()=>page(T('ক্রিয়েটর হোন','Be a creator'),row('mail','1',T('ইমেইল ও কাজের লিংক','Email and work link'))+row('folder','2',T('কমপক্ষে ৫টি ভিডিও/কমিকস আপলোড করা থাকতে হবে','At least 5 videos/comics already uploaded'))+row('check','3',T('অ্যাডমিন যাচাই, তারপর অ্যাকাউন্ট','Admin review, then your account')),'<button type="button" class="cr-go" data-a="ap">'+T('আবেদন করুন','Apply')+'</button><button type="button" class="cr-cn" data-a="li">'+T('ক্রিয়েটর লগইন','Creator log in')+'</button>');
  const apply=()=>{const d={name:akName(),email:akCt().email||'',link:'',w:''};
   view({d,name:T('ক্রিয়েটর আবেদন','Creator application'),
   steps:[{t:T('আপনার তথ্য','Your details'),h:d=>crIn('name',T('পুরো নাম','Full name'),d,'maxlength=60 autocomplete=name')+crIn('email','Gmail',d,'type=email maxlength=120 autocomplete=email inputmode=email'),
@@ -4826,8 +4829,8 @@ const crSessU=()=>{try{return(JSON.parse(localStorage.akCrS||'null')||{}).u||''}
   finish:async d=>{const u=d.u.toLowerCase();try{if((await getDoc(doc(db,'creators',u))).exists())return T('এই ইউজারনেম নেওয়া হয়ে গেছে','Username already taken.');const salt=crRnd(16);await setDoc(doc(db,'creators',u),{u,email:d.email.toLowerCase(),salt,hash:await crHash(d.p,salt),it:150000,ref:a.ref,t:Date.now()});LSs('akCrS',{u});LSs('akCrA',null);return''}catch{return T('তৈরি করা যায়নি','Could not create the account.')}},
   done:d=>'<p class="cr-note">@'+esc(d.u.toLowerCase())+' '+T('আপনার ক্রিয়েটর অ্যাকাউন্ট তৈরি হয়েছে।','is now your creator account.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('ড্যাশবোর্ডে যান','Open dashboard')+'</button>'})};
  const login=()=>{const d={u:'',p:''};
-  view({d,name:T('ক্রিয়েটর লগইন','Creator log in'),
-  steps:[{t:T('লগইন','Log in'),h:d=>crIn('u',T('ইউজারনেম','Username'),d,'maxlength=20 autocomplete=username','creator')+crIn('p',T('পাসওয়ার্ড','Password'),d,'type=password autocomplete=current-password','lock')+'<button type="button" class="cr-ln" data-fgt>'+T('পাসওয়ার্ড ভুলে গেছেন?','Forgot password?')+'</button>',ok:d=>!d.u||!d.p?T('ইউজারনেম ও পাসওয়ার্ড দিন','Enter username and password.'):''}],
+  view({d,mid:1,name:T('ক্রিয়েটর লগইন','Creator log in'),
+  steps:[{t:T('লগইন','Log in'),h:d=>crIn('u',T('ইউজারনেম','Username'),d,'maxlength=20 autocomplete=username','creator')+crIn('p',T('পাসওয়ার্ড','Password'),d,'type=password autocomplete=current-password','lockr')+'<button type="button" class="cr-ln" data-fgt>'+T('পাসওয়ার্ড ভুলে গেছেন?','Forgot password?')+'</button>',ok:d=>!d.u||!d.p?T('ইউজারনেম ও পাসওয়ার্ড দিন','Enter username and password.'):''}],
   last:T('লগইন','Log in'),dt:T('স্বাগতম','Welcome'),
   finish:async d=>{const u=d.u.toLowerCase();try{const x=await getDoc(doc(db,'creators',u));if(!x.exists()||(await crHash(d.p,x.data().salt,x.data().it))!==x.data().hash)return T('ইউজারনেম বা পাসওয়ার্ড ভুল','Wrong username or password.');LSs('akCrS',{u});return''}catch{return T('সংযোগে সমস্যা','Connection problem.')}},
   done:d=>'<p class="cr-note">@'+esc(d.u.toLowerCase())+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('ড্যাশবোর্ডে যান','Open dashboard')+'</button>'})};
