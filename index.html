@@ -5194,7 +5194,7 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
   const own2=!!own,av0=r.pic?'':(own2&&typeof pfAv==='function'?pfAv(pfGet(),72):redAv(80)),jt=r.t||(own2&&typeof pfGet==='function'?pfGet().c:0),jn=jt?'<div class=cpv-jn>'+CALI+T('যোগ দিয়েছেন','Joined')+' '+(typeof pfJoin==='function'?pfJoin({c:jt}):'')+'</div>':'';
   ov.classList.toggle('hascv',!!r.cover);const bl=!!(r.bio&&(r.bio.length>110||(r.bio.match(/\n/g)||[]).length>1));ov.innerHTML=(own2?'':'<button type=button class=cpf-bk data-bk aria-label="Back">'+BK+'</button>')+(r.cover?'<div class=cpv-cv id=cpCv style="background-image:url(\''+esc(r.cover)+'\')"></div>':'')+'<div class=cpv-hd><div class="cpv-av'+(r.pic?'':' d')+'" id=cpAv style="'+(r.pic?'background:url(\''+esc(r.pic)+'\') center/cover':'')+'">'+av0+'</div><div class=cpv-tx><h1 class=cpv-nm><span>@'+esc(r.u)+'</span>'+(r.ver?vtk():'')+'</h1>'+(own2?'<div class=cpv-bt><button type=button class=cpv-ed id=cpEd>'+T('সম্পাদনা','Edit')+'</button><span class=cpv-bg aria-label="Burgers">'+PF2_BG+'<b>'+N(r.bg||0)+'</b></span></div>':'')+'</div></div>'+(r.bio?'<p class="cpv-bio'+(bl?' clp':'')+'">'+esc(r.bio)+'</p>'+(bl?'<button type=button class=cpv-more data-more>'+T('আরও দেখুন','See more')+'</button>':''):'')+jn+'<div class=cpv-sv>'+window.pfSv(r)+'</div>'
 +'<div class=cpf-in><div class="qst-tabs cpf-tabs">'+tb('all',T('সব','All'))+(1?tb('c',L.c,PF2_CM,r.cs.length):'')+(1?tb('v',L.v,NVI.play,r.vs.length):'')+(1?tb('f',L.f,PS('<path d="M4.6 8.4h14.8l-1.5 11.2a3 3 0 01-3 2.6H9.1a3 3 0 01-3-2.6z" fill="#3DB8FF"/><rect x="3.4" y="2.6" width="17.2" height="5.4" rx="2.4" fill="#14141A"/><rect x="6" y="12.6" width="12" height="3.4" rx="1.2" fill="#14141A" opacity=".9"/>'),r.fs.length):'')+'</div><div id=cpfb>'+body('all')+'</div></div>';
-  {const bw=(r.cs[0]&&{k:'c',id:r.cs[0].id,title:r.cs[0].title})||(r.vs[0]&&{k:'v',id:r.vs[0].id,title:r.vs[0].title})||(r.fs[0]&&{k:'f',id:r.fs[0].id,title:r.fs[0].title||'Flicks'});
+  {const bw0=(r.cs[0]&&{k:'c',id:r.cs[0].id,title:r.cs[0].title})||(r.vs[0]&&{k:'v',id:r.vs[0].id,title:r.vs[0].title})||(r.fs[0]&&{k:'f',id:r.fs[0].id,title:r.fs[0].title||'Flicks'});const bw=bw0||{k:'u',id:'u_'+r.u,title:'@'+r.u};
    const tx=ov.querySelector('.cpv-tx');
    if(tx&&!own2&&r.ver&&bw){tx.insertAdjacentHTML('beforeend','<div class=cpv-bt><button type=button class=cpv-ed id=cpBg>'+PF2_BG+'<span>'+T('বার্গার পাঠান','Send a burger')+'</span></button></div>');const bb=ov.querySelector('#cpBg');if(bb)bb.onclick=()=>slMenu({...bw,by:r.u})}
    const bt2=ov.querySelector('.cpv-bt');
@@ -7034,6 +7034,18 @@ html body #serp .sinf-by{font-weight:500}
 html body #serp .ep2 b,html body #serp .e2c{font-weight:500}
 html body .aiw .ai-in{background:rgba(255,255,255,.5)!important;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 10px 30px -24px rgba(60,30,28,.3)!important}
 html body .aiw .ai-in input{background:transparent!important}
+</style>
+<style id="ak-n9">
+html body #cpf .cpv-cv{height:150px!important;border-radius:0 0 26px 26px!important;opacity:1!important}
+html body #cpf .cpv-av{width:80px!important;height:80px!important}
+html body .cpv-av,html body .cpv-av *,html body .cpf-i,html body .cpf-i *,html body .crs-a,html body .crs-a *,html body .pfx-av,html body .pfx-av *{outline:0!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+html body .cpv-av,html body .crs-a,html body .cpf-i{border:0!important}
+html body #cpf button:focus,html body #cpf button:focus-visible,html body .pf2 button:focus,html body .pf2 button:focus-visible,html body #pfCrW button:focus-visible{outline:0!important}
+html body #serp .sinf-rd{font-weight:800!important;letter-spacing:.2px}
+html body #serp .ep2,html body #serp .ep2 *{font-weight:300!important}
+html body #serp .ep2 .e2h b{font-size:14px;font-weight:400!important}
+html body #serp .ep2 .e2c{font-size:13.5px;color:#444;font-weight:300!important}
+html body #serp .ep2 .pt{font-weight:500!important}
 </style>
 </body>
 </html>
