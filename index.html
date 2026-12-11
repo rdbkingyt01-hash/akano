@@ -5190,10 +5190,15 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
   const sec=(k,l)=>all[k].length?'<div class=cpf-h>'+l+'<small>'+N(all[k].length)+'</small></div><div class="cpf-g'+(k==='f'?' f':'')+'">'+all[k].map(x=>item(k,x)).join('')+'</div>':'';
   const L={c:T('কমিকস','Comics'),v:T('ভিডিও','Videos'),f:T('ফ্লিকস','Flicks')};
   const body=t=>{const ks=t==='all'?['c','v','f']:[t],h=ks.map(k=>sec(k,L[k])).join('');return h||'<p class=cpf-em>'+T('এখনো কিছু আপলোড নেই','Nothing uploaded yet')+'</p>'};
-  const tb=(t,l,ic,n)=>'<button type="button" class="qst-tab'+(t==='all'?' on':'')+'" data-t="'+t+'">'+l+(n!=null?'<small>'+N(n)+'</small>':'')+'</button>';
+  const tb=(t,l,ic,n)=>'<button type="button" class="qst-tab'+(t==='all'?' on':'')+'" data-t="'+t+'">'+l+'</button>';
   const own2=!!own,av0=r.pic?'':(own2&&typeof pfAv==='function'?pfAv(pfGet(),72):redAv(80)),jt=r.t||(own2&&typeof pfGet==='function'?pfGet().c:0),jn=jt?'<div class=cpv-jn>'+CALI+T('যোগ দিয়েছেন','Joined')+' '+(typeof pfJoin==='function'?pfJoin({c:jt}):'')+'</div>':'';
   ov.classList.toggle('hascv',!!r.cover);const bl=!!(r.bio&&(r.bio.length>110||(r.bio.match(/\n/g)||[]).length>1));ov.innerHTML=(own2?'':'<button type=button class=cpf-bk data-bk aria-label="Back">'+BK+'</button>')+(r.cover?'<div class=cpv-cv id=cpCv style="background-image:url(\''+esc(r.cover)+'\')"></div>':'')+'<div class=cpv-hd><div class="cpv-av'+(r.pic?'':' d')+'" id=cpAv style="'+(r.pic?'background:url(\''+esc(r.pic)+'\') center/cover':'')+'">'+av0+'</div><div class=cpv-tx><h1 class=cpv-nm><span>@'+esc(r.u)+'</span>'+(r.ver?vtk():'')+'</h1>'+(own2?'<div class=cpv-bt><button type=button class=cpv-ed id=cpEd>'+T('সম্পাদনা','Edit')+'</button><span class=cpv-bg aria-label="Burgers">'+PF2_BG+'<b>'+N(r.bg||0)+'</b></span></div>':'')+'</div></div>'+(r.bio?'<p class="cpv-bio'+(bl?' clp':'')+'">'+esc(r.bio)+'</p>'+(bl?'<button type=button class=cpv-more data-more>'+T('আরও দেখুন','See more')+'</button>':''):'')+jn+'<div class=cpv-sv>'+window.pfSv(r)+'</div>'
 +'<div class=cpf-in><div class="qst-tabs cpf-tabs">'+tb('all',T('সব','All'))+(1?tb('c',L.c,PF2_CM,r.cs.length):'')+(1?tb('v',L.v,NVI.play,r.vs.length):'')+(1?tb('f',L.f,PS('<path d="M4.6 8.4h14.8l-1.5 11.2a3 3 0 01-3 2.6H9.1a3 3 0 01-3-2.6z" fill="#3DB8FF"/><rect x="3.4" y="2.6" width="17.2" height="5.4" rx="2.4" fill="#14141A"/><rect x="6" y="12.6" width="12" height="3.4" rx="1.2" fill="#14141A" opacity=".9"/>'),r.fs.length):'')+'</div><div id=cpfb>'+body('all')+'</div></div>';
+  {const bw=(r.cs[0]&&{k:'c',id:r.cs[0].id,title:r.cs[0].title})||(r.vs[0]&&{k:'v',id:r.vs[0].id,title:r.vs[0].title})||(r.fs[0]&&{k:'f',id:r.fs[0].id,title:r.fs[0].title||'Flicks'});
+   const tx=ov.querySelector('.cpv-tx');
+   if(tx&&!own2&&r.ver&&bw){tx.insertAdjacentHTML('beforeend','<div class=cpv-bt><button type=button class=cpv-ed id=cpBg>'+PF2_BG+'<span>'+T('বার্গার পাঠান','Send a burger')+'</span></button></div>');const bb=ov.querySelector('#cpBg');if(bb)bb.onclick=()=>slMenu({...bw,by:r.u})}
+   const bt2=ov.querySelector('.cpv-bt');
+   if(tx&&own2&&bt2&&(+r.bg||0)>=25)bt2.insertAdjacentHTML('beforeend','<a class="cpv-ed cpv-wd" href="mailto:help.akano@gmail.com?subject='+encodeURIComponent('Withdraw - @'+r.u)+'&body='+encodeURIComponent('Creator: @'+r.u)+'%0A'+encodeURIComponent('Burgers: '+r.bg)+'%0A'+encodeURIComponent('I want to withdraw.')+'">'+T('উইথড্র','Withdraw')+'</a>')}
   ov.onclick=ev=>{
    if(ev.target.closest('[data-bk]')){shut();return}
    const mo=ev.target.closest('[data-more]');if(mo){const bp=mo.previousElementSibling;if(bp){const cl=bp.classList.toggle('clp');mo.textContent=cl?T('আরও দেখুন','See more'):T('কম দেখুন','See less')}return}
@@ -7007,13 +7012,16 @@ html body #serp .sinf{padding:4px 0 6px}
 </style>
 <style id="ak-n8">
 #crx .crp-cvw{position:relative;margin:0}
-#crx .crp-cv{height:150px;border-radius:18px;background:#e3e5ea center/cover no-repeat}
+#crx .crp-cv{height:110px;border-radius:18px;background:#e3e5ea center/cover no-repeat}
 #crx .crp-chip{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.62);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer}
 #crx .crp-ytav{margin:14px 0 4px!important;padding:0 2px;position:static;align-items:center!important}
 #crx .crp-av{width:80px!important;height:80px!important;border:0!important;box-sizing:border-box;box-shadow:none!important;outline:0!important;background-color:#eceef2}
 #crx .crp-av svg{display:block;width:100%;height:100%}
-html body .cpv-av{width:92px!important;height:92px!important}
-html body .cpv-nm,html body .cpv-nm span{font-size:26px!important;font-weight:700!important}
+html body .cpv-av{width:72px!important;height:72px!important}
+html body .cpv-nm,html body .cpv-nm span{font-size:22px!important;font-weight:600!important}
+html body .cpv-cv,html body #cpf .cpv-cv{height:104px!important;border-radius:16px!important;opacity:.95}
+html body .cpv-ed{text-decoration:none;display:inline-flex;align-items:center;gap:6px}html body .cpv-ed svg{width:20px;height:20px}
+html body .slmo{z-index:2147483300!important}
 html body .cpf-g:not(.f){grid-template-columns:1fr!important;gap:14px!important}
 html body .cpf-g:not(.f) .cpf-i{display:grid!important;grid-template-columns:150px 1fr;column-gap:12px;align-items:start;text-align:left;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 html body .cpf-g:not(.f) .cpf-i .th{grid-row:1/span 3;width:100%!important;aspect-ratio:16/10;height:auto!important;border-radius:12px}
