@@ -4562,7 +4562,7 @@ const CS={x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
  pl:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',ch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'};
 /* কম রিড: একটাই ডক (site/clips), ৬ ঘণ্টা ক্যাশ, শেল্ফ+ফিড একই ডেটা শেয়ার করে */
 let _flkP=null;
-const flkLoad=()=>_flkP||(_flkP=cache('clips',async()=>(await dat('site','clips'))||{},216e5).then(d=>{if(typeof d.ttl==='string'&&d.ttl.trim())CLP.ttl=d.ttl.trim().slice(0,30);if(+d.lf>0)CLP.lf=+d.lf;if(+d.lp>0)CLP.lp=+d.lp;if(d.an!==undefined&&isFinite(+d.an))CLP.an=Math.max(0,+d.an);return(d.list||[]).filter(x=>x&&x.vid&&x.id)}).catch(e=>{_flkP=null;throw e}));
+const flkLoad=()=>_flkP||(_flkP=cache('clips',async()=>(await dat('site','clips'))||{},216e5).then(d=>{if(typeof d.ttl==='string'&&d.ttl.trim())CLP.ttl=d.ttl.trim().slice(0,30);if(+d.lf>0)CLP.lf=+d.lf;if(+d.lp>0)CLP.lp=+d.lp;if(d.an!==undefined&&isFinite(+d.an))CLP.an=Math.max(0,+d.an);return(d.list||[]).filter(x=>x&&x.vid&&x.id&&!x.dr)}).catch(e=>{_flkP=null;throw e}));
 const flkShelf=w=>'<div class="flk-sh" id="flkS" data-w="'+(w||'')+'" hidden></div>';
 async function flkFill(){
  if(!$('#flkS'))return;
@@ -4570,11 +4570,10 @@ async function flkFill(){
  const el=$('#flkS');if(!el)return;if(el.dataset.w==='h')L=L.filter(c=>c.hm!==false);if(!L.length)return;
  const seen=new Set(clpGet().s);
  const pick=[...L].sort((a,b)=>((+a.ord||1e9)-(+b.ord||1e9))||((seen.has(a.id)?1:0)-(seen.has(b.id)?1:0))||(b.t||0)-(a.t||0));
- el.innerHTML='<div class="flk-h">'+FCUP+'<b>'+esc(CLP.ttl||'Flicks')+'</b><span class="flk-bt">Beta</span><button type="button" class="flk-all" data-fk="">'+T('সব দেখুন','View all')+'</button></div><div class="flk-rail">'+pick.slice(0,4).map(c=>flkCard(c)).join('')+'</div>';
+ el.innerHTML='<div class="flk-h">'+FCUP+'<b>'+esc(CLP.ttl||'Flicks')+'</b><span class="flk-bt">Beta</span><button type="button" class="flk-all" data-fk="">'+T('সব দেখুন','View all')+'</button></div><div class="flk-grid">'+pick.slice(0,4).map(c=>flkCard(c)).join('')+'</div><i class="flk-snt"></i>';
  el.hidden=false;
- const r=el.querySelector('.flk-rail');let n=4;
- const more=()=>{if(n>=pick.length)return;if(r.scrollLeft+r.clientWidth>=r.scrollWidth-60){r.insertAdjacentHTML('beforeend',pick.slice(n,n+4).map(c=>flkCard(c)).join(''));n+=4}};
- r.addEventListener('scroll',more,{passive:true});
+ const g=el.querySelector('.flk-grid'),sn=el.querySelector('.flk-snt');let n=4;
+ if(pick.length>4&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;if(!g.isConnected||n>=pick.length){io.disconnect();return}g.insertAdjacentHTML('beforeend',pick.slice(n,n+4).map(c=>flkCard(c)).join(''));n+=4;io.unobserve(sn);if(n<pick.length)setTimeout(()=>{if(g.isConnected)io.observe(sn)},120);else io.disconnect()},{rootMargin:'0px 0px 160px 0px'});io.observe(sn)}
 }
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fk]');if(b){e.preventDefault();e.stopPropagation();openFlicks(b.dataset.fk||'')}});
 (()=>{const s=document.createElement('style');s.textContent=`
@@ -4636,6 +4635,12 @@ html.clp-on,html.clp-on body{overflow:hidden}
 #clp .clp-lk h3{margin:0;font-size:20px}#clp .clp-lk p{margin:0;opacity:.75;font-size:14px;line-height:1.5}
 #clp .clp-lk button{margin-top:6px;border:0;border-radius:99px;padding:12px 26px;background:#e10600;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 #clp .clp-em{height:100%;display:grid;place-items:center;opacity:.7;padding:30px;text-align:center}
+.flk-grid{max-width:520px;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:2px 0 10px}
+.flk-grid .flk-c i{font-size:12px}
+.flk-snt{display:block;height:1px}
+.flk-h .flk-all{font-size:13px!important;font-weight:600;opacity:.7}
+html.clp-on .slmo,html.clp-on #slo{z-index:2147483100!important}
+#clp .clp-mn .ct{width:24px!important;height:24px!important;flex:none}
 .flk-x{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:#0009;color:#fff;display:grid;place-items:center;z-index:2}.flk-x svg{width:12px!important;height:12px!important}
 .flk-h .flk-all{position:relative;z-index:1}
 #clp .clp-cap{padding-right:74px}
@@ -4666,7 +4671,7 @@ async function openFlicks(start){
  let cur=-1,muted=pwaIOS(),tm=0,popped=false,c;
  const slide=x=>{
   if(x.ad){const a=x.ad,lk=adLink(a.link);return '<section class="clp-s"><div class="clp-w clp-ad">'+(a.img?'<img src="'+esc(a.img)+'" alt="">':'<div class="clp-pl"></div>')+'<span class="clp-tag">'+T('বিজ্ঞাপন','Sponsored')+'</span>'+(a.name?'<div class="clp-cap">'+esc(a.name)+'</div>':'')+(lk?'<a class="clp-vis" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer sponsored">Visit</a>':'')+'</div></section>'}
-  return '<section class="clp-s"><div class="clp-w"'+(x.thumb?' style="background-image:url(\''+esc(x.thumb)+'\')"':'')+'><div class="clp-pl"></div><div class="clp-hit"></div><div class="clp-pi">'+CS.pl+'</div><div class="clp-cap"><b class="clp-own">'+ownT(x)+'</b>'+(x.title?'<span class="clp-ti">'+esc(x.title)+'</span>':'')+(x.desc?'<span class="clp-ds">'+esc(x.desc)+'</span>':'')+(x.lk&&x.lid?'<button type="button" class="clp-lk2" data-lk="'+esc(x.lk)+'" data-lid="'+esc(x.lid)+'">'+esc(x.lb||(x.lk==='c'?'Start reading':'Watch full episodes'))+CS.ch+'</button>':'')+'</div><div class="clp-act"><button type="button" class="clp-shb" data-fsh="'+esc(x.id)+'" aria-label="Share">'+ctile('cactus')+'</button><button type="button" class="clp-mob" data-fmo="'+esc(x.id)+'" aria-label="More">'+FDOT+'</button></div></div></section>'};
+  return '<section class="clp-s"><div class="clp-w"'+(x.thumb?' style="background-image:url(\''+esc(x.thumb)+'\')"':'')+'><div class="clp-pl"></div><div class="clp-hit"></div><div class="clp-pi">'+CS.pl+'</div><div class="clp-cap"><b class="clp-own">'+ownT(x)+'</b>'+(x.title?'<span class="clp-ti">'+esc(x.title)+'</span>':'')+(x.desc?'<span class="clp-ds">'+esc(x.desc)+'</span>':'')+(x.lk&&x.lid?'<button type="button" class="clp-lk2" data-lk="'+esc(x.lk)+'" data-lid="'+esc(x.lid)+'">'+esc(x.lb||(x.lk==='c'?'Start reading':'Watch full episodes'))+CS.ch+'</button>':'')+'</div><div class="clp-act"><button type="button" class="clp-mob" data-fmo="'+esc(x.id)+'" aria-label="More">'+FDOT+'</button></div></div></section>'};
  ov.innerHTML='<div class="clp-top"><button type="button" id="clpX" aria-label="Close">'+CS.x+'</button><span class="clp-ttl">'+FCUP+'<b>'+esc(CLP.ttl||'Flicks')+'</b><span class="flk-bt">Beta</span></span><button type="button" id="clpM" aria-label="Sound">'+(muted?CS.off:CS.on)+'</button></div>'
   +'<div class="clp-feed" id="clpF">'+(L.length?L.map(slide).join(''):'<div class="clp-em">'+T('এখনো কোনো ফ্লিক নেই','No flicks yet')+'</div>')+'</div>'
   +'<div class="clp-nv"><button type="button" id="clpP" aria-label="Previous">'+CS.up+'</button><button type="button" id="clpN" aria-label="Next">'+CS.dn+'</button></div>';
@@ -4720,9 +4725,11 @@ async function openFlicks(start){
   const lk=e.target.closest('[data-lk]');if(lk){const k=lk.dataset.lk,id=lk.dataset.lid;shut();setTimeout(()=>flkOpenLink(k,id),180);return}
   if(e.target.closest('[data-al]')){e.target.closest('.clp-al').remove();return}
   if(e.target.closest('[data-up]')){shut();go('premium');return}
-  const fsh=e.target.closest('[data-fsh]');if(fsh){const x=L.find(y=>y.id===fsh.dataset.fsh);if(x)flkShare(x);return}
-  const fsv=e.target.closest('[data-fsv]');if(fsv){const x=L.find(y=>y.id===fsv.dataset.fsv);if(x){const on=FSV.tog(x);fsv.innerHTML=FBM(on)+'<span>'+(on?T('সেভ হয়েছে','Saved'):T('সেভ করুন','Save'))+'</span>'}return}
-  const fmo=e.target.closest('[data-fmo]');const om=ov.querySelector('.clp-mn');if(fmo){if(om){om.remove();return}const id=fmo.dataset.fmo,on=FSV.has(id),m=document.createElement('div');m.className='clp-mn';m.innerHTML='<button type="button" data-fsv="'+esc(id)+'">'+FBM(on)+'<span>'+(on?T('সেভ হয়েছে','Saved'):T('সেভ করুন','Save'))+'</span></button>';fmo.closest('.clp-w').appendChild(m);return}
+  const om=ov.querySelector('.clp-mn');
+  const fsh=e.target.closest('[data-fsh]');if(fsh){const x=L.find(y=>y.id===fsh.dataset.fsh);if(om)om.remove();if(x)flkShare(x);return}
+  const fbg=e.target.closest('[data-fbg]');if(fbg){const x=L.find(y=>y.id===fbg.dataset.fbg);if(om)om.remove();if(x){if(cur>=0&&!F.children[cur].classList.contains('ps')){F.children[cur].classList.add('ps');ctl('pause')}let by='';try{by=String(x.owner||'akano').replace(/^@+/,'')}catch{}slMenu({k:'f',id:x.id,title:x.title||'Flicks',by})}return}
+  const fsv=e.target.closest('[data-fsv]');if(fsv){const x=L.find(y=>y.id===fsv.dataset.fsv);if(x){const on=FSV.tog(x);fsv.querySelector('span').textContent=on?T('সেভ হয়েছে ✓','Saved ✓'):T('সেভ করুন','Save')}return}
+  const fmo=e.target.closest('[data-fmo]');if(fmo){if(om){om.remove();return}const id=fmo.dataset.fmo,x=L.find(y=>y.id===id)||{},on=FSV.has(id),m=document.createElement('div');m.className='clp-mn';m.innerHTML='<button type="button" data-fsv="'+esc(id)+'">'+ctile('bookmark')+'<span>'+(on?T('সেভ হয়েছে ✓','Saved ✓'):T('সেভ করুন','Save'))+'</span></button><button type="button" data-fsh="'+esc(id)+'">'+ctile('cactus')+'<span>'+T('শেয়ার','Share')+'</span></button>'+(x.bg?'<button type="button" data-fbg="'+esc(id)+'">'+ctile('burger')+'<span>'+T('বার্গার পাঠান','Send a burger')+'</span></button>':'');fmo.closest('.clp-w').appendChild(m);return}
   if(om&&!e.target.closest('.clp-mn')){om.remove();return}
   if(e.target.closest('.clp-hit'))tgl();
  };
