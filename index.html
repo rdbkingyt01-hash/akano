@@ -4788,7 +4788,50 @@ const vPgH=x=>{const r=LS.get('akVpos',{})[x.id];return r?`<i class=vpg style="w
 const CALI='<svg class="ct" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8c-5.2 0-9.5 3.8-9.5 8.6 0 3.2 2 5.6 4.2 7.2h10.6c2.2-1.6 4.2-4 4.2-7.2 0-4.8-4.3-8.6-9.5-8.6z" fill="#7FD0FF"/><path d="M12 1.8c-2.8 2.2-4.2 5-4.2 8.2 0 3 1.4 5.7 4.2 7.6 2.8-1.9 4.2-4.6 4.2-7.6 0-3.2-1.4-6-4.2-8.2z" fill="#1D6FE0"/><path d="M8.6 17.4l.8 1.4M15.4 17.4l-.8 1.4" stroke="#1D6FE0" stroke-width="1.2" stroke-linecap="round"/><rect x="7.6" y="18.6" width="8.8" height="3.8" rx="1.5" fill="#1D6FE0"/></svg>';const VSET=new Set((()=>{try{return(JSON.parse(localStorage.akVer||'null')||{}).m||[]}catch{return[]}})());const CRALL=new Set((()=>{try{return(JSON.parse(localStorage.akVer||'null')||{}).all||[]}catch{return[]}})());
 const vsN=n=>VSET.has(String(n||'').toLowerCase());
 const ownerL=x=>{const a=[[x&&x.owner,x&&x.owv],[x&&x.owner2,x&&x.owv2]].map(([n,v])=>{n=String(n||'').trim().replace(/^@+/,'');return[n,!!v||vsN(n)]}).filter(q=>q[0]);return a.length?a:[['akano',false]]};
-window.akPop=()=>{const m={},add=(x,v)=>ownerL(x).forEach(([n,ver])=>{if(!ver||n==='akano')return;const k=n.toLowerCase(),o=m[k]||(m[k]={n,v:0});o.v+=+v||0});try{vds.forEach(x=>add(x,vv[x.id]));Object.values(comics||{}).forEach(c=>add(c,c.views))}catch(e){}return Object.values(m).filter(o=>o.v>0).sort((a,b)=>b.v-a.v).slice(0,5)}; const owner=x=>ownerL(x).map(q=>'@'+q[0]).join(' & ');
+const owner=x=>ownerL(x).map(q=>'@'+q[0]).join(' & ');
+/* ===== AKANO Keep: শুধু এই ডিভাইসে (localStorage), সার্ভারে কিছু যায় না ===== */
+{const KG=()=>{try{const a=JSON.parse(localStorage.akKeep||'[]');return Array.isArray(a)?a:[]}catch{return[]}},
+low=n=>String(n||'').trim().replace(/^@+/,'').toLowerCase(),has=n=>KG().includes(low(n)),
+mine=x=>ownerL(x).some(q=>has(q[0])),lab=n=>has(n)?'✓ '+T('কেপ্ট','Kept'):T('কিপ','Keep');
+let FL=null,asked=0,card=null,t=0;
+const flicks=()=>{if(!asked){asked=1;Promise.resolve().then(flkLoad).then(l=>{FL=Array.isArray(l)?l:[];later()}).catch(()=>{asked=0})}};
+const mk=(n,cls,who)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.dataset.akk=low(n);if(who)b.dataset.who=1;paintB(b);return b};
+const paintB=b=>{const n=b.dataset.akk,s=lab(n)+(b.dataset.who?' @'+n:'');if(b.textContent!==s)b.textContent=s;b.classList.toggle('on',has(n));b.setAttribute('aria-pressed',has(n))};
+const addTo=(box,x,cls)=>{const o=ownerL(x).map(q=>q[0]).filter(n=>low(n)!=='akano');o.forEach(n=>box.appendChild(mk(n,cls,o.length>1)))};
+function run(){
+ const pf=document.querySelector('#cpf');
+ if(pf&&!pf.querySelector('#cpEd,[data-akk]')){const nm=pf.querySelector('.cpv-nm>span'),tx=pf.querySelector('.cpv-tx');
+  if(nm&&tx){let bt=tx.querySelector('.cpv-bt');if(!bt){bt=document.createElement('div');bt.className='cpv-bt';tx.appendChild(bt)}bt.appendChild(mk(nm.textContent,'cpv-ed akk'))}}
+ const m=document.querySelector('.v3m');
+ if(m&&!m.dataset.k&&card){m.dataset.k=1;const x=vds.find(y=>y.id===card);if(x){addTo(m,x,'akk-i');const o=m.getBoundingClientRect().bottom-innerHeight+8;if(o>0)m.style.top=(parseFloat(m.style.top)-o)+'px'}}
+ const fs=document.querySelector('[data-fsv]');
+ if(fs&&!fs.parentNode.querySelector('[data-akk]')){flicks();const x=FL&&FL.find(y=>y.id===fs.dataset.fsv);if(x)addTo(fs.parentNode,x,'akk-i')}
+ const h=document.querySelector('#app .hf #sv');if(!h)return;
+ let d=h.querySelector('.akks');
+ if(!KG().length){if(d)d.remove();return}
+ flicks();
+ const V=vds.filter(mine),C=Object.values(comics||{}).filter(mine),F=(FL||[]).filter(mine);
+ const key=[language,...V.map(x=>x.id),'|',...C.map(x=>x.id),'|',...F.map(x=>x.id)].join();
+ if(!d||d.dataset.k!==key){if(!d){d=document.createElement('div');d.className='akks';h.prepend(d)}d.dataset.k=key;
+  try{d.innerHTML='<h2>'+T('কেপ্ট','Kept')+'</h2>'+(V.length?'<div class=akks-v>'+V.slice(0,6).map(vCard).join('')+'</div>':'')+(C.length?'<div class="rail comic-list">'+C.slice(0,12).map(x=>cardH(x,!!x.free)).join('')+'</div>':'')+(F.length?'<div class=akks-f>'+F.slice(0,12).map(x=>flkCard(x,0)).join('')+'</div>':'')+(V.length+C.length+F.length?'':'<p>'+T('কেপ্ট ক্রিয়েটরদের এখনো কোনো কনটেন্ট নেই','Nothing from your kept creators yet')+'</p>')}catch(e){console.warn(e)}
+  try{cmPaint()}catch{}}
+ /* হোম ফিডে কেপ্ট ক্রিয়েটরদের কার্ড আগে */
+ const P=new Set([...h.querySelectorAll('.vc,.card,.flk-c')].filter(e=>!d.contains(e)).map(e=>e.parentNode));
+ const hit=e=>{const x=e.matches('.vc')?vds.find(y=>y.id===e.dataset.vid):e.matches('.card')?(comics||{})[e.dataset.id]:(FL||[]).find(y=>y.id===e.dataset.fk);return x&&mine(x)?0:1};
+ P.forEach(p=>{const it=[...p.children].filter(e=>e.matches('.vc,.card,.flk-c')),so=[...it].sort((a,b)=>hit(a)-hit(b));
+  if(so.some((e,i)=>e!==it[i])){const ph=it.map(e=>{const z=document.createTextNode('');e.before(z);return z});so.forEach((e,i)=>ph[i].replaceWith(e))}});
+}
+const later=()=>{if(!t)t=setTimeout(()=>{t=0;run()},60)};
+addEventListener('pointerdown',e=>{const v=e.target.closest&&e.target.closest('.v3');if(v){const c=v.closest('[data-vid]');card=c&&c.dataset.vid}},true);
+addEventListener('click',e=>{if(!e.target.closest)return;
+ const f=e.target.closest('.akks [data-fk]');if(f){e.preventDefault();e.stopImmediatePropagation();openFlicks(f.dataset.fk);return}
+ const b=e.target.closest('[data-akk]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ const n=b.dataset.akk,a=KG(),i=a.indexOf(n);i<0?a.push(n):a.splice(i,1);
+ try{localStorage.akKeep=JSON.stringify(a)}catch{return}
+ document.querySelectorAll('[data-akk]').forEach(paintB);run();
+},true);
+addEventListener('storage',e=>{if(e.key==='akKeep')later()});
+setTimeout(()=>{new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});later()},0)}
 const vtk=()=>'<svg class=vtk viewBox="0 0 24 24" role=img aria-label="Verified"><path d="M23.05 12.00 L22.97 12.57 L22.74 13.13 L22.39 13.65 L21.98 14.12 L21.56 14.56 L21.19 14.98 L20.89 15.41 L20.70 15.88 L20.61 16.38 L20.57 16.95 L20.56 17.56 L20.51 18.18 L20.39 18.80 L20.16 19.35 L19.82 19.82 L19.35 20.16 L18.80 20.39 L18.18 20.51 L17.56 20.56 L16.95 20.57 L16.38 20.61 L15.88 20.70 L15.41 20.89 L14.98 21.19 L14.56 21.56 L14.12 21.98 L13.65 22.39 L13.13 22.74 L12.57 22.97 L12.00 23.05 L11.43 22.97 L10.87 22.74 L10.35 22.39 L9.88 21.98 L9.44 21.56 L9.02 21.19 L8.59 20.89 L8.12 20.70 L7.62 20.61 L7.05 20.57 L6.44 20.56 L5.82 20.51 L5.20 20.39 L4.65 20.16 L4.18 19.82 L3.84 19.35 L3.61 18.80 L3.49 18.18 L3.44 17.56 L3.43 16.95 L3.39 16.38 L3.30 15.88 L3.11 15.41 L2.81 14.98 L2.44 14.56 L2.02 14.12 L1.61 13.65 L1.26 13.13 L1.03 12.57 L0.95 12.00 L1.03 11.43 L1.26 10.87 L1.61 10.35 L2.02 9.88 L2.44 9.44 L2.81 9.02 L3.11 8.59 L3.30 8.12 L3.39 7.62 L3.43 7.05 L3.44 6.44 L3.49 5.82 L3.61 5.20 L3.84 4.65 L4.18 4.18 L4.65 3.84 L5.20 3.61 L5.82 3.49 L6.44 3.44 L7.05 3.43 L7.62 3.39 L8.12 3.30 L8.59 3.11 L9.02 2.81 L9.44 2.44 L9.88 2.02 L10.35 1.61 L10.87 1.26 L11.43 1.03 L12.00 0.95 L12.57 1.03 L13.13 1.26 L13.65 1.61 L14.12 2.02 L14.56 2.44 L14.98 2.81 L15.41 3.11 L15.88 3.30 L16.38 3.39 L16.95 3.43 L17.56 3.44 L18.18 3.49 L18.80 3.61 L19.35 3.84 L19.82 4.18 L20.16 4.65 L20.39 5.20 L20.51 5.82 L20.56 6.44 L20.57 7.05 L20.61 7.62 L20.70 8.12 L20.89 8.59 L21.19 9.02 L21.56 9.44 L21.98 9.88 L22.39 10.35 L22.74 10.87 L22.97 11.43Z" fill="#5BC83F"/><path d="M7.6 12.4l3 3 5.8-6.4" fill="none" stroke="#17330f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ownerH=x=>{const a=ownerL(x),f=a[0],nm=q=>'<span class=own'+(a.length===1?' data-cpo='+esc(String(q[0]).toLowerCase()):'')+'>'+esc('@'+q[0])+'</span>'+(q[1]?vtk():'');return a.length>1?`<span class=ow2 role=button tabindex=0 data-ow2="${esc(JSON.stringify(a))}">${nm(f)}<em>+${a.length-1}</em></span>`:nm(f)};
 const crL=c=>[[c&&c.creator,c&&c.crv],[c&&c.creator2,c&&c.crv2]].map(([n,v])=>{n=String(n||'').trim().replace(/^@+/,'');return[n,!!v||vsN(n)]}).filter(q=>q[0]);
@@ -7243,8 +7286,10 @@ html body .vc .mt2 .v3{display:inline-flex!important;align-items:center;align-se
 html body .vc .mt2 .v3 svg{width:17px!important;height:17px!important}
 html body .clp-cmb,html body .clp-cmb *{filter:none!important;text-shadow:none!important;box-shadow:none!important}
 .v3m button .tk{width:18px;height:18px;margin-left:auto}
-.akpop{margin:22px 0;padding:8px 16px;background:#fff;color:#111;border-radius:24px}.akpop h2{font-size:19px;margin:10px 0}
-.akpop button{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:#111;font-family:inherit;font-size:15px;padding:11px 0}.akpop i{font-style:normal;font-weight:800;width:18px}.akpop small{margin-left:auto;color:#777}
+html body .cpv-bt{display:flex;flex-wrap:wrap;gap:8px}
+html body .cpv-ed.akk.on{background:#e6e8ec!important;color:#111!important}
+.v3m .akk-i::before{content:'';width:14px;height:18px;margin:0 4px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.akks{margin:8px 0 22px}.akks h2{font-size:20px;margin:8px 4px 12px}.akks-v{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.akks-f{display:flex;gap:12px;overflow-x:auto;margin-top:14px}.akks-f .flk-c{flex:0 0 140px}
 </style><script id=ak-n12j>(function(){
 const G='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF5A43"/><path fill="#FFC2B5" d="M4 6.5c3-1 6 0 6.5 2S9 11 7 11.5 4 14 2.3 13C2 10.5 2.8 8.3 4 6.5zM13 13c2-1 5-1 6 .5s-1 2.500-2 4-1 3.500-3 3-1-2-2-3.500-.8-3 1-4z"/></svg>';
 const FI='<svg viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="2" width="16" height="20" rx="6" fill="#FF5A43"/><path d="M10 8.500v7l6-3.500z" fill="#FFD84D" stroke="#FFD84D" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -7258,10 +7303,6 @@ function run(){
  document.querySelectorAll('.cpf-hi:not([data-g]),.cpf-tabs [data-t=f] svg:not([data-g])').forEach(e=>{if(e.matches('svg'))e.outerHTML=FI.replace('<svg','<svg data-g');else{e.dataset.g=1;e.innerHTML=FI}});
  document.querySelectorAll('.vc .mt2:not([data-3])').forEach(m=>{m.dataset[3]=1;(m.querySelector('[data-vcm]')||m.lastElementChild).insertAdjacentHTML('afterend','<span class=v3 role=button tabindex=0 aria-label="More"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4.5" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="19.5" r="2.4"/></svg></span>')});
  document.querySelectorAll('.cpv-cnr').forEach(c=>{const j=c.parentNode.querySelector('.cpv-jn');if(!j)return;const g=getComputedStyle(j);for(const k of ['padding-left','margin-left'])c.style.setProperty(k,g.getPropertyValue(k),'important')});
- const h=document.querySelector('#app .hf #sv');
- if(h&&window.akPop){const L=akPop(),T=window.akT||((b,e)=>e),key=JSON.stringify(L)+T('b','e');let d=h.querySelector('.akpop');
-  if(L.length&&(!d||d.dataset.k!==key)){if(!d){d=document.createElement('div');d.className='akpop';h.appendChild(d)}d.dataset.k=key;
-   d.innerHTML='<h2>'+T('জনপ্রিয় ক্রিয়েটর','Popular creators')+'</h2>'+L.map((o,i)=>'<button type=button data-cpo="'+o.n.toLowerCase().replace(/[^a-z0-9_.]/g,'')+'"><i>'+(i+1)+'</i><b>@'+o.n.replace(/[<>&"]/g,'')+'</b><small>'+o.v+' '+T('ভিউ','views')+'</small></button>').join('')}}
  const p=document.querySelector('#app .pfp .pfs-id');
  if(p&&N&&!p.querySelector('.akcn')&&localStorage.akProf){
   let q={};try{q=JSON.parse(localStorage.akProf)||{}}catch(e){}
