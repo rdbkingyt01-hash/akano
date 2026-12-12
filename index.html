@@ -3623,7 +3623,7 @@ html body .crs-a.crs-d svg,html body .cpv-av.d svg{display:block;width:100%;heig
 </style>
 <script>
 /* imgbb: paste your imgbb API key below (https://api.imgbb.com). All user images (creator profile pic, cover, submissions) upload here; falls back to old method if key empty/fails. */
-window.AK_IMGBB_KEY=window.AK_IMGBB_KEY||'PASTE_IMGBB_API_KEY';
+window.AK_IMGBB_KEY=window.AK_IMGBB_KEY||'5486f519fe859e46f895428b61090a68';
 window.akImgbb=async function(src,name){
   const k=window.AK_IMGBB_KEY;if(!k||k==='PASTE_IMGBB_API_KEY')return'';
   try{
@@ -5050,11 +5050,11 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
     const i0=+f.i||1,i1=i0+1;let pk,nk=null,salt=f.salt,hash=f.hash,it=f.it||150000,pw=d.op;
     if(d.op)pk=await crK(d.op,f.salt,i0);else{let ks=null;try{ks=JSON.parse(localStorage.akCrK||'null')}catch{}const ix=(ks&&ks.s===f.salt&&Array.isArray(ks.k))?i0-ks.i:-1;if(ix<0||!ks.k[ix]||!ks.k[ix+1]||(await crSha(ks.k[ix]))!==f.kh)return T('নিরাপত্তার জন্য একবার বর্তমান পাসওয়ার্ড দিন (নিচের ঘরে)','For security, enter your current password once (field below).');pk=ks.k[ix];nk=ks.k[ix+1]}
     if(d.p){salt=crRnd(16);hash=await crHash(d.p,salt);it=150000;pw=d.p;nk=null}
-    const kh=await crSha(nk||await crK(pw,salt,i1)),up={pk,i:i1,kh,salt,hash,it,et:Date.now()};if((d.pic||'')!==(f.pic||''))up.pic=d.pic||'';if((d.cover||'')!==(f.cover||''))up.cover=d.cover||'';if((d.bio||'').trim()!==(f.bio||''))up.bio=(d.bio||'').trim().slice(0,1200);if((d.cn||'').trim()!==(f.cn||''))up.cn=(d.cn||'').trim().slice(0,40);
+    const kh=await crSha(nk||await crK(pw,salt,i1)),up={pk,i:i1,kh,salt,hash,it,et:Date.now()};if((d.pic||'')!==(f.pic||''))up.pic=d.pic||'';if((d.cover||'')!==(f.cover||''))up.cover=d.cover||'';if((d.bio||'').trim()!==(f.bio||''))up.bio=(d.bio||'').trim().slice(0,1200);if((d.cn||'').trim()!==(f.cn||''))up.cn=(d.cn||'').trim().slice(0,40);for(const k of['pic','cover']){if(up[k]&&/^data:/.test(up[k])){const r=await window.akImgbb(up[k],k+'-'+nu);if(r)up[k]=r;else delete up[k]}}
     if(nu===u0)await updateDoc(doc(db,'creators',u0),up);
     else{if((await getDoc(doc(db,'creators',nu))).exists())return T('এই ইউজারনেম নেওয়া হয়ে গেছে','Username already taken.');
      const b=writeBatch(db);b.update(doc(db,'creators',u0),{...up,moved:nu});
-     const nd={u:nu,salt,hash,it,ref:f.ref,t:f.t||Date.now(),i:i1,kh,prev:[u0,...(Array.isArray(f.prev)?f.prev:[])].filter(z=>z!==nu).slice(0,10)};let pc=up.pic!==undefined?up.pic:(f.pic||'');if(pc&&/^data:/.test(pc)){const u1=await window.akImgbb(pc,'pic-'+nu);pc=u1||(/^https?:/.test(f.pic||'')?f.pic:'')}if(pc)nd.pic=pc;{let cv0=up.cover!==undefined?up.cover:(f.cover||'');if(cv0&&/^data:/.test(cv0)){const u2=await window.akImgbb(cv0,'cover-'+nu);cv0=u2||(/^https?:/.test(f.cover||'')?f.cover:'')}if(cv0)nd.cover=cv0}{const bo=up.bio!==undefined?up.bio:(f.bio||'');if(bo)nd.bio=bo}{const cn0=up.cn!==undefined?up.cn:(f.cn||'');if(cn0)nd.cn=cn0}if(f.ver)nd.ver=true;
+     const nd={u:nu,salt,hash,it,ref:f.ref,t:f.t||Date.now(),i:i1,kh,prev:[u0,...(Array.isArray(f.prev)?f.prev:[])].filter(z=>z!==nu).slice(0,10)};let pc=up.pic!==undefined?up.pic:(f.pic||'');if(pc&&/^data:/.test(pc)){const u1=await window.akImgbb(pc,'pic-'+nu);pc=u1||(/^https?:/.test(f.pic||'')?f.pic:'')}if(pc&&!/^data:/.test(pc))nd.pic=pc;{let cv0=up.cover!==undefined?up.cover:(f.cover||'');if(cv0&&/^data:/.test(cv0)){const u2=await window.akImgbb(cv0,'cover-'+nu);cv0=u2||(/^https?:/.test(f.cover||'')?f.cover:'')}if(cv0&&!/^data:/.test(cv0))nd.cover=cv0}{const bo=up.bio!==undefined?up.bio:(f.bio||'');if(bo)nd.bio=bo}{const cn0=up.cn!==undefined?up.cn:(f.cn||'');if(cn0)nd.cn=cn0}if(f.ver)nd.ver=true;
      b.set(doc(db,'creators',nu),nd);await b.commit();LSs('akCrS',{u:nu})}
     try{localStorage.removeItem('akCrD_'+u0);localStorage.removeItem('akCrD_'+nu)}catch{}try{const pp=JSON.parse(localStorage.akProf||'null')||{};pp.u=nu;pp.cr=1;pp.pic=(up.pic!==undefined?up.pic:(f.pic||''));localStorage.akProf=JSON.stringify(pp);localStorage.akUn=nu;pfHdr()}catch{}if(d.op||d.p)crKeys(d.p||d.op,salt,i1);return''}catch{return T('সেভ হয়নি। Firestore Rules আপডেট করা আছে কি না দেখুন।','Could not save. Check that the Firestore rules are updated.')}},
    done:()=>'<p class="cr-note">'+T('প্রোফাইল আপডেট হয়েছে।','Your profile is updated.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('প্রোফাইলে যান','Open profile')+'</button>'})};
