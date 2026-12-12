@@ -7239,6 +7239,9 @@ html body .vc .mt2 .v3{order:9!important}
 html body .v3m button,html body .v3m button span{font-weight:600!important;font-size:15px!important;font-family:inherit!important}
 html body .cpv-cv,html body #cpf .cpv-cv{width:100%!important;max-width:760px;height:auto!important;aspect-ratio:3/1;margin-inline:auto;background-size:cover!important;background-position:center!important}
 html body .cs-p{background:none!important;color:#111!important;display:grid;place-items:center}html body .cs-p>svg{display:block!important;width:32px!important;height:32px!important}html body .cs-p::before,html body .cs-p::after{display:none!important}
+html body .vc .mt2 .v3{display:inline-flex!important;align-items:center;align-self:center;height:20px;padding:0 3px!important}
+html body .vc .mt2 .v3 svg{width:17px!important;height:17px!important}
+html body .clp-cmb,html body .clp-cmb *{filter:none!important;text-shadow:none!important;box-shadow:none!important}
 </style><script id=ak-n12j>(function(){
 const G='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF5A43"/><path fill="#FFC2B5" d="M4 6.5c3-1 6 0 6.5 2S9 11 7 11.5 4 14 2.3 13C2 10.5 2.8 8.3 4 6.5zM13 13c2-1 5-1 6 .5s-1 2.500-2 4-1 3.500-3 3-1-2-2-3.500-.8-3 1-4z"/></svg>';
 const FI='<svg viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="2" width="16" height="20" rx="6" fill="#FF5A43"/><path d="M10 8.500v7l6-3.500z" fill="#FFD84D" stroke="#FFD84D" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -7250,7 +7253,7 @@ const CC='BD IN PK NP LK GB US CA AU AE SA QA KW OM MY SG ID TH JP KR CN PH VN T
 function run(){
  document.querySelectorAll('.cpv-cnr>svg,.cpv-cnr>:first-child:not([data-g]):not(span:last-child)').forEach(e=>{e.outerHTML=G.replace('<svg','<svg data-g')});
  document.querySelectorAll('.cpf-hi:not([data-g]),.cpf-tabs [data-t=f] svg:not([data-g])').forEach(e=>{if(e.matches('svg'))e.outerHTML=FI.replace('<svg','<svg data-g');else{e.dataset.g=1;e.innerHTML=FI}});
- document.querySelectorAll('.vc .mt2:not([data-3])').forEach(m=>{m.dataset[3]=1;(m.querySelector('[data-vcm]')||m.lastElementChild).insertAdjacentHTML('afterend','<span class=v3 role=button tabindex=0 aria-label="More">⋮</span>')});
+ document.querySelectorAll('.vc .mt2:not([data-3])').forEach(m=>{m.dataset[3]=1;(m.querySelector('[data-vcm]')||m.lastElementChild).insertAdjacentHTML('afterend','<span class=v3 role=button tabindex=0 aria-label="More"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4.5" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="19.5" r="2.4"/></svg></span>')});
  document.querySelectorAll('.cpv-cnr').forEach(c=>{const j=c.parentNode.querySelector('.cpv-jn');if(!j)return;const g=getComputedStyle(j);for(const k of ['padding-left','margin-left'])c.style.setProperty(k,g.getPropertyValue(k),'important')});
  const p=document.querySelector('#app .pfp .pfs-id');
  if(p&&N&&!p.querySelector('.akcn')&&localStorage.akProf){
@@ -7262,14 +7265,14 @@ function run(){
   p.appendChild(d)}
 }
 let t;new MutationObserver(()=>{if(!t)t=requestAnimationFrame(()=>{t=0;run()})}).observe(R,{childList:true,subtree:true});run();
-let M;const shut=()=>{if(M){M.remove();M=null}};
+let M,busy=0;const shut=()=>{if(M){M.remove();M=null}};
 addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('.v3');
- if(!b){if(M&&!M.contains(e.target))shut();return}
+ if(!b){if(M&&!busy&&!M.contains(e.target))shut();return}
  e.preventDefault();e.stopImmediatePropagation();shut();const T=window.akT||((bn,en)=>en);
  const m=b.parentNode,sv=m.querySelector('.vbm'),bg=m.querySelector('[data-vsc]'),r=b.getBoundingClientRect();
  M=document.createElement('div');M.className='v3m';
- [[sv,sv&&sv.classList.contains('on')?T('সেভ হয়েছে','Saved'):T('সেভ করুন','Save')],[bg,T('বার্গার পাঠান','Send a burger')]].forEach(([el,l])=>{if(!el)return;const x=document.createElement('button');x.type='button';x.innerHTML=el.innerHTML+'<span>'+l+'</span>';x.onclick=ev=>{ev.stopPropagation();shut();el.click()};M.appendChild(x)});
+ [[sv,sv&&sv.classList.contains('on')?T('সেভ হয়েছে','Saved'):T('সেভ করুন','Save')],[bg,T('বার্গার পাঠান','Send a burger')]].forEach(([el,l])=>{if(!el)return;const x=document.createElement('button');x.type='button';x.innerHTML=el.innerHTML+'<span>'+l+'</span>';x.onclick=ev=>{ev.stopPropagation();if(busy)return;if(el!==sv){shut();el.click();return}const was=sv.classList.contains('on');busy=1;el.click();busy=0;x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg><span>'+(was?T('সরানো হয়েছে','Removed'):T('সেভ হয়েছে','Saved'))+'</span>';const mine=M;setTimeout(()=>{if(M===mine)shut()},900)};M.appendChild(x)});
  document.body.appendChild(M);
  M.style.left=Math.max(8,r.right-210)+'px';M.style.top=Math.min(r.bottom+4,innerHeight-M.offsetHeight-8)+'px';
 },true);
