@@ -4320,7 +4320,7 @@ async function superLove(o,mode){
  const mk=async(tagBody,qtyOrAmt,cur,method)=>{
   try{if(Date.now()-(+localStorage.akSlT||0)<5e3)return T('একটু পরে আবার চেষ্টা করুন।','Please wait a moment and try again.')}catch{}
   const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='SL'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>al[x%32]).join('');
-  try{await setDoc(doc(db,'subapps',r),{name:d.name.slice(0,60),email:d.email.toLowerCase().slice(0,120),phone:d.wa.slice(0,30),whatsapp:d.wa.slice(0,30),cur,amount:Math.round(qtyOrAmt*100)/100,method:String(method).slice(0,20),trx:('['+tagBody+'] '+String(d.trx||'').trim()).slice(0,100),ref:r,status:'pending',t:Date.now(),days:0});
+  try{await setDoc(doc(db,'subapps',r),{name:d.name.slice(0,60),email:d.email.toLowerCase().slice(0,120),phone:d.wa.slice(0,30),whatsapp:d.wa.slice(0,30),cur,amount:Math.round(qtyOrAmt*100)/100,method:String(method).slice(0,20),trx:('['+tagBody+'] '+String(d.trx||'').trim()).slice(0,100),ref:r,status:'pending',t:Date.now(),days:0,...(cur==='BURGER'&&BGC.k?{wk:BGC.k}:{})});
    d.ref=r;akCtSave({email:d.email,wa:d.wa,...(akPfName()?{}:{name:d.name})});try{localStorage.akSlT=Date.now()}catch{}return''}
   catch(er){return er&&er.code==='permission-denied'?T('সার্ভারের অনুমতি নেই।','Permission denied.'):T('সংযোগে সমস্যা, আবার চেষ্টা করুন','Connection problem, please try again')}};
  crView({d,host,onx:()=>host.remove(),name:T('বার্গার পাঠান','Send a burger'),dt:'',last:T('নিশ্চিত করুন','Confirm'),
@@ -4801,23 +4801,33 @@ const vsN=n=>VSET.has(String(n||'').toLowerCase());
 const ownerL=x=>{const a=[[x&&x.owner,x&&x.owv],[x&&x.owner2,x&&x.owv2]].map(([n,v])=>{n=String(n||'').trim().replace(/^@+/,'');return[n,!!v||vsN(n)]}).filter(q=>q[0]);return a.length?a:[['akano',false]]};
 const owner=x=>ownerL(x).map(q=>'@'+q[0]).join(' & ');
 /* ===== AKANO Keep: শুধু এই ডিভাইসে (localStorage), সার্ভারে কিছু যায় না ===== */
-{const KG=()=>{try{const a=JSON.parse(localStorage.akKeep||'[]');return Array.isArray(a)?a.filter(n=>!isMe(n)):[]}catch{return[]}},
+{const KG=()=>{try{const u=me();if(u){const m=JSON.parse(localStorage.akKeepC||'null');if(m&&m.u===u&&Array.isArray(m.a))return m.a.filter(n=>!isMe(n))}const a=JSON.parse(localStorage.akKeep||'[]');return Array.isArray(a)?a.filter(n=>!isMe(n)):[]}catch{return[]}},
 low=n=>String(n||'').trim().replace(/^@+/,'').toLowerCase(),has=n=>KG().includes(low(n)),
 me=()=>{try{return low((JSON.parse(localStorage.akCrS||'null')||{}).u)}catch{return''}},isMe=n=>{const m=me();return !!m&&low(n)===m},
 CRM=new Map(),crOk=n=>{n=low(n);const c=CRM.get(n);if(c&&(c.v||Date.now()-c.t<3e5))return c.v;
  if(!c&&window.crDoc){CRM.set(n,{v:undefined,t:Date.now()});window.crDoc(n).then(d=>{CRM.set(n,{v:!!(d&&!d.moved),t:Date.now()});later()},()=>{CRM.delete(n)})}
  else if(c&&c.v===false&&window.crDoc){CRM.set(n,{v:undefined,t:Date.now()});window.crDoc(n).then(d=>{CRM.set(n,{v:!!(d&&!d.moved),t:Date.now()});later()},()=>{})}
  return c?c.v:undefined},
-mine=x=>ownerL(x).some(q=>has(q[0])&&crOk(q[0])!==false),lab=n=>has(n)?T('কেপ্ট','Kept'):T('কিপ','Keep'),
-TAB={h:0,v:0,c:0};let lastRt='';
+mine=x=>ownerL(x).some(q=>has(q[0])&&crOk(q[0])===true),lab=n=>has(n)?T('কেপ্ট','Kept'):T('কিপ','Keep'),
+TAB={h:0,v:0,c:0};let lastRt='',ksU='',ksT=0;
+/* ক্রিয়েটর লগইন থাকলে কিপ তালিকা Firestore (userData/c_username)-এ, যেকোনো ডিভাইসে লগইন করলেই পাবেন; রিডারের তালিকা শুধু লোকাল */
+const ksPush=a=>{clearTimeout(ksT);ksT=setTimeout(async()=>{try{const k=await bgKey();if(k.indexOf('c_')!==0)return;await setDoc(doc(db,'userData',k),{keep:a,t:serverTimestamp()},{merge:true})}catch{}},600)},
+ksSet=a=>{const u=me();if(u){try{localStorage.akKeepC=JSON.stringify({u,a})}catch{return false}ksPush(a);return true}try{localStorage.akKeep=JSON.stringify(a)}catch{return false}return true},
+ksLoad=async()=>{const u=me();if(!u){ksU='';return}if(ksU===u)return;ksU=u;
+ try{const k=await bgKey();if(k!=='c_'+u){ksU='';return}const r=await getDoc(doc(db,'userData',k));let un;
+  if(r.exists()&&Array.isArray(r.data().keep))un=r.data().keep.map(low);
+  else{let loc=[],rd=[];try{const m=JSON.parse(localStorage.akKeepC||'null');if(m&&m.u===u&&Array.isArray(m.a))loc=m.a}catch{}try{rd=JSON.parse(localStorage.akKeep||'[]').map(low)}catch{}un=[...loc,...rd];ksPush([...new Set(un)].filter(n=>n&&!isMe(n)))}
+  un=[...new Set(un)].filter(n=>n&&!isMe(n)).slice(0,200);localStorage.akKeepC=JSON.stringify({u,a:un});later()}catch{ksU=''}};
 window.akSelf=isMe;
 let FL=null,asked=0,card=null,t=0;
 const flicks=()=>{if(!asked){asked=1;Promise.resolve().then(flkLoad).then(l=>{FL=Array.isArray(l)?l:[];later()}).catch(()=>{asked=0})}};
 const mk=(n,cls,who)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.dataset.akk=low(n);if(who)b.dataset.who=1;paintB(b);return b};
 const paintB=b=>{const n=b.dataset.akk,s=lab(n)+(b.dataset.who?' @'+n:'');if(b.textContent!==s)b.textContent=s;b.classList.toggle('on',has(n));b.setAttribute('aria-pressed',has(n))};
 const addTo=(box,x,cls)=>{const o=ownerL(x).map(q=>q[0]).filter(n=>low(n)!=='akano'&&!isMe(n));let ok=1;const g=o.filter(n=>{const s=crOk(n);if(s===undefined)ok=0;return s===true});g.forEach(n=>box.appendChild(mk(n,cls,g.length>1)));return ok};
-const cands=kind=>{const s=new Map(),add=x=>ownerL(x).forEach(q=>{const k=low(q[0]);if(k&&k!=='akano'&&!isMe(k)&&!has(k)&&!s.has(k)&&crOk(k)===true)s.set(k,q[0])});
- if(kind!=='c'){vds.forEach(add);(FL||[]).forEach(add)}if(kind!=='v')Object.values(comics||{}).forEach(add);return[...s].slice(0,8)},
+const cands=kind=>{const s=new Map(),vw=(x,k)=>k==='v'?(+vv[x.id]||0):k==='c'?(+x.views||0):(+x.views||+x.v||0),
+ add=(x,k)=>ownerL(x).forEach(q=>{const n=low(q[0]);if(!n||n==='akano'||isMe(n)||has(n)||crOk(n)!==true)return;const o=s.get(n)||{nm:q[0],w:0};o.w+=vw(x,k);s.set(n,o)});
+ if(kind!=='c'){vds.forEach(x=>add(x,'v'));(FL||[]).forEach(x=>add(x,'f'))}if(kind!=='v')Object.values(comics||{}).forEach(x=>add(x,'c'));
+ return[...s].sort((a,b)=>b[1].w-a[1].w||a[0].localeCompare(b[0])).slice(0,8).map(([k,o])=>[k,o.nm])},
 setPic=(el,u)=>{if(u){el.style.backgroundImage='url("'+String(u).replace(/["\\]/g,'')+'")';el.classList.remove('crs-d');el.innerHTML=''}},
 fillPics=box=>box.querySelectorAll('[data-cpo]').forEach(b=>{const n=b.dataset.cpo,a=b.querySelector('.crs-a');let c=null;try{c=JSON.parse(localStorage['akCrD_'+n]||'null')}catch{}
  if(c&&c.d&&c.d.pic)setPic(a,c.d.pic);else if(window.crDoc)window.crDoc(n).then(x=>{if(x&&x.pic)setPic(a,x.pic)}).catch(()=>{})});
@@ -4830,52 +4840,59 @@ function run(){
  const fs=document.querySelector('[data-fsv]');
  if(fs&&!fs.parentNode.querySelector('[data-akk]')){flicks();const x=FL&&FL.find(y=>y.id===fs.dataset.fsv);if(x)addTo(fs.parentNode,x,'akk-i')}
  const rt=typeof currentRoute==='string'?currentRoute:'home';let h=null,kind='';
+ if(!me())ksU='';else ksLoad();
  if(rt!==lastRt){lastRt=rt;TAB.h=TAB.v=TAB.c=0}
  if(rt==='home'){h=document.querySelector('#app .hf #sv');kind='h'}
  else if(rt==='videos'){h=document.querySelector('#app>.sec:not(.hf):not(.skw)');kind='v'}
  else if(rt==='comics'||rt==='free'){h=document.querySelector('#app>.sec:not(.hf):not(.skw)');kind='c'}
  if(h&&kind!=='h'&&!h.querySelector('#q'))h=null;
- document.querySelectorAll('.akks').forEach(x=>{if(!h||!h.contains(x))x.remove()});
+ document.querySelectorAll('.akks,.akks-s').forEach(x=>{if(!h||!h.contains(x))x.remove()});
  if(!h)return;
  const bar=kind==='h'?h.querySelector('.hft'):kind==='v'?h.querySelector('#chp'):h.querySelector('#src');
  if(!bar)return;
- /* কেপ্ট একটি ক্যাটাগরি ট্যাব */
- let kb=bar.querySelector('[data-akt]');
- if(!kb){kb=document.createElement('button');kb.type='button';kb.dataset.akt=kind;const gn=bar.querySelector('[data-gn]');gn?bar.insertBefore(kb,gn):bar.appendChild(kb)}
- const kl=T('কেপ্ট','Kept');if(kb.textContent!==kl)kb.textContent=kl;
- const on=!!TAB[kind];kb.classList.toggle('on',on);
- let d=h.querySelector('.akks');
- if(!on){
-  h.querySelectorAll(':scope>[data-akh]').forEach(x=>{x.style.display='';delete x.dataset.akh});
-  if(d)d.remove();return}
- [...bar.children].forEach(x=>{if(x!==kb&&!x.dataset.gn)x.classList.remove('on')});
- const keep=kind==='h'?'.hft':kind==='v'?'h1,.sb,#chp':'h1,.sb,#src';
- [...h.children].forEach(x=>{if(!x.matches(keep)&&!x.classList.contains('akks')){x.style.display='none';x.dataset.akh=1}});
  flicks();
  const V=kind==='c'?[]:vds.filter(mine),C=kind==='v'?[]:Object.values(comics||{}).filter(mine),F=kind==='c'?[]:(FL||[]).filter(mine);
- const cd=KG().length<3?cands(kind):[];
- const key=[language,kind,KG().join(','),...cd.map(x=>x[0]),'|',...V.map(x=>x.id),'|',...C.map(x=>x.id),'|',...F.map(x=>x.id)].join();
+ const hk=V.length+C.length+F.length>0;
+ let kb=bar.querySelector('[data-akt]'),d=h.querySelector('.akks'),sp=h.querySelector('.akks-s');
+ /* কেপ্ট ট্যাব: শুধু তখনই, যখন কেপ্ট ক্রিয়েটরদের কনটেন্ট আছে */
+ if(!hk){TAB[kind]=0;if(kb){kb.remove();kb=null}}
+ else{if(!kb){kb=document.createElement('button');kb.type='button';kb.dataset.akt=kind;const gn=bar.querySelector('[data-gn]');gn?bar.insertBefore(kb,gn):bar.appendChild(kb)}
+  const kl=T('কেপ্ট','Kept');if(kb.textContent!==kl)kb.textContent=kl}
+ const on=hk&&!!TAB[kind];
+ if(kb)kb.classList.toggle('on',on);
+ if(!on){
+  h.classList.remove('akon-h','akon-v','akon-c');
+  if(d)d.remove();
+  /* ৩ জনের কম কিপ থাকলে: pfp + @username (ট্যাপে ক্রিয়েটর প্রোফাইল) + কিপ বাটন */
+  const cd=KG().length<3?cands(kind):[];
+  if(!cd.length){if(sp)sp.remove();return}
+  const k2=[language,kind,...cd.map(x=>x[0])].join();
+  if(!sp||sp.dataset.k!==k2){if(!sp){sp=document.createElement('div');sp.className='akks-s';bar.after(sp)}sp.dataset.k=k2;
+   sp.innerHTML='<h2>'+T('ক্রিয়েটর কিপ করুন','Keep creators')+'</h2><div class=akk-l>'+cd.map(([n,nm])=>'<div class=akk-r><button type=button class=akk-p data-cpo="'+esc(n)+'"><span class="crs-a crs-d">'+(typeof redAv==='function'?redAv(40):'')+'</span><b>@'+esc(nm)+'</b></button><i data-akph="'+esc(n)+'"></i></div>').join('')+'</div>';
+   sp.querySelectorAll('[data-akph]').forEach(i=>i.replaceWith(mk(i.dataset.akph,'akk-b')));fillPics(sp)}
+  return}
+ if(sp)sp.remove();
+ [...bar.children].forEach(x=>{if(x!==kb&&!x.dataset.gn)x.classList.remove('on')});
+ h.classList.add('akon-'+kind);
+ const key=[language,kind,KG().join(','),...V.map(x=>x.id),'|',...C.map(x=>x.id),'|',...F.map(x=>x.id)].join();
  if(!d){d=document.createElement('div');d.className='akks';bar.after(d)}
  if(d.dataset.k!==key){d.dataset.k=key;
-  const strip=cd.length?'<div class=akks-s><h2>'+T('ক্রিয়েটর কিপ করুন','Keep creators')+'</h2><div class=akk-l>'+cd.map(([n,nm])=>'<div class=akk-r><button type=button class=akk-p data-cpo="'+esc(n)+'"><span class="crs-a crs-d">'+(typeof redAv==='function'?redAv(40):'')+'</span><b>@'+esc(nm)+'</b></button><i data-akph="'+esc(n)+'"></i></div>').join('')+'</div></div>':'';
-  const has3=V.length+C.length+F.length;
-  try{d.innerHTML=strip+(V.length?'<div class=akks-v>'+V.slice(0,12).map(vCard).join('')+'</div>':'')+(C.length?'<div class="rail comic-list">'+C.slice(0,24).map(x=>cardH(x,!!x.free)).join('')+'</div>':'')+(F.length?'<div class=akks-f>'+F.slice(0,12).map(x=>flkCard(x,0)).join('')+'</div>':'')+(has3?'':'<p class=akks-e>'+(KG().length?T('কেপ্ট ক্রিয়েটরদের এখনো কোনো কনটেন্ট নেই','Nothing from your kept creators yet'):T('ক্রিয়েটর কিপ করলে তাদের কনটেন্ট এখানে দেখা যাবে','Keep creators and their content will show up here'))+'</p>')}catch(e){console.warn(e)}
-  d.querySelectorAll('[data-akph]').forEach(i=>i.replaceWith(mk(i.dataset.akph,'akk-b')));fillPics(d);
+  try{d.innerHTML=((V.length?'<div class=akks-v>'+V.slice(0,12).map(vCard).join('')+'</div>':'')+(C.length?'<div class="rail comic-list">'+C.slice(0,24).map(x=>cardH(x,!!x.free)).join('')+'</div>':'')+(F.length?'<div class=akks-f>'+F.slice(0,12).map(x=>flkCard(x,0)).join('')+'</div>':'')).replace(/loading=("?)lazy\1/g,'loading=eager')}catch(e){console.warn(e)}
   try{cmPaint()}catch{}}
 }
-const later=()=>{if(!t)t=setTimeout(()=>{t=0;run()},60)};
+const later=()=>{if(TAB.h||TAB.v||TAB.c){if(t){clearTimeout(t);t=0}run();return}if(!t)t=setTimeout(()=>{t=0;run()},60)};
 addEventListener('pointerdown',e=>{const v=e.target.closest&&e.target.closest('.v3');if(v){const c=v.closest('[data-vid]');card=c&&c.dataset.vid}},true);
 addEventListener('click',e=>{if(!e.target.closest)return;
  const tb=e.target.closest('[data-akt]');if(tb){e.preventDefault();e.stopImmediatePropagation();TAB[tb.dataset.akt]=1;run();return}
- const ob=e.target.closest('.hft button,#chp button,#src button');if(ob&&(TAB.h||TAB.v||TAB.c)){TAB.h=TAB.v=TAB.c=0;later()}
+ const ob=e.target.closest('.hft button,#chp button,#src button');if(ob&&(TAB.h||TAB.v||TAB.c)){TAB.h=TAB.v=TAB.c=0;run()}
  const f=e.target.closest('.akks [data-fk]');if(f){e.preventDefault();e.stopImmediatePropagation();openFlicks(f.dataset.fk);return}
  const b=e.target.closest('[data-akk]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
  if(isMe(b.dataset.akk)){b.remove();return}
  const n=b.dataset.akk,a=KG(),i=a.indexOf(n);i<0?a.push(n):a.splice(i,1);
- try{localStorage.akKeep=JSON.stringify(a)}catch{return}
+ if(!ksSet(a))return;
  document.querySelectorAll('[data-akk]').forEach(paintB);run();
 },true);
-addEventListener('storage',e=>{if(e.key==='akKeep')later()});
+addEventListener('storage',e=>{if(e.key==='akKeep'||e.key==='akKeepC')later()});
 setTimeout(()=>{new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});later()},0)}
 const vtk=()=>'<svg class=vtk viewBox="0 0 24 24" role=img aria-label="Verified"><path d="M23.05 12.00 L22.97 12.57 L22.74 13.13 L22.39 13.65 L21.98 14.12 L21.56 14.56 L21.19 14.98 L20.89 15.41 L20.70 15.88 L20.61 16.38 L20.57 16.95 L20.56 17.56 L20.51 18.18 L20.39 18.80 L20.16 19.35 L19.82 19.82 L19.35 20.16 L18.80 20.39 L18.18 20.51 L17.56 20.56 L16.95 20.57 L16.38 20.61 L15.88 20.70 L15.41 20.89 L14.98 21.19 L14.56 21.56 L14.12 21.98 L13.65 22.39 L13.13 22.74 L12.57 22.97 L12.00 23.05 L11.43 22.97 L10.87 22.74 L10.35 22.39 L9.88 21.98 L9.44 21.56 L9.02 21.19 L8.59 20.89 L8.12 20.70 L7.62 20.61 L7.05 20.57 L6.44 20.56 L5.82 20.51 L5.20 20.39 L4.65 20.16 L4.18 19.82 L3.84 19.35 L3.61 18.80 L3.49 18.18 L3.44 17.56 L3.43 16.95 L3.39 16.38 L3.30 15.88 L3.11 15.41 L2.81 14.98 L2.44 14.56 L2.02 14.12 L1.61 13.65 L1.26 13.13 L1.03 12.57 L0.95 12.00 L1.03 11.43 L1.26 10.87 L1.61 10.35 L2.02 9.88 L2.44 9.44 L2.81 9.02 L3.11 8.59 L3.30 8.12 L3.39 7.62 L3.43 7.05 L3.44 6.44 L3.49 5.82 L3.61 5.20 L3.84 4.65 L4.18 4.18 L4.65 3.84 L5.20 3.61 L5.82 3.49 L6.44 3.44 L7.05 3.43 L7.62 3.39 L8.12 3.30 L8.59 3.11 L9.02 2.81 L9.44 2.44 L9.88 2.02 L10.35 1.61 L10.87 1.26 L11.43 1.03 L12.00 0.95 L12.57 1.03 L13.13 1.26 L13.65 1.61 L14.12 2.02 L14.56 2.44 L14.98 2.81 L15.41 3.11 L15.88 3.30 L16.38 3.39 L16.95 3.43 L17.56 3.44 L18.18 3.49 L18.80 3.61 L19.35 3.84 L19.82 4.18 L20.16 4.65 L20.39 5.20 L20.51 5.82 L20.56 6.44 L20.57 7.05 L20.61 7.62 L20.70 8.12 L20.89 8.59 L21.19 9.02 L21.56 9.44 L21.98 9.88 L22.39 10.35 L22.74 10.87 L22.97 11.43Z" fill="#5BC83F"/><path d="M7.6 12.4l3 3 5.8-6.4" fill="none" stroke="#17330f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ownerH=x=>{const a=ownerL(x),f=a[0],nm=q=>'<span class=own'+(a.length===1?' data-cpo='+esc(String(q[0]).toLowerCase()):'')+'>'+esc('@'+q[0])+'</span>'+(q[1]?vtk():'');return a.length>1?`<span class=ow2 role=button tabindex=0 data-ow2="${esc(JSON.stringify(a))}">${nm(f)}<em>+${a.length-1}</em></span>`:nm(f)};
@@ -5142,7 +5159,7 @@ const crSessU=()=>{try{return(JSON.parse(localStorage.akCrS||'null')||{}).u||''}
 html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28s ease-out}
 @keyframes crmid{from{opacity:.4;transform:translateY(40px)}to{opacity:1;transform:none}}
 `;document.head.appendChild(st);
- const LSg=k=>{try{return JSON.parse(localStorage[k]||'null')}catch{return null}},LSs=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage[k]=JSON.stringify(v);if(k==='akCrS'&&v&&v.u){let p=null;try{p=JSON.parse(localStorage.akProf||'null')}catch{}p=(p&&typeof p==='object')?p:{};p.u=v.u;p.cr=1;localStorage.akProf=JSON.stringify(p);localStorage.akUn=v.u}else if(k==='akCrS'&&!v){let p=null;try{p=JSON.parse(localStorage.akProf||'null')}catch{}if(p&&typeof p==='object'){delete p.cr;delete p.pic;localStorage.akProf=JSON.stringify(p)}try{localStorage.removeItem('akCrK')}catch{}setTimeout(()=>{try{pfHdr()}catch{}},0)}}catch{}};
+ const LSg=k=>{try{return JSON.parse(localStorage[k]||'null')}catch{return null}},LSs=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage[k]=JSON.stringify(v);if(k==='akCrS'&&v&&v.u){let p=null;try{p=JSON.parse(localStorage.akProf||'null')}catch{}p=(p&&typeof p==='object')?p:{};if(!p.cr&&p.u&&p.u!==v.u)p.ru=p.u;p.u=v.u;p.cr=1;localStorage.akProf=JSON.stringify(p);localStorage.akUn=v.u}else if(k==='akCrS'&&!v){let p=null;try{p=JSON.parse(localStorage.akProf||'null')}catch{}if(p&&typeof p==='object'){delete p.cr;delete p.pic;if(p.ru){p.u=p.ru;try{localStorage.akUn=p.ru}catch{}}else{delete p.u;try{localStorage.removeItem('akUn')}catch{}}delete p.ru;localStorage.akProf=JSON.stringify(p)}try{localStorage.removeItem('akCrK')}catch{}setTimeout(()=>{try{pfHdr()}catch{}},0)}}catch{}};
  const U_RE=/^[a-z0-9_.]{3,20}$/,E_RE=/^\S+@\S+\.\S+$/,W_RE=/^https:\/\/\S+$/i;
  let host=null;
  const close=()=>{if(host){host.remove();host=null;document.documentElement.classList.remove('clp-on')}};
@@ -6883,11 +6900,11 @@ const PF_RE=/^[a-z0-9_.]{3,20}$/;
 const PF_AUTO=/^reader_\d{4}$/;
 const pfGet=()=>{let p=LS.get('akProf',null);if(!p||typeof p!=='object')p={};let ch=0;if(!PF_RE.test(p.u||'')||PF_AUTO.test(p.u)){let bk='';try{bk=localStorage.akUn||''}catch{}if(PF_RE.test(bk)&&!PF_AUTO.test(bk)){p.u=bk;ch=1}else return{u:'',a:AVL[p.a]?p.a:AVD[0],c:0,none:1}}if(!AVL[p.a]){p.a=AVD[Math.floor(Math.random()*AVD.length)];ch=1}if(!p.c){p.c=Date.now();ch=1}if(ch)LS.set('akProf',p);try{if(localStorage.akUn!==p.u)localStorage.akUn=p.u}catch{}return p};
 const pfHas=()=>{const p=LS.get('akProf',null);if(p&&typeof p==='object'&&PF_RE.test(p.u||'')&&!PF_AUTO.test(p.u))return true;try{const b=localStorage.akUn||'';return PF_RE.test(b)&&!PF_AUTO.test(b)}catch{return false}};
-function pfCreate(cb){const o=qFloat(`<h2>${T('প্রোফাইল বানান','Create your profile')}</h2><input class=qin id=pfIn maxlength=20 autocomplete=off autocapitalize=off spellcheck=false placeholder="${T('ইউজারনেম লিখুন','Enter a username')}" aria-label="${T('ইউজারনেম','Username')}"><p id=pfMsg style="margin:0 2px 10px;font-size:13px;color:#777">${T('৩–২০ অক্ষর: a–z, ০–৯ (0–9), _ এবং . — মন্তব্যেও এই নাম দেখাবে','3–20 characters: a–z, 0–9, _ and . — also shown on your comments')}</p><button type=button class=qbtn id=pfSv>${T('প্রোফাইল তৈরি করুন','Create profile')}</button>`);
+function pfCreate(cb){const o=qFloat(`<h2>${T('প্রোফাইল বানান','Create your profile')}</h2><input class=qin id=pfIn maxlength=20 autocomplete=off autocapitalize=off spellcheck=false placeholder="${T('ইউজারনেম লিখুন','Enter a username')}" aria-label="${T('ইউজারনেম','Username')}"><p id=pfMsg style="margin:0 2px 10px;font-size:13px;color:#777">${T('৩–২০ অক্ষর: a–z, ০–৯ (0–9), _ এবং . — মন্তব্যেও এই নাম দেখাবে','3–20 characters: a–z, 0–9, _ and . — also shown on your comments')}</p><button type=button class=qbtn id=pfSv>${T('প্রোফাইল তৈরি করুন','Create profile')}</button><button type=button class=qbtn id=pfCr style="background:#f1f1f3;color:#111;margin-top:8px">${T('ক্রিয়েটর প্রোফাইল (লগইন / আবেদন)','Creator profile (log in / apply)')}</button>`);
   const inp=o.querySelector('#pfIn'),msg=o.querySelector('#pfMsg');
   const save=()=>{const v=inp.value.trim().toLowerCase();if(!PF_RE.test(v)||PF_AUTO.test(v)){msg.textContent=PF_AUTO.test(v)?T('এই নামটি নেওয়া যাবে না, অন্য নাম দিন।','This name is not allowed. Try another.'):T('৩–২০ অক্ষর, শুধু a–z, ০–৯ (0–9), _ এবং .','3–20 characters, only a–z, 0–9, _ and .');msg.style.color='#c4161c';return}
    let q=LS.get('akProf',null);if(!q||typeof q!=='object')q={};q.u=v;if(!AVL[q.a])q.a=AVD[Math.floor(Math.random()*AVD.length)];q.c=Date.now();LS.set('akProf',q);try{localStorage.akUn=v}catch{}pfHdr();o.remove();aToast(T('প্রোফাইল তৈরি হয়েছে','Profile created'));if(cb)cb(q)};
-  o.querySelector('#pfSv').onclick=save;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();save()}};
+  o.querySelector('#pfCr').addEventListener('click',()=>setTimeout(()=>o.remove(),0));o.querySelector('#pfSv').onclick=save;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();save()}};
   inp.oninput=()=>{const c=inp.value.toLowerCase().replace(/[^a-z0-9_.]/g,'');if(c!==inp.value)inp.value=c;msg.style.color='#777'};setTimeout(()=>inp.focus(),50);return o}
 function pfHdr(){const b=document.getElementById('pfb');if(!b)return;b.innerHTML=pfHas()?pfAv(LS.get('akProf',{})):ctile('headset');const t=T('প্রোফাইল','Profile');b.setAttribute('aria-label',t);b.title=t}
 function pfRow(){const h=pfHas(),p=h?LS.get('akProf',{}):null;return `<button type=button class=pf-mini data-go=profile><span class=pf-mav>${h?pfAv(p):ctile('headset')}</span><span class=pf-mt><b>${h?'@'+p.u:T('প্রোফাইল বানান','Create your profile')}</b><small>${T('ছবি, নাম ও স্ট্রিক','Photo, name & streak')}</small></span>${ic('chev')}</button>`}
@@ -7336,9 +7353,11 @@ html body .cpv-ed.akk.on{background:#e6e8ec!important;color:#111!important}
 .v3m .akk-i::before{content:'';width:14px;height:18px;margin:0 4px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
 .akks{margin:8px 0 22px}.akks h2{font-size:20px;margin:8px 4px 12px}.akks-v{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.akks-f{display:flex;gap:12px;overflow-x:auto;margin-top:14px}.akks-f .flk-c{flex:0 0 140px}
 .akks{margin:10px 0 22px}.akks-e{margin:30px 6px;text-align:center;opacity:.6}.akks-s{margin:6px 0 18px}.akks-s h2{font-size:17px;margin:6px 4px 10px}.akk-l{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.akk-l::-webkit-scrollbar{display:none}
-.akk-r{flex:none;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 8px;border-radius:999px;background:rgba(127,127,127,.14);color:inherit}
+.akk-r{flex:none;display:flex;align-items:center;gap:10px;padding:2px 4px;border:0;border-radius:0;background:none;color:inherit}
+.akon-h>*:not(.hft):not(.akks),.akon-v>*:not(h1):not(.sb):not(#chp):not(.akks),.akon-c>*:not(h1):not(.sb):not(#src):not(.akks){display:none!important}
+.akks,.akks *{animation:none!important}
 .akk-p{display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;font:inherit;font-size:14px;padding:0;cursor:pointer}.akk-p .crs-a{width:34px;height:34px;flex:none}
-.akk-b{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;background:#111;color:#fff;cursor:pointer}.akk-b.on{background:#e6e8ec;color:#111}
+.akk-b{border:0;border-radius:8px;padding:7px 13px;font:inherit;font-size:13.5px;font-weight:700;background:#111;color:#fff;cursor:pointer}.akk-b.on{background:#e6e8ec;color:#111}
 </style><script id=ak-n12j>(function(){
 const G='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF5A43"/><path fill="#FFC2B5" d="M4 6.5c3-1 6 0 6.5 2S9 11 7 11.5 4 14 2.3 13C2 10.5 2.8 8.3 4 6.5zM13 13c2-1 5-1 6 .5s-1 2.500-2 4-1 3.500-3 3-1-2-2-3.500-.8-3 1-4z"/></svg>';
 const FI='<svg viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="2" width="16" height="20" rx="6" fill="#FF5A43"/><path d="M10 8.500v7l6-3.500z" fill="#FFD84D" stroke="#FFD84D" stroke-width="2" stroke-linejoin="round"/></svg>';
