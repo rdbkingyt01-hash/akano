@@ -3855,7 +3855,7 @@ function crSrch(hit,vl,fl){try{const ns=new Set([...VSET,...CRALL]),vf=new Set(V
  (vl||[]).forEach(x=>ownerL(x).forEach(ad));Object.values(comics||{}).forEach(x=>{try{crL(x).forEach(ad)}catch{}});(fl||[]).forEach(x=>{ad([x.owner,x.owv]);ad([x.owner2,x.owv2])});
  const ls=n=>{try{const c=JSON.parse(localStorage['akCrD_'+n]||'null');return(c&&c.d)||null}catch{return null}};
  const cr=[...ns].filter(n=>n&&n!=='akano'&&hit(n)&&!(ls(n)||{}).moved).slice(0,6);if(!cr.length)return'';
- return `<div class=sx><div><h2>${T('ক্রিয়েটর','Creators')}</h2></div></div><div class=crs-l>${cr.map(n=>{const pic=(ls(n)||{}).pic||'';return `<button type=button class=crs-r data-cpo="${esc(n)}"><span class="crs-a${pic?'':' crs-d'}"${pic?` style="background-image:url('${esc(pic)}')"`:''}>${pic?'':redAv(40)}</span><b>@${esc(n)}</b>${vf.has(n)?vtk():''}</button>`}).join('')}</div>`}catch{return''}}
+ return `<div class=sx><div><h2>${T('ক্রিয়েটর','Creators')}</h2></div></div><div class=crs-l>${cr.map(n=>{const pic=(ls(n)||{}).pic||'';return `<button type=button class=crs-r data-cpo="${esc(n)}"><span class="crs-a${pic?'':' crs-d'}"${pic?` style="background-image:url('${esc(pic)}')"`:''}>${pic?'':redAv(40)}</span><b>@${esc(n)}${vf.has(n)?vtk():''}</b></button>`}).join('')}</div>`}catch{return''}}
 const SPI={clock:'<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><circle cx=12 cy=12 r=9></circle><path d="M12 7v5l3 2"></path></svg>',nw:'<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M17 17L7 7M7 15V7h8"></path></svg>',bk:'<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>',sr:'<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round><circle cx=10.5 cy=10.5 r=6.5></circle><path d="M15.5 15.5L21 21"></path></svg>'};
 function spBuild(){if($('#sp'))return;const d=document.createElement('div');d.id='sp';d.hidden=true;
  d.innerHTML=`<div class=sp-top><button type=button id=spb aria-label="Back">${SPI.bk}</button><div class=sp-in>${SPI.sr}<input id=spq type=search enterkeyhint=search autocomplete=off autocapitalize=off spellcheck=false placeholder="${T('খুঁজুন...','Search...')}"><button type=button id=spx hidden aria-label="Clear">${ic('x')}</button><button type=button id=spm aria-label="Voice">${ic('mic')}</button></div></div><div id=spl></div>`;
@@ -4869,7 +4869,7 @@ html body .pfs .pfx-st+.pfx-st{border-left:1px solid #ececf1!important}
 `;document.head.appendChild(st);
   const x=document.createElement('style');x.textContent=`#vfcard{border:0!important;outline:0!important;box-shadow:none!important}.vtk path:first-of-type{fill:#F0392F!important}.qst,.dq-l>*{margin-bottom:22px!important}#cr select{width:100%;background:transparent;color:inherit;border:0;font:inherit}#cr select option{color:#000}`;document.head.appendChild(x);
   
-  let ut;document.addEventListener('input',e=>{const el=e.target;if(!el.matches||!el.matches('#cr input[data-k=u]'))return;clearTimeout(ut);el.setCustomValidity('');let m=el.parentNode.querySelector('.uw');if(m)m.remove();const u=el.value.trim().toLowerCase();if(u.length<3||!document.querySelector('#cr [data-k=name]'))return;ut=setTimeout(async()=>{try{if((await getDoc(doc(db,'creators',u))).exists()&&el.value.trim().toLowerCase()===u){m=document.createElement('small');m.className='uw';m.style.cssText='display:block;color:#F0392F';m.textContent=T('⚠️ এই ইউজারনেম নেওয়া হয়ে গেছে','⚠️ Username already taken');el.parentNode.appendChild(m)}}catch{}},900)});
+  
  let tm=0;
  const shut=()=>{clearTimeout(tm);const c=document.getElementById('vfcard');if(c)c.remove()};
  document.addEventListener('click',e=>{
@@ -4967,13 +4967,14 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
   finish:async d=>{try{const x=await getDoc(doc(db,'creatorApps',a.ref));if(!x.exists())return T('আবেদন পাওয়া যায়নি','Application not found.');const v=x.data();d.st=v.status;if(v.status==='pending')return T('এখনও যাচাই চলছে','Still under review.');LSs('akCrA',{ref:a.ref,status:v.status,email:v.email});return''}catch{return T('সংযোগে সমস্যা','Connection problem.')}},
   done:d=>'<p class="cr-note">'+(d.st==='approved'?T('অভিনন্দন, আবেদন অনুমোদিত!','Congratulations, you are approved!'):T('দুঃখিত, আবেদন অনুমোদিত হয়নি।','Sorry, your application was not approved.'))+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('এগিয়ে যান','Continue')+'</button>'})};
  const mk=a=>{const d={u:'',email:a.email||'',p:'',p2:''};
-  view({d,name:T('অ্যাকাউন্ট খুলুন','Create account'),
+  view({d,name:T('অ্যাকাউন্ট খুলুন','Create account'),file:async(inp,cr,d)=>{const f=inp.files&&inp.files[0];if(!f)return;try{d.pic=await crPic(f);const im=cr.querySelector('#crpv');if(im){im.style.backgroundImage="url('"+d.pic+"')";im.style.backgroundSize='cover';im.textContent=''}}catch{aToast(T('ছবিটি পড়া যায়নি','Could not read that image'))}},
   steps:[{t:T('অ্যাকাউন্ট','Account'),h:d=>'<h2 class="cr-h">'+T('ইউজারনেম বেছে নিন','Pick your username')+'</h2><p class="cr-p">'+T('এটিই আপনার কাজের নামে দেখাবে।','This is the name shown on your work.')+'</p>'+crIn('u',T('ইউজারনেম (a-z, 0-9, _ .)','Username (a-z, 0-9, _ .)'),d,'maxlength=20 autocomplete=username','creator')+crIn('email','Gmail',d,'type=email maxlength=120 autocomplete=email inputmode=email'),
    ok:d=>!U_RE.test(d.u.toLowerCase())?T('ইউজারনেম ৩–২০ অক্ষর: a-z, 0-9, _ .','Username: 3–20 chars, a-z 0-9 _ .'):!E_RE.test(d.email)?T('সঠিক Gmail দিন','Enter a valid Gmail.'):''},
+   {t:T('প্রোফাইল ছবি','Profile photo'),h:d=>'<h2 class="cr-h">'+T('প্রোফাইল ছবি বাছুন','Choose a profile photo')+'</h2><p class="cr-p">'+T('ঐচ্ছিক — পরে এডিট করে বদলানো যাবে।','Optional — you can change it later.')+'</p><label class="cr-f crp-up"><input type=file accept="image/*" data-file hidden><span class="crp-av" id="crpv" style="width:96px;height:96px;background-size:cover;'+(d.pic?"background-image:url('"+d.pic+"')":'')+'"></span><span class=cr-upt><b>'+T('ছবি বাছাই করুন','Choose photo')+'</b><small>'+T('ট্যাপ করুন','Tap to pick')+'</small></span></label>',ok:()=>''},
    {t:T('পাসওয়ার্ড','Password'),h:d=>'<h2 class="cr-h">'+T('পাসওয়ার্ড দিন','Set a password')+'</h2><p class="cr-p">'+T('পাসওয়ার্ড মনে রাখুন। ভুলে গেলে লগইন পেজ থেকে রিসেট চাইতে পারবেন।','Remember it. If you forget, request a reset from the log in page.')+'</p>'+crIn('p',T('পাসওয়ার্ড (৮+ অক্ষর)','Password (8+ chars)'),d,'type=password autocomplete=new-password','lockr')+crIn('p2',T('পাসওয়ার্ড আবার','Repeat password'),d,'type=password autocomplete=new-password','lockr'),
    ok:d=>d.p.length<8?T('পাসওয়ার্ড কমপক্ষে ৮ অক্ষর','Password needs 8+ characters.'):d.p!==d.p2?T('দুই পাসওয়ার্ড মেলেনি','Passwords do not match.'):''}],
   last:T('অ্যাকাউন্ট তৈরি করুন','Create account'),dt:T('তৈরি হয়েছে','Account ready'),
-  finish:async d=>{const u=d.u.toLowerCase();try{if((await getDoc(doc(db,'creators',u))).exists())return T('এই ইউজারনেম নেওয়া হয়ে গেছে','Username already taken.');const salt=crRnd(16);await setDoc(doc(db,'creators',u),{u,email:d.email.toLowerCase(),salt,hash:await crHash(d.p,salt),it:150000,ref:a.ref,t:Date.now(),i:1,kh:await crSha(await crK(d.p,salt,1))});LSs('akCrS',{u});LSs('akCrA',null);return''}catch{return T('তৈরি করা যায়নি','Could not create the account.')}},
+  finish:async d=>{const u=d.u.toLowerCase();try{if((await getDoc(doc(db,'creators',u))).exists())return T('এই ইউজারনেম নেওয়া হয়ে গেছে','Username already taken.');const salt=crRnd(16);await setDoc(doc(db,'creators',u),{u,salt,hash:await crHash(d.p,salt),it:150000,ref:a.ref,t:Date.now(),i:1,kh:await crSha(await crK(d.p,salt,1)),...(d.pic?{pic:d.pic}:{})});LSs('akCrS',{u});LSs('akCrA',null);return''}catch{return T('তৈরি করা যায়নি','Could not create the account.')}},
   done:d=>'<p class="cr-note">@'+esc(d.u.toLowerCase())+' '+T('আপনার ক্রিয়েটর অ্যাকাউন্ট তৈরি হয়েছে।','is now your creator account.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('প্রোফাইলে যান','Open profile')+'</button>'})};
  const login=()=>{const d={u:'',p:''};setTimeout(()=>{const c=document.getElementById('cr');if(c)c.classList.add('cr-lg')},0);
   view({d,mid:1,name:T('ক্রিয়েটর লগইন','Creator log in'),
@@ -5023,7 +5024,7 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
     if(nu===u0)await updateDoc(doc(db,'creators',u0),up);
     else{if((await getDoc(doc(db,'creators',nu))).exists())return T('এই ইউজারনেম নেওয়া হয়ে গেছে','Username already taken.');
      const b=writeBatch(db);b.update(doc(db,'creators',u0),{...up,moved:nu});
-     const nd={u:nu,email:f.email||'',salt,hash,it,ref:f.ref,t:f.t||Date.now(),i:i1,kh,prev:[u0,...(Array.isArray(f.prev)?f.prev:[])].filter(z=>z!==nu).slice(0,10)},pc=up.pic!==undefined?up.pic:(f.pic||'');if(pc)nd.pic=pc;{const cv0=up.cover!==undefined?up.cover:(f.cover||'');if(cv0)nd.cover=cv0}{const bo=up.bio!==undefined?up.bio:(f.bio||'');if(bo)nd.bio=bo}if(f.ver)nd.ver=true;
+     const nd={u:nu,salt,hash,it,ref:f.ref,t:f.t||Date.now(),i:i1,kh,prev:[u0,...(Array.isArray(f.prev)?f.prev:[])].filter(z=>z!==nu).slice(0,10)},pc=up.pic!==undefined?up.pic:(f.pic||'');if(pc)nd.pic=pc;{const cv0=up.cover!==undefined?up.cover:(f.cover||'');if(cv0)nd.cover=cv0}{const bo=up.bio!==undefined?up.bio:(f.bio||'');if(bo)nd.bio=bo}if(f.ver)nd.ver=true;
      b.set(doc(db,'creators',nu),nd);await b.commit();LSs('akCrS',{u:nu})}
     try{localStorage.removeItem('akCrD_'+u0);localStorage.removeItem('akCrD_'+nu)}catch{}try{const pp=JSON.parse(localStorage.akProf||'null')||{};pp.u=nu;pp.cr=1;pp.pic=(up.pic!==undefined?up.pic:(f.pic||''));localStorage.akProf=JSON.stringify(pp);localStorage.akUn=nu;pfHdr()}catch{}if(d.op||d.p)crKeys(d.p||d.op,salt,i1);return''}catch{return T('সেভ হয়নি। Firestore Rules আপডেট করা আছে কি না দেখুন।','Could not save. Check that the Firestore rules are updated.')}},
    done:()=>'<p class="cr-note">'+T('প্রোফাইল আপডেট হয়েছে।','Your profile is updated.')+'</p><button type="button" class="cr-go cr-wide" data-x>'+T('প্রোফাইলে যান','Open profile')+'</button>'})};
@@ -5221,7 +5222,7 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
   const me=ov;me.onclick=ev=>{if(ev.target.closest('[data-bk]'))shut()};
   let r;try{r=await window.cpStats(u)}catch{r=null}
   if(ov!==me)return;
-  if(!r){shut();aToast(T('এই ক্রিয়েটরের প্রোফাইল পাওয়া যায়নি','This creator has no public profile'));return}
+  let dcOk=false;try{const dc=await window.crDoc(u);dcOk=!!(dc&&!dc.moved)}catch{}if(ov!==me)return;if(!r||!dcOk){shut();aToast(T('এই ক্রিয়েটরের প্রোফাইল পাওয়া যায়নি','This creator has no public profile'));return}
   window.cpView(r,ov,false);
   ov.scrollTop=0;
  };
@@ -7065,6 +7066,7 @@ html body .cpf-g .cpf-i{display:block!important;background:none!important;paddin
 html body .cpf-i .card,html body .cpf-i .vc,html body .cpf-i .flk-c{width:100%;margin:0;flex:none}
 html body .cpf-i .vact{display:none!important}
 html body .clp-own[data-cpo]{pointer-events:auto;position:relative;z-index:3;cursor:pointer}
+html body .crs-r b{display:inline-flex!important;align-items:center;gap:6px;flex:0 1 auto!important}html body .crs-r .vtk{margin:0!important}
 </style>
 </body>
 </html>
