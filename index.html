@@ -4554,7 +4554,7 @@ async function home(){
    let ai=0;const arr=(hl[ht]||[]).slice().sort(ordCmp);let out='',pi=0;
    arr.forEach((x,i)=>{out+=vCard(x);if((i===1||(i>1&&(i-1)%3===0))&&pi<posts.length){out+=pCard(posts[pi],pi);pi++}if(adps.length&&(i===2||(i>2&&(i-2)%5===0))){out+=aCard(adps[ai%adps.length]);ai++}});if(adps.length&&!ai&&arr.length){out+=aCard(adps[0]);ai=1}
    for(let k=0;k<2&&pi<posts.length;k++){out+=pCard(posts[pi],pi);pi++}
-   sv.innerHTML=`<div class=hft><button type=button data-ht=f class="${ht==='f'?'on':''}">ফিচারড</button><button type=button data-ht=r class="${ht==='r'?'on':''}">প্রস্তাবিত</button>${hsOn?`<button type=button data-ht=s class="${ht==='s'?'on':''}">${T('সিরিজ','Series')}</button>`:''}</div>${(hmC[ht]&&hmC[ht].length)?`<div class="grid comic-list">${collapse(hmC[ht]).map(cardOf).join('')}</div>`:''}<div class=hfl>${out||((hmC[ht]&&hmC[ht].length)?'':'<p class="soon emp e-soon">শীঘ্রই আসছে</p>')}</div>${flkShelf('h')}`;flkFill();
+   sv.innerHTML=`<div class=hft><button type=button data-ht=f class="${ht==='f'?'on':''}">ফিচারড</button><button type=button data-ht=r class="${ht==='r'?'on':''}">প্রস্তাবিত</button>${hsOn?`<button type=button data-ht=s class="${ht==='s'?'on':''}">${T('সিরিজ','Series')}</button>`:''}</div>${(hmC[ht]&&hmC[ht].length)?`<div class="grid comic-list">${collapse(hmC[ht]).map(cardOf).join('')}</div>`:''}<div class=hfl>${out||((hmC[ht]&&hmC[ht].length)?'':'<p class="soon emp e-soon">শীঘ্রই আসছে</p>')}</div>${ht==='f'?flkShelf('h'):''}`;flkFill();
    sv.querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{ht=b.dataset.ht;drawFeed();if(hmC[ht]&&hmC[ht].length)reveal()})};
   cache('adposts',async()=>(await dat('site','adposts'))||{list:[]}).then(d=>{adps=((d&&d.list)||[]).filter(x=>x&&x.on!==false&&(x.cap||x.img));if(adps.length&&$('#sv'))drawFeed()}).catch(()=>{});
   await Promise.race([loadHm(),new Promise(r=>setTimeout(r,1500))]);if(thisRoute!==routeVersion)return;drawFeed();reveal()}
@@ -4800,7 +4800,7 @@ const CALI='<svg class="ct" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 
 const vsN=n=>VSET.has(String(n||'').toLowerCase());
 const ownerL=x=>{const a=[[x&&x.owner,x&&x.owv],[x&&x.owner2,x&&x.owv2]].map(([n,v])=>{n=String(n||'').trim().replace(/^@+/,'');return[n,!!v||vsN(n)]}).filter(q=>q[0]);return a.length?a:[['akano',false]]};
 const owner=x=>ownerL(x).map(q=>'@'+q[0]).join(' & ');
-/* ===== AKANO Keep: শুধু এই ডিভাইসে (localStorage), সার্ভারে কিছু যায় না ===== */
+/* ===== AKANO Keep: রিডারের তালিকা লোকাল, ক্রিয়েটর অ্যাকাউন্টের তালিকা Firestore (userData) ===== */
 {const KG=()=>{try{const u=me();if(u){const m=JSON.parse(localStorage.akKeepC||'null');if(m&&m.u===u&&Array.isArray(m.a))return m.a.filter(n=>!isMe(n))}const a=JSON.parse(localStorage.akKeep||'[]');return Array.isArray(a)?a.filter(n=>!isMe(n)):[]}catch{return[]}},
 low=n=>String(n||'').trim().replace(/^@+/,'').toLowerCase(),has=n=>KG().includes(low(n)),
 me=()=>{try{return low((JSON.parse(localStorage.akCrS||'null')||{}).u)}catch{return''}},isMe=n=>{const m=me();return !!m&&low(n)===m},
@@ -4808,19 +4808,19 @@ CRM=new Map(),crOk=n=>{n=low(n);const c=CRM.get(n);if(c&&(c.v||Date.now()-c.t<3e
  if(!c&&window.crDoc){CRM.set(n,{v:undefined,t:Date.now()});window.crDoc(n).then(d=>{CRM.set(n,{v:!!(d&&!d.moved),t:Date.now()});later()},()=>{CRM.delete(n)})}
  else if(c&&c.v===false&&window.crDoc){CRM.set(n,{v:undefined,t:Date.now()});window.crDoc(n).then(d=>{CRM.set(n,{v:!!(d&&!d.moved),t:Date.now()});later()},()=>{})}
  return c?c.v:undefined},
-mine=x=>ownerL(x).some(q=>has(q[0])&&crOk(q[0])===true),lab=n=>has(n)?T('কেপ্ট','Kept'):T('কিপ','Keep'),
-TAB={h:0,v:0,c:0};let lastRt='',ksU='',ksT=0;
+mine=x=>ownerL(x).some(q=>has(q[0])&&crOk(q[0])===true),lab=n=>has(n)?T('কেপ্ট','Kept'):T('কিপ','Keep');
+let ksU='',ksT=0,ksRetry=0;
 /* ক্রিয়েটর লগইন থাকলে কিপ তালিকা Firestore (userData/c_username)-এ, যেকোনো ডিভাইসে লগইন করলেই পাবেন; রিডারের তালিকা শুধু লোকাল */
 const ksPush=a=>{clearTimeout(ksT);ksT=setTimeout(async()=>{try{const k=await bgKey();if(k.indexOf('c_')!==0)return;await setDoc(doc(db,'userData',k),{keep:a,t:serverTimestamp()},{merge:true})}catch{}},600)},
 ksSet=a=>{const u=me();if(u){try{localStorage.akKeepC=JSON.stringify({u,a})}catch{return false}ksPush(a);return true}try{localStorage.akKeep=JSON.stringify(a)}catch{return false}return true},
-ksLoad=async()=>{const u=me();if(!u){ksU='';return}if(ksU===u)return;ksU=u;
- try{const k=await bgKey();if(k!=='c_'+u){ksU='';return}const r=await getDoc(doc(db,'userData',k));let un;
+ksLoad=async()=>{const u=me();if(!u){ksU='';return}if(ksU===u||Date.now()<ksRetry)return;ksU=u;
+ try{const k=await bgKey();if(k!=='c_'+u){ksU='';ksRetry=Date.now()+6e4;return}const r=await getDoc(doc(db,'userData',k));let un;
   if(r.exists()&&Array.isArray(r.data().keep))un=r.data().keep.map(low);
   else{let loc=[],rd=[];try{const m=JSON.parse(localStorage.akKeepC||'null');if(m&&m.u===u&&Array.isArray(m.a))loc=m.a}catch{}try{rd=JSON.parse(localStorage.akKeep||'[]').map(low)}catch{}un=[...loc,...rd];ksPush([...new Set(un)].filter(n=>n&&!isMe(n)))}
-  un=[...new Set(un)].filter(n=>n&&!isMe(n)).slice(0,200);localStorage.akKeepC=JSON.stringify({u,a:un});later()}catch{ksU=''}};
+  un=[...new Set(un)].filter(n=>n&&!isMe(n)).slice(0,200);localStorage.akKeepC=JSON.stringify({u,a:un});later()}catch{ksU='';ksRetry=Date.now()+6e4}};
 window.akSelf=isMe;
 let FL=null,asked=0,card=null,t=0;
-const flicks=()=>{if(!asked){asked=1;Promise.resolve().then(flkLoad).then(l=>{FL=Array.isArray(l)?l:[];later()}).catch(()=>{asked=0})}};
+const flicks=()=>{if(!asked){asked=1;Promise.resolve().then(flkLoad).then(l=>{FL=Array.isArray(l)?l:[];later()}).catch(()=>{setTimeout(()=>{asked=0},3e4)})}};
 const mk=(n,cls,who)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.dataset.akk=low(n);if(who)b.dataset.who=1;paintB(b);return b};
 const paintB=b=>{const n=b.dataset.akk,s=lab(n)+(b.dataset.who?' @'+n:'');if(b.textContent!==s)b.textContent=s;b.classList.toggle('on',has(n));b.setAttribute('aria-pressed',has(n))};
 const addTo=(box,x,cls)=>{const o=ownerL(x).map(q=>q[0]).filter(n=>low(n)!=='akano'&&!isMe(n));let ok=1;const g=o.filter(n=>{const s=crOk(n);if(s===undefined)ok=0;return s===true});g.forEach(n=>box.appendChild(mk(n,cls,g.length>1)));return ok};
@@ -4832,6 +4832,7 @@ setPic=(el,u)=>{if(u){el.style.backgroundImage='url("'+String(u).replace(/["\\]/
 fillPics=box=>box.querySelectorAll('[data-cpo]').forEach(b=>{const n=b.dataset.cpo,a=b.querySelector('.crs-a');let c=null;try{c=JSON.parse(localStorage['akCrD_'+n]||'null')}catch{}
  if(c&&c.d&&c.d.pic)setPic(a,c.d.pic);else if(window.crDoc)window.crDoc(n).then(x=>{if(x&&x.pic)setPic(a,x.pic)}).catch(()=>{})});
 function run(){
+ try{
  const pf=document.querySelector('#cpf');
  if(pf&&!pf.querySelector('#cpEd,[data-akk]')){const nm=pf.querySelector('.cpv-nm>span'),tx=pf.querySelector('.cpv-tx');
   if(nm&&tx&&!isMe(nm.textContent)){let bt=tx.querySelector('.cpv-bt');if(!bt){bt=document.createElement('div');bt.className='cpv-bt';tx.appendChild(bt)}bt.appendChild(mk(nm.textContent,'cpv-ed akk'))}}
@@ -4839,52 +4840,43 @@ function run(){
  if(m&&!m.dataset.k&&card){const x=vds.find(y=>y.id===card);if(!x)m.dataset.k=1;else{m.querySelectorAll('[data-akk]').forEach(b=>b.remove());const ok=addTo(m,x,'akk-i');if(ok)m.dataset.k=1;const o=m.getBoundingClientRect().bottom-innerHeight+8;if(o>0)m.style.top=(parseFloat(m.style.top)-o)+'px'}}
  const fs=document.querySelector('[data-fsv]');
  if(fs&&!fs.parentNode.querySelector('[data-akk]')){flicks();const x=FL&&FL.find(y=>y.id===fs.dataset.fsv);if(x)addTo(fs.parentNode,x,'akk-i')}
+ }catch(e){console.warn(e)}
+ try{ secs() }catch(e){console.warn(e)}
+}
+function secs(){
  const rt=typeof currentRoute==='string'?currentRoute:'home';let h=null,kind='';
  if(!me())ksU='';else ksLoad();
- if(rt!==lastRt){lastRt=rt;TAB.h=TAB.v=TAB.c=0}
  if(rt==='home'){h=document.querySelector('#app .hf #sv');kind='h'}
  else if(rt==='videos'){h=document.querySelector('#app>.sec:not(.hf):not(.skw)');kind='v'}
  else if(rt==='comics'||rt==='free'){h=document.querySelector('#app>.sec:not(.hf):not(.skw)');kind='c'}
  if(h&&kind!=='h'&&!h.querySelector('#q'))h=null;
- document.querySelectorAll('.akks,.akks-s').forEach(x=>{if(!h||!h.contains(x))x.remove()});
+ if(h&&kind==='h'&&!h.querySelector('.hft'))h=null;
+ document.querySelectorAll('.akks,.akks-s').forEach(x=>{if(!h||x.parentNode!==h)x.remove()});
  if(!h)return;
- const bar=kind==='h'?h.querySelector('.hft'):kind==='v'?h.querySelector('#chp'):h.querySelector('#src');
- if(!bar)return;
  flicks();
  const V=kind==='c'?[]:vds.filter(mine),C=kind==='v'?[]:Object.values(comics||{}).filter(mine),F=kind==='c'?[]:(FL||[]).filter(mine);
- const hk=V.length+C.length+F.length>0;
- let kb=bar.querySelector('[data-akt]'),d=h.querySelector('.akks'),sp=h.querySelector('.akks-s');
- /* কেপ্ট ট্যাব: শুধু তখনই, যখন কেপ্ট ক্রিয়েটরদের কনটেন্ট আছে */
- if(!hk){TAB[kind]=0;if(kb){kb.remove();kb=null}}
- else{if(!kb){kb=document.createElement('button');kb.type='button';kb.dataset.akt=kind;const gn=bar.querySelector('[data-gn]');gn?bar.insertBefore(kb,gn):bar.appendChild(kb)}
-  const kl=T('কেপ্ট','Kept');if(kb.textContent!==kl)kb.textContent=kl}
- const on=hk&&!!TAB[kind];
- if(kb)kb.classList.toggle('on',on);
- if(!on){
-  h.classList.remove('akon-h','akon-v','akon-c');
-  if(d)d.remove();
-  /* ৩ জনের কম কিপ থাকলে: pfp + @username (ট্যাপে ক্রিয়েটর প্রোফাইল) + কিপ বাটন */
-  const cd=KG().length<3?cands(kind):[];
-  if(!cd.length){if(sp)sp.remove();return}
-  const k2=[language,kind,...cd.map(x=>x[0])].join();
-  if(!sp||sp.dataset.k!==k2){if(!sp){sp=document.createElement('div');sp.className='akks-s';bar.after(sp)}sp.dataset.k=k2;
+ let d=h.querySelector(':scope>.akks'),sp=h.querySelector(':scope>.akks-s');
+ /* কেপ্ট সেকশন: প্রতিটি ক্যাটাগরি ট্যাবের নিচে (Coming soon-এরও নিচে); কেপ্ট কনটেন্ট না থাকলে কিছুই না */
+ if(!(V.length+C.length+F.length)){if(d){d.remove();d=null}}
+ else{const key=[language,kind,KG().join(','),...V.map(x=>x.id),'|',...C.map(x=>x.id),'|',...F.map(x=>x.id)].join();
+  if(!d){d=document.createElement('div');d.className='akks'}
+  if(d.dataset.k!==key){d.dataset.k=key;
+   try{d.innerHTML='<h2>'+T('কেপ্ট','Kept')+'</h2>'+((V.length?'<div class=akks-v>'+V.slice(0,12).map(vCard).join('')+'</div>':'')+(C.length?'<div class="rail comic-list">'+C.slice(0,24).map(x=>cardH(x,!!x.free)).join('')+'</div>':'')+(F.length?'<div class=akks-f>'+F.slice(0,12).map(x=>flkCard(x,0)).join('')+'</div>':'')).replace(/loading=("?)lazy\1/g,'loading=eager')}catch(e){console.warn(e)}
+   try{cmPaint()}catch{}}}
+ /* ৩ জনের কম ক্রিয়েটর কিপ থাকলে: pfp + @username (ট্যাপে ক্রিয়েটর প্রোফাইল) + কিপ বাটন, ভিউ বেশি যাদের তারা আগে */
+ const cd=KG().length<3?cands(kind):[];
+ if(!cd.length){if(sp){sp.remove();sp=null}}
+ else{const k2=[language,kind,...cd.map(x=>x[0])].join();
+  if(!sp)sp=document.createElement('div'),sp.className='akks-s';
+  if(sp.dataset.k!==k2){sp.dataset.k=k2;
    sp.innerHTML='<h2>'+T('ক্রিয়েটর কিপ করুন','Keep creators')+'</h2><div class=akk-l>'+cd.map(([n,nm])=>'<div class=akk-r><button type=button class=akk-p data-cpo="'+esc(n)+'"><span class="crs-a crs-d">'+(typeof redAv==='function'?redAv(40):'')+'</span><b>@'+esc(nm)+'</b></button><i data-akph="'+esc(n)+'"></i></div>').join('')+'</div>';
-   sp.querySelectorAll('[data-akph]').forEach(i=>i.replaceWith(mk(i.dataset.akph,'akk-b')));fillPics(sp)}
-  return}
- if(sp)sp.remove();
- [...bar.children].forEach(x=>{if(x!==kb&&!x.dataset.gn)x.classList.remove('on')});
- h.classList.add('akon-'+kind);
- const key=[language,kind,KG().join(','),...V.map(x=>x.id),'|',...C.map(x=>x.id),'|',...F.map(x=>x.id)].join();
- if(!d){d=document.createElement('div');d.className='akks';bar.after(d)}
- if(d.dataset.k!==key){d.dataset.k=key;
-  try{d.innerHTML=((V.length?'<div class=akks-v>'+V.slice(0,12).map(vCard).join('')+'</div>':'')+(C.length?'<div class="rail comic-list">'+C.slice(0,24).map(x=>cardH(x,!!x.free)).join('')+'</div>':'')+(F.length?'<div class=akks-f>'+F.slice(0,12).map(x=>flkCard(x,0)).join('')+'</div>':'')).replace(/loading=("?)lazy\1/g,'loading=eager')}catch(e){console.warn(e)}
-  try{cmPaint()}catch{}}
+   sp.querySelectorAll('[data-akph]').forEach(i=>i.replaceWith(mk(i.dataset.akph,'akk-b')));fillPics(sp)}}
+ const want=[d,sp].filter(Boolean);
+ if(want.length){const tail=[...h.children].slice(-want.length);if(!(tail.length===want.length&&tail.every((x,i)=>x===want[i])))want.forEach(el=>h.appendChild(el))}
 }
-const later=()=>{if(TAB.h||TAB.v||TAB.c){if(t){clearTimeout(t);t=0}run();return}if(!t)t=setTimeout(()=>{t=0;run()},60)};
+const later=()=>{if(!t){t=1;queueMicrotask(()=>{t=0;run()})}};
 addEventListener('pointerdown',e=>{const v=e.target.closest&&e.target.closest('.v3');if(v){const c=v.closest('[data-vid]');card=c&&c.dataset.vid}},true);
 addEventListener('click',e=>{if(!e.target.closest)return;
- const tb=e.target.closest('[data-akt]');if(tb){e.preventDefault();e.stopImmediatePropagation();TAB[tb.dataset.akt]=1;run();return}
- const ob=e.target.closest('.hft button,#chp button,#src button');if(ob&&(TAB.h||TAB.v||TAB.c)){TAB.h=TAB.v=TAB.c=0;run()}
  const f=e.target.closest('.akks [data-fk]');if(f){e.preventDefault();e.stopImmediatePropagation();openFlicks(f.dataset.fk);return}
  const b=e.target.closest('[data-akk]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
  if(isMe(b.dataset.akk)){b.remove();return}
