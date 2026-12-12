@@ -3776,7 +3776,7 @@ const dat=async(c,i)=>{const x=await tmo(getDoc(doc(db,c,i)));return x.exists()?
 };
 // কম রিড: ১০ মিনিট ক্যাশ
 const vPub=d=>({...(d||{}),list:((d&&d.list)||[]).filter(x=>x&&!x.priv)});
-let _mt=0,_mp=null;const fresh=()=>{if(_mp&&Date.now()-_mt<12e4)return _mp;_mt=Date.now();return _mp=(async()=>{try{if(Date.now()-(+localStorage.ak_mchk||0)<2e4)return;const m=await tmo(getDoc(doc(db,'site','meta')));localStorage.ak_mchk=Date.now();const v=String((m.exists()&&m.data().v)||0);if(v!==localStorage.ak_mv){for(const k of Object.keys(localStorage)){if(k.indexOf('ak_')!==0||k==='ak_mv'||k==='ak_mchk')continue;try{const o=JSON.parse(localStorage[k]);if(o&&typeof o==='object'&&'t' in o&&'d' in o){o.t=0;localStorage[k]=JSON.stringify(o)}}catch{}}localStorage.ak_mv=v}}catch{}})()};
+let _mt=0,_mp=null;const fresh=()=>{if(_mp&&Date.now()-_mt<12e4)return _mp;_mt=Date.now();return _mp=(async()=>{try{if(Date.now()-(+localStorage.ak_mchk||0)<2e4)return;const m=await tmo(getDoc(doc(db,'site','meta')));localStorage.ak_mchk=Date.now();const v=String((m.exists()&&m.data().v)||0);window.akCoSet&&akCoSet(m.exists()&&m.data().co);if(v!==localStorage.ak_mv){for(const k of Object.keys(localStorage)){if(k.indexOf('ak_')!==0||k==='ak_mv'||k==='ak_mchk')continue;try{const o=JSON.parse(localStorage[k]);if(o&&typeof o==='object'&&'t' in o&&'d' in o){o.t=0;localStorage[k]=JSON.stringify(o)}}catch{}}localStorage.ak_mv=v}}catch{}})()};
 const _rv={};const cache=async(k,f,ttl=6e5)=>{await fresh();let c,A=false;try{c=JSON.parse(localStorage['ak_'+k])}catch{}try{A=adm===true}catch{}if(c&&!A&&Date.now()-c.t<ttl){if(Date.now()-c.t>3e4&&navigator.onLine!==false&&!_rv[k]){_rv[k]=1;f().then(d=>{try{localStorage['ak_'+k]=JSON.stringify({t:Date.now(),d})}catch{}}).catch(()=>{}).finally(()=>{delete _rv[k]})}return c.d}if(c&&navigator.onLine===false)return c.d;try{const d=await f();try{localStorage['ak_'+k]=JSON.stringify({t:Date.now(),d})}catch{}return d}catch(e){if(c)return c.d;throw e}};
 const cacheSet=(k,d)=>{try{localStorage.setItem('ak_'+k,JSON.stringify({t:Date.now(),d}))}catch{}};
 const list=c=>cache(c,async()=>(await tmo(getDocs(collection(db,c)))).docs.map(d=>({id:d.id,...d.data()})).filter(x=>!x.priv)),byT=(a,b)=>(b.t||0)-(a.t||0);
@@ -5438,7 +5438,7 @@ async function openFlicks(start){
  let cur=-1,muted=pwaIOS(),tm=0,popped=false,c;
  const slide=x=>{
   if(x.ad){const a=x.ad,lk=adLink(a.link);return '<section class="clp-s"><div class="clp-w clp-ad">'+(a.img?'<img src="'+esc(a.img)+'" alt="">':'<div class="clp-pl"></div>')+'<span class="clp-tag">'+T('বিজ্ঞাপন','Sponsored')+'</span>'+(a.name?'<div class="clp-cap">'+esc(a.name)+'</div>':'')+(lk?'<a class="clp-vis" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer sponsored">Visit</a>':'')+'</div></section>'}
-  return '<section class="clp-s"><div class="clp-w"'+(x.thumb?' style="background-image:url(\''+esc(x.thumb)+'\')"':'')+'><div class="clp-pl"></div><div class="clp-hit"></div><div class="clp-pi">'+CS.pl+'</div><div class="clp-cap"><b class="clp-own"'+(x.owner&&!x.owner2?' data-cpo="'+esc(String(x.owner).replace(/^@+/,'').toLowerCase())+'"':'')+'>'+ownT(x)+'</b>'+(x.title?'<span class="clp-ti">'+esc(x.title)+'</span>':'')+(x.desc?'<span class="clp-ds">'+esc(x.desc)+'</span>':'')+(x.lk&&x.lid?'<button type="button" class="clp-lk2" data-lk="'+esc(x.lk)+'" data-lid="'+esc(x.lid)+'">'+esc(x.lb||(x.lk==='c'?'Start reading':'Watch full episodes'))+CS.ch+'</button>':'')+'</div><div class="clp-act"><button type="button" class="clp-cmb" data-fcm="'+esc(x.id)+'" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4v-4H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg><span class="clp-cn" data-cmk="'+cmKey('f',x.id)+'"></span></button><button type="button" class="clp-mob" data-fmo="'+esc(x.id)+'" aria-label="More">'+FDOT+'</button></div></div></section>'};
+  return '<section class="clp-s"><div class="clp-w"'+(x.thumb?' style="background-image:url(\''+esc(x.thumb)+'\')"':'')+'><div class="clp-pl"></div><div class="clp-hit"></div><div class="clp-pi">'+CS.pl+'</div><div class="clp-cap"><b class="clp-own"'+(x.owner&&!x.owner2?' data-cpo="'+esc(String(x.owner).replace(/^@+/,'').toLowerCase())+'"':'')+'>'+ownT(x)+'</b>'+(x.title?'<span class="clp-ti">'+esc(x.title)+'</span>':'')+(x.desc?'<span class="clp-ds">'+esc(x.desc)+'</span>':'')+(x.lk&&x.lid?'<button type="button" class="clp-lk2" data-lk="'+esc(x.lk)+'" data-lid="'+esc(x.lid)+'">'+esc(x.lb||(x.lk==='c'?'Start reading':'Watch full episodes'))+CS.ch+'</button>':'')+'</div><div class="clp-act"><button type="button" class="clp-cmb" data-fcm="'+esc(x.id)+'" aria-label="Comments">'+icf('msg')+'<span class="clp-cn" data-cmk="'+cmKey('f',x.id)+'"></span></button><button type="button" class="clp-mob" data-fmo="'+esc(x.id)+'" aria-label="More">'+FDOT+'</button></div></div></section>'};
  ov.innerHTML='<div class="clp-top"><button type="button" id="clpX" aria-label="Close">'+CS.x+'</button><span class="clp-ttl">'+FCUP+'<b>'+esc(CLP.ttl||'Flicks')+'</b><span class="flk-bt">Beta</span></span><button type="button" id="clpM" aria-label="Sound">'+(muted?CS.off:CS.on)+'</button></div>'
   +'<div class="clp-feed" id="clpF">'+(L.length?L.map(slide).join(''):'<div class="clp-em">'+T('এখনো কোনো ফ্লিক নেই','No flicks yet')+'</div>')+'</div>'
   +'<div class="clp-nv"><button type="button" id="clpP" aria-label="Previous">'+CS.up+'</button><button type="button" id="clpN" aria-label="Next">'+CS.dn+'</button></div>';
@@ -7205,5 +7205,62 @@ html body #serp .sinf-rd{background:#e10600!important;color:#111!important}
 html body .cpf-hi{display:inline-grid;vertical-align:middle;margin-right:8px}html body .cpf-hi svg{width:24px;height:24px}
 html body .cpv-cnr{display:flex;align-items:center;gap:8px;margin-top:6px;color:#555;font-size:14px}html body .cpv-cnr svg{width:22px;height:22px}
 </style>
+<style id=ak-n12>
+html body .cpv-cnr{display:flex!important;align-items:center;gap:8px;margin:6px 0 0!important;padding:0!important;position:static!important;transform:none!important}
+html body .cpv-cnr svg{width:20px!important;height:20px!important;margin:0!important;position:static!important;transform:none!important;flex:none}
+html body #serp .sinf-rd{background:#111!important;color:#fff!important}
+html body .clp-cmb svg{width:28px;height:28px;fill:currentColor;stroke:none}
+html body .cs-p{width:46px;height:46px;flex:none;border:0!important;border-radius:50%!important;font-size:0!important;background:#111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round' d='M4 4.5 20.5 12 4 19.5 6.5 12z'/%3E%3C/svg%3E") center/22px no-repeat!important}
+html body .cs-p>*{display:none}html body .cs-p:disabled{opacity:.35}
+.vc .mt2 [data-vsc],.vc .mt2 .vbm{display:none!important}
+.vc .mt2 .v3{margin-left:auto;padding:4px 8px;font-size:20px;font-weight:800;line-height:1;cursor:pointer}
+.v3m{position:fixed;z-index:2147483100;background:#fff;color:#111;border-radius:16px;box-shadow:0 10px 30px #0003;padding:6px;width:210px}
+.v3m button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:#111;font:600 15px inherit;font-family:inherit;padding:11px 10px}.v3m svg{width:22px;height:22px}
+.akcn{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 0}.akcn svg{width:22px;height:22px}
+.akcn select{border:0;background:#fff;color:#111;border-radius:999px;padding:10px 14px;font:600 14px inherit;max-width:220px}
+html body .pfp .pfs-id{background:#fff;border-radius:28px}
+html body .pfp #pfIn,html body #pfIn{border:0;background:#f0f1f4;color:#111;border-radius:16px;padding:16px}
+html body #pfSv,html body .pfp .pfs-id button{background:#111!important;color:#fff!important;border:0;border-radius:999px!important;box-shadow:none!important;min-height:50px;padding:0 28px}
+html.akco [data-go=comics],html.akco [data-open],html.akco .cpf-i.c,html.akco .cpf-tabs [data-t=c]{display:none!important}
+@media(min-width:761px){
+html body #bn{top:auto!important;bottom:14px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(520px,92vw)!important}
+html body:has(input[type=search]:focus) #bn,html body:has(#serp input:focus) #bn{display:none!important}
+html body .cpv-cv,html body #cpf .cpv-cv{width:100%!important;max-width:760px;height:auto!important;aspect-ratio:3/1;margin-inline:auto;background-size:cover!important;background-position:center;opacity:1}
+}
+</style><script id=ak-n12j>(function(){
+const G='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF5A43"/><path fill="#FFC2B5" d="M4 6.5c3-1 6 0 6.5 2S9 11 7 11.5 4 14 2.3 13C2 10.5 2.8 8.3 4 6.5zM13 13c2-1 5-1 6 .5s-1 2.500-2 4-1 3.500-3 3-1-2-2-3.500-.8-3 1-4z"/></svg>';
+const FI='<svg viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="2" width="16" height="20" rx="6" fill="#FF5A43"/><path d="M10 8.500v7l6-3.500z" fill="#FFD84D" stroke="#FFD84D" stroke-width="2" stroke-linejoin="round"/></svg>';
+const R=document.documentElement;
+window.akCoSet=v=>{try{localStorage.akCO=v?1:0}catch(e){}R.classList.toggle('akco',!!v)};
+try{akCoSet(+localStorage.akCO)}catch(e){}
+let N;try{N=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
+const CC='BD IN PK NP LK GB US CA AU AE SA QA KW OM MY SG ID TH JP KR CN PH VN TR EG NG ZA KE DE FR IT ES NL SE NO CH BR MX AR RU'.split(' ');
+function run(){
+ document.querySelectorAll('.cpv-cnr>svg,.cpv-cnr>:first-child:not([data-g]):not(span:last-child)').forEach(e=>{e.outerHTML=G.replace('<svg','<svg data-g')});
+ document.querySelectorAll('.cpf-hi:not([data-g]),.cpf-tabs [data-t=f] svg:not([data-g])').forEach(e=>{if(e.matches('svg'))e.outerHTML=FI.replace('<svg','<svg data-g');else{e.dataset.g=1;e.innerHTML=FI}});
+ document.querySelectorAll('.vc .mt2:not([data-3])').forEach(m=>{m.dataset[3]=1;m.insertAdjacentHTML('beforeend','<span class=v3 role=button tabindex=0 aria-label="More">⋮</span>')});
+ const p=document.querySelector('#app .pfp .pfs-id');
+ if(p&&N&&!p.querySelector('.akcn')&&localStorage.akProf){
+  let q={};try{q=JSON.parse(localStorage.akProf)||{}}catch(e){}
+  const d=document.createElement('label');d.className='akcn';
+  d.innerHTML=G+'<select aria-label="Country"><option value="">Select country</option>'+CC.map(c=>'<option>'+N.of(c)+'</option>').join('')+'</select>';
+  const l=d.querySelector('select');l.value=q.cn||'';
+  l.onchange=()=>{let o={};try{o=JSON.parse(localStorage.akProf)||{}}catch(e){}o.cn=l.value;try{localStorage.akProf=JSON.stringify(o)}catch(e){}};
+  p.appendChild(d)}
+}
+let t;new MutationObserver(()=>{if(!t)t=requestAnimationFrame(()=>{t=0;run()})}).observe(R,{childList:true,subtree:true});run();
+let M;const shut=()=>{if(M){M.remove();M=null}};
+addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('.v3');
+ if(!b){if(M&&!M.contains(e.target))shut();return}
+ e.preventDefault();e.stopImmediatePropagation();shut();
+ const m=b.parentNode,sv=m.querySelector('.vbm'),bg=m.querySelector('[data-vsc]'),r=b.getBoundingClientRect();
+ M=document.createElement('div');M.className='v3m';
+ [[sv,sv&&sv.classList.contains('on')?'Saved':'Save'],[bg,'Send a burger']].forEach(([el,l])=>{if(!el)return;const x=document.createElement('button');x.type='button';x.innerHTML=el.innerHTML+'<span>'+l+'</span>';x.onclick=ev=>{ev.stopPropagation();shut();el.click()};M.appendChild(x)});
+ document.body.appendChild(M);
+ M.style.left=Math.max(8,r.right-210)+'px';M.style.top=Math.min(r.bottom+4,innerHeight-M.offsetHeight-8)+'px';
+},true);
+addEventListener('scroll',shut,true);
+})();</script>
 </body>
 </html>
