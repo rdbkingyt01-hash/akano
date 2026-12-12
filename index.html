@@ -4284,7 +4284,7 @@ async function bgTx(delta){const k=await bgKey(),ref=doc(db,'wallets',k);const n
 const bgAdd=n=>bgTx(bgNum(n)),bgSpend=n=>bgTx(-bgNum(n));
 function bgLoad(){if(BGL)return BGL;BGL=(async()=>{try{const k=await bgKey(),r=await getDoc(doc(db,'wallets',k));BGC={k,n:bgNum(r.exists()?r.data().bg:0)};let old=0;try{old=bgNum(localStorage.akBg)}catch{}
  if(old>0){await bgAdd(old);try{localStorage.removeItem('akBg')}catch{}}}catch{}BGL=null})();return BGL}
-au.authStateReady().then(()=>{let o=0;try{o=bgNum(localStorage.akBg)}catch{}if(au.currentUser||bgCu()||o>0)bgLoad()}).catch(()=>{});
+bgLoad();
 Object.assign(CRK,{mode:'burger',pack:'burger',qty:'burger'});
 async function bgRedeem(code){
  code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!code)return T('কোড লিখুন','Enter the code');
@@ -4801,7 +4801,7 @@ const vsN=n=>VSET.has(String(n||'').toLowerCase());
 const ownerL=x=>{const a=[[x&&x.owner,x&&x.owv],[x&&x.owner2,x&&x.owv2]].map(([n,v])=>{n=String(n||'').trim().replace(/^@+/,'');return[n,!!v||vsN(n)]}).filter(q=>q[0]);return a.length?a:[['akano',false]]};
 const owner=x=>ownerL(x).map(q=>'@'+q[0]).join(' & ');
 /* ===== AKANO Keep: রিডারের তালিকা লোকাল, ক্রিয়েটর অ্যাকাউন্টের তালিকা Firestore (userData) ===== */
-{const KG=()=>{try{const u=me();let a;if(u){const m=JSON.parse(localStorage.akKeepC||'null');a=m&&m.u===u&&Array.isArray(m.a)?m.a:[]}else a=JSON.parse(localStorage.akKeep||'[]');return Array.isArray(a)?a.filter(n=>n&&!isMe(n)):[]}catch{return[]}},
+{const KG=()=>{try{const u=me();if(u){const m=JSON.parse(localStorage.akKeepC||'null');if(m&&m.u===u&&Array.isArray(m.a))return m.a.filter(n=>!isMe(n))}const a=JSON.parse(localStorage.akKeep||'[]');return Array.isArray(a)?a.filter(n=>!isMe(n)):[]}catch{return[]}},
 low=n=>String(n||'').trim().replace(/^@+/,'').toLowerCase(),has=n=>KG().includes(low(n)),
 me=()=>{try{return low((JSON.parse(localStorage.akCrS||'null')||{}).u)}catch{return''}},isMe=n=>{const m=me();return !!m&&low(n)===m},
 CRM=new Map(),crOk=n=>{n=low(n);const c=CRM.get(n);if(c&&(c.v||Date.now()-c.t<3e5))return c.v;
@@ -4814,10 +4814,9 @@ let ksU='',ksT=0,ksRetry=0,lastRt='';const TAB={h:0,v:0,c:0};
 const ksPush=a=>{clearTimeout(ksT);ksT=setTimeout(async()=>{try{const k=await bgKey();if(k.indexOf('c_')!==0)return;await setDoc(doc(db,'userData',k),{keep:a,t:serverTimestamp()},{merge:true})}catch{}},600)},
 ksSet=a=>{const u=me();if(u){try{localStorage.akKeepC=JSON.stringify({u,a})}catch{return false}ksPush(a);return true}try{localStorage.akKeep=JSON.stringify(a)}catch{return false}return true},
 ksLoad=async()=>{const u=me();if(!u){ksU='';return}if(ksU===u||Date.now()<ksRetry)return;ksU=u;
- try{const k=await bgKey();if(k!=='c_'+u){ksU='';ksRetry=Date.now()+6e4;return}const r=await getDoc(doc(db,'userData',k));let loc=[];
-  try{const m=JSON.parse(localStorage.akKeepC||'null');if(m&&m.u===u&&Array.isArray(m.a))loc=m.a}catch{}
-  /* সার্ভারে তালিকা থাকলে সেটাই; না থাকলে নতুন অ্যাকাউন্ট খালি থেকে শুরু (ডিভাইসের রিডার তালিকা নেয় না) */
-  let un=r.exists()&&Array.isArray(r.data().keep)?r.data().keep.map(low):loc;
+ try{const k=await bgKey();if(k!=='c_'+u){ksU='';ksRetry=Date.now()+6e4;return}const r=await getDoc(doc(db,'userData',k));let un;
+  if(r.exists()&&Array.isArray(r.data().keep))un=r.data().keep.map(low);
+  else{let loc=[],rd=[];try{const m=JSON.parse(localStorage.akKeepC||'null');if(m&&m.u===u&&Array.isArray(m.a))loc=m.a}catch{}try{rd=JSON.parse(localStorage.akKeep||'[]').map(low)}catch{}un=[...loc,...rd];ksPush([...new Set(un)].filter(n=>n&&!isMe(n)))}
   un=[...new Set(un)].filter(n=>n&&!isMe(n)).slice(0,200);localStorage.akKeepC=JSON.stringify({u,a:un});later()}catch{ksU='';ksRetry=Date.now()+6e4}};
 window.akSelf=isMe;
 let FL=null,asked=0,card=null,t=0;
