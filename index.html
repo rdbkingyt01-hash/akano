@@ -3851,7 +3851,7 @@ $('#sq').innerHTML=ic('search');
 const SPH={get(){try{return JSON.parse(localStorage.akSh||'[]').filter(x=>typeof x==='string')}catch{return[]}},set(a){try{localStorage.akSh=JSON.stringify(a.slice(0,12))}catch{}},add(q){q=String(q||'').trim();if(!q)return;this.set([q,...this.get().filter(x=>x.toLowerCase()!==q.toLowerCase())])}};
 let spOn=false,spTok=0,spD=0,spSd=null;
 /* creator accounts in search: only verified creators (auto 2×10K views or admin-given) */
-function crSrch(hit,vl,fl){try{const ns=new Set([...VSET,...CRALL]),vf=new Set(VSET),ad=q=>{if(q&&q[0]&&q[1]){ns.add(q[0].toLowerCase());vf.add(q[0].toLowerCase())}};
+function crSrch(hit,vl,fl){try{const ns=new Set([...VSET,...CRALL]),vf=new Set(VSET),ad=q=>{};
  (vl||[]).forEach(x=>ownerL(x).forEach(ad));Object.values(comics||{}).forEach(x=>{try{crL(x).forEach(ad)}catch{}});(fl||[]).forEach(x=>{ad([x.owner,x.owv]);ad([x.owner2,x.owv2])});
  const ls=n=>{try{const c=JSON.parse(localStorage['akCrD_'+n]||'null');return(c&&c.d)||null}catch{return null}};
  const cr=[...ns].filter(n=>n&&n!=='akano'&&hit(n)&&!(ls(n)||{}).moved).slice(0,6);if(!cr.length)return'';
@@ -5185,6 +5185,9 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
   const eyeS='<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 4.5C6.8 4.5 3 8.6 1.8 11.2a1.7 1.7 0 000 1.6C3 15.4 6.8 19.5 12 19.5s9-4.1 10.2-6.7a1.7 1.7 0 000-1.6C21 8.6 17.2 4.5 12 4.5zm0 3.2a4.3 4.3 0 110 8.6 4.3 4.3 0 010-8.6z"/></svg>';
   const mt=(vw,bg)=>'<small><span>'+PF2_EY+N(vw||0)+'</span><span>'+PF2_BG+N(bg)+'</span></small>';
   const item=(k,x)=>{const th=k==='c'?x.cover:(x.thumb||x.th||''),ttl=x.title||x.t||'',vw=k==='v'?r.vv2[x.id]:(x.views||x.v),bg=+r.bm[k+':'+x.id]||0,id=esc(x.id),im='style="background-image:url(\''+esc(th||'')+'\')"';
+   if(k==='c'&&typeof cardH==='function')return '<div class="cpf-i c" data-k="c" data-i="'+id+'">'+cardH(x)+'</div>';
+   if(k==='v'&&typeof vCard==='function')return '<div class="cpf-i v" data-k="v" data-i="'+id+'">'+vCard(x)+'</div>';
+   if(k==='f'&&typeof flkCard==='function')return '<div class="cpf-i f" data-k="f" data-i="'+id+'">'+flkCard(x,0)+'</div>';
    if(k==='f')return '<button type=button class="cpf-i f" data-k="f" data-i="'+id+'"><span class=th '+im+'><span class=ov><b>'+esc(ttl)+'</b>'+mt(vw,bg)+'</span></span></button>';
    return '<button type=button class="cpf-i '+k+'" data-k="'+k+'" data-i="'+id+'"><span class=th '+im+'></span><b>'+esc(ttl)+'</b>'+mt(vw,bg)+'</button>'};
   const sec=(k,l)=>all[k].length?'<div class=cpf-h>'+l+'<small>'+N(all[k].length)+'</small></div><div class="cpf-g'+(k==='f'?' f':'')+'">'+all[k].map(x=>item(k,x)).join('')+'</div>':'';
@@ -5204,7 +5207,7 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
    const mo=ev.target.closest('[data-more]');if(mo){const bp=mo.previousElementSibling;if(bp){const cl=bp.classList.toggle('clp');mo.textContent=cl?T('আরও দেখুন','See more'):T('কম দেখুন','See less')}return}
    if(ev.target.closest('#cpEd,#cpAv,#cpCv')&&own2){if(window.crEdit)window.crEdit();return}
    const tb2=ev.target.closest('.cpf-tabs [data-t]');if(tb2){ov.querySelectorAll('.cpf-tabs button').forEach(x=>x.classList.toggle('on',x===tb2));ov.querySelector('#cpfb').innerHTML=body(tb2.dataset.t);return}
-   const it=ev.target.closest('.cpf-i');if(!it)return;const k=it.dataset.k,id=it.dataset.i;
+   const it=ev.target.closest('.cpf-i');if(!it)return;ev.stopPropagation();ev.preventDefault();const k=it.dataset.k,id=it.dataset.i;
    if(k==='c'){Object.assign(comics,Object.fromEntries(r.cs.map(c=>[c.id,c])));if(!own2)shut();const c=comics[id];if(c)c.free?openFree(id):buy(id)}
    else if(k==='v'){const x=r.vs.find(y=>y.id===id);if(!own2)shut();if(x){if(!vds.some(y=>y.id===x.id))vds=[...vds,x];openVideo(x)}}
    else if(k==='f'){if(!own2)shut();openFlicks(id)}
@@ -5310,7 +5313,7 @@ async function openFlicks(start){
  let cur=-1,muted=pwaIOS(),tm=0,popped=false,c;
  const slide=x=>{
   if(x.ad){const a=x.ad,lk=adLink(a.link);return '<section class="clp-s"><div class="clp-w clp-ad">'+(a.img?'<img src="'+esc(a.img)+'" alt="">':'<div class="clp-pl"></div>')+'<span class="clp-tag">'+T('বিজ্ঞাপন','Sponsored')+'</span>'+(a.name?'<div class="clp-cap">'+esc(a.name)+'</div>':'')+(lk?'<a class="clp-vis" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer sponsored">Visit</a>':'')+'</div></section>'}
-  return '<section class="clp-s"><div class="clp-w"'+(x.thumb?' style="background-image:url(\''+esc(x.thumb)+'\')"':'')+'><div class="clp-pl"></div><div class="clp-hit"></div><div class="clp-pi">'+CS.pl+'</div><div class="clp-cap"><b class="clp-own">'+ownT(x)+'</b>'+(x.title?'<span class="clp-ti">'+esc(x.title)+'</span>':'')+(x.desc?'<span class="clp-ds">'+esc(x.desc)+'</span>':'')+(x.lk&&x.lid?'<button type="button" class="clp-lk2" data-lk="'+esc(x.lk)+'" data-lid="'+esc(x.lid)+'">'+esc(x.lb||(x.lk==='c'?'Start reading':'Watch full episodes'))+CS.ch+'</button>':'')+'</div><div class="clp-act"><button type="button" class="clp-mob" data-fmo="'+esc(x.id)+'" aria-label="More">'+FDOT+'</button></div></div></section>'};
+  return '<section class="clp-s"><div class="clp-w"'+(x.thumb?' style="background-image:url(\''+esc(x.thumb)+'\')"':'')+'><div class="clp-pl"></div><div class="clp-hit"></div><div class="clp-pi">'+CS.pl+'</div><div class="clp-cap"><b class="clp-own"'+(x.owner&&!x.owner2?' data-cpo="'+esc(String(x.owner).replace(/^@+/,'').toLowerCase())+'"':'')+'>'+ownT(x)+'</b>'+(x.title?'<span class="clp-ti">'+esc(x.title)+'</span>':'')+(x.desc?'<span class="clp-ds">'+esc(x.desc)+'</span>':'')+(x.lk&&x.lid?'<button type="button" class="clp-lk2" data-lk="'+esc(x.lk)+'" data-lid="'+esc(x.lid)+'">'+esc(x.lb||(x.lk==='c'?'Start reading':'Watch full episodes'))+CS.ch+'</button>':'')+'</div><div class="clp-act"><button type="button" class="clp-mob" data-fmo="'+esc(x.id)+'" aria-label="More">'+FDOT+'</button></div></div></section>'};
  ov.innerHTML='<div class="clp-top"><button type="button" id="clpX" aria-label="Close">'+CS.x+'</button><span class="clp-ttl">'+FCUP+'<b>'+esc(CLP.ttl||'Flicks')+'</b><span class="flk-bt">Beta</span></span><button type="button" id="clpM" aria-label="Sound">'+(muted?CS.off:CS.on)+'</button></div>'
   +'<div class="clp-feed" id="clpF">'+(L.length?L.map(slide).join(''):'<div class="clp-em">'+T('এখনো কোনো ফ্লিক নেই','No flicks yet')+'</div>')+'</div>'
   +'<div class="clp-nv"><button type="button" id="clpP" aria-label="Previous">'+CS.up+'</button><button type="button" id="clpN" aria-label="Next">'+CS.dn+'</button></div>';
@@ -7022,9 +7025,6 @@ html body .cpv-nm,html body .cpv-nm span{font-size:22px!important;font-weight:60
 html body .cpv-cv,html body #cpf .cpv-cv{height:104px!important;border-radius:16px!important;opacity:.95}
 html body .cpv-ed{text-decoration:none;display:inline-flex;align-items:center;gap:6px}html body .cpv-ed svg{width:20px;height:20px}
 html body .slmo{z-index:2147483300!important}
-html body .cpf-g:not(.f){grid-template-columns:1fr!important;gap:14px!important}
-html body .cpf-g:not(.f) .cpf-i{display:grid!important;grid-template-columns:150px 1fr;column-gap:12px;align-items:start;text-align:left;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
-html body .cpf-g:not(.f) .cpf-i .th{grid-row:1/span 3;width:100%!important;aspect-ratio:16/10;height:auto!important;border-radius:12px}
 html body .cpf-i,html body .cpf-i .th,html body #clp button,html body #clp *{border:0!important;outline:0!important;box-shadow:none!important}
 html body .crs-r,html body .sx+.crs-l .crs-r{gap:14px!important;padding:8px 0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}html body .crs-r b{background:none!important;box-shadow:none!important}html body .crs-a{width:60px!important;height:60px!important}html body .crs-r b{font-size:17px;font-weight:600}
 html body .ep2 .e2m{display:none!important}
@@ -7057,6 +7057,14 @@ html body #cr.cr-lg .cr-bar span{display:none}
 html body .cr-lgt{text-align:center;font-size:28px;font-weight:700;margin:0 0 26px;color:#111}
 html body #cpf{z-index:2147482000!important}
 html body .own[data-cpo]{cursor:pointer}
+</style>
+<style id="ak-n11">
+html body #serp .sinf-rd{background:#e10600!important;color:#fff!important}
+html body .cpf-g{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+html body .cpf-g .cpf-i{display:block!important;background:none!important;padding:0!important;border:0!important;width:auto;text-align:left}
+html body .cpf-i .card,html body .cpf-i .vc,html body .cpf-i .flk-c{width:100%;margin:0;flex:none}
+html body .cpf-i .vact{display:none!important}
+html body .clp-own[data-cpo]{pointer-events:auto;position:relative;z-index:3;cursor:pointer}
 </style>
 </body>
 </html>
