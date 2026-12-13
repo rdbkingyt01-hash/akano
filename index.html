@@ -4808,7 +4808,7 @@ CRM=new Map(),crOk=n=>{n=low(n);const c=CRM.get(n);if(c&&(c.v||Date.now()-c.t<3e
  if(!c&&window.crDoc){CRM.set(n,{v:undefined,t:Date.now()});window.crDoc(n).then(d=>{CRM.set(n,{v:!!(d&&!d.moved),t:Date.now()});later()},()=>{CRM.delete(n)})}
  else if(c&&c.v===false&&window.crDoc){CRM.set(n,{v:undefined,t:Date.now()});window.crDoc(n).then(d=>{CRM.set(n,{v:!!(d&&!d.moved),t:Date.now()});later()},()=>{})}
  return c?c.v:undefined},
-mine=x=>ownerL(x).some(q=>{const n=low(q[0]);return n!=='akano'&&has(n)&&crOk(n)===true}),lab=n=>has(n)?T('কেপ্ট','Kept'):T('কিপ','Keep');
+ownX=x=>(x&&(x.creator||x.creator2))?crL(x):ownerL(x),mine=x=>ownX(x).some(q=>{const n=low(q[0]);return n!=='akano'&&has(n)&&crOk(n)===true}),lab=n=>has(n)?T('কেপ্ট','Kept'):T('কিপ','Keep');
 let ksU='',ksT=0,ksRetry=0,lastRt='';const CMBW='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="nvtc"><rect width="24" height="24" fill="#fff"/><path d="M1 11.4h22" stroke="#000" stroke-width="1.4"/><circle cx="8.4" cy="17" r="1.1" fill="#000"/><circle cx="12.6" cy="15.4" r="1.1" fill="#000"/><circle cx="16" cy="18" r="1.1" fill="#000"/></mask></defs><g mask="url(#nvtc)" fill="currentColor"><path d="M2.4 20.8a9.6 9.6 0 0 1 19.2 0 1.8 1.8 0 0 1-1.8 1.8H4.2a1.8 1.8 0 0 1-1.8-1.8z"/><rect x="3.6" y="7.2" width="16.8" height="4.4" rx="1.7"/><circle cx="7" cy="7.6" r="3.2"/><circle cx="12" cy="6" r="3.6"/><circle cx="17" cy="7.6" r="3.2"/></g></svg>',CMC0='<svg class="flk-cup" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2.4 20.8a9.6 9.6 0 0 1 19.2 0 1.8 1.8 0 0 1-1.8 1.8H4.2a1.8 1.8 0 0 1-1.8-1.8z" fill="#FFC21A"/><rect x="3.6" y="7.2" width="16.8" height="3.4" rx="1.7" fill="#14141A"/><circle cx="7" cy="7.6" r="3.2" fill="#14141A"/><circle cx="12" cy="6" r="3.6" fill="#14141A"/><circle cx="17" cy="7.6" r="3.2" fill="#14141A"/><path d="M8.2 16.6h.01M12.4 15.2h.01M15.8 17.4h.01" stroke="#14141A" stroke-width="2" stroke-linecap="round"/></svg>',TAB={h:0,v:0,c:0},CMI='<svg class="flk-cup" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2.4 20.8a9.6 9.6 0 0 1 19.2 0 1.8 1.8 0 0 1-1.8 1.8H4.2a1.8 1.8 0 0 1-1.8-1.8z" fill="#FFC21A"/><rect x="3.6" y="7.2" width="16.8" height="3.4" rx="1.7" fill="#14141A"/><circle cx="7" cy="7.6" r="3.2" fill="#14141A"/><circle cx="12" cy="6" r="3.6" fill="#14141A"/><circle cx="17" cy="7.6" r="3.2" fill="#14141A"/><path d="M8.2 16.6h.01M12.4 15.2h.01M15.8 17.4h.01" stroke="#14141A" stroke-width="2" stroke-linecap="round"/></svg>';
 /* ক্রিয়েটর লগইন থাকলে কিপ তালিকা Firestore (userData/c_username)-এ, যেকোনো ডিভাইসে লগইন করলেই পাবেন; রিডারের তালিকা শুধু লোকাল */
 const ksPush=a=>{clearTimeout(ksT);ksT=setTimeout(async()=>{try{const k=await bgKey();if(k.indexOf('c_')!==0)return;await setDoc(doc(db,'userData',k),{keep:a,t:serverTimestamp()},{merge:true})}catch{}},600)},
@@ -4826,9 +4826,12 @@ const mk=(n,cls,who)=>{const b=document.createElement('button');b.type='button';
 const paintB=b=>{const n=b.dataset.akk,s=lab(n)+(b.dataset.who?' @'+n:'');if(b.textContent!==s)b.textContent=s;b.classList.toggle('on',has(n));b.setAttribute('aria-pressed',has(n))};
 const addTo=(box,x,cls)=>{const o=ownerL(x).map(q=>q[0]).filter(n=>low(n)!=='akano'&&!isMe(n));let ok=1;const g=o.filter(n=>{const s=crOk(n);if(s===undefined)ok=0;return s===true});g.forEach(n=>box.appendChild(mk(n,cls,g.length>1)));return ok};
 const cands=kind=>{const s=new Map(),vw=(x,k)=>k==='v'?(+vv[x.id]||0):k==='c'?(+x.views||0):(+x.views||+x.v||0),
- add=(x,k)=>ownerL(x).forEach(q=>{const n=low(q[0]);if(!n||n==='akano'||isMe(n)||has(n)||crOk(n)!==true)return;const o=s.get(n)||{nm:q[0],w:0};o.w+=vw(x,k);s.set(n,o)});
- if(kind!=='c'){vds.forEach(x=>add(x,'v'));(FL||[]).forEach(x=>add(x,'f'))}if(kind!=='v')Object.values(comics||{}).forEach(x=>add(x,'c'));
- return[...s].sort((a,b)=>b[1].w-a[1].w||a[0].localeCompare(b[0])).slice(0,8).map(([k,o])=>[k,o.nm])},
+ add=(x,k)=>ownX(x).forEach(q=>{const n=low(q[0]);if(!n||n==='akano'||isMe(n)||has(n)||crOk(n)!==true)return;const o=s.get(n)||{nm:q[0],w:0};o.w+=vw(x,k);s.set(n,o)});
+ if(kind!=='c'){vds.forEach(x=>add(x,'v'));(FL||[]).forEach(x=>add(x,'f'))}if(kind!=='v')Object.values(comics||{}).filter(x=>!x.priv).forEach(x=>add(x,'c'));
+ const out=[...s].sort((a,b)=>b[1].w-a[1].w||a[0].localeCompare(b[0])).slice(0,8).map(([k,o])=>[k,o.nm]);
+  /* Home: কনটেন্ট না থাকলেও অ্যাডমিন-অনুমোদিত আসল ক্রিয়েটর অ্যাকাউন্ট (site/creatorVer.all) */
+  if(kind==='h'){let tried=out.length;for(const n of CRALL){if(tried>=8)break;if(n==='akano'||isMe(n)||has(n)||s.has(n))continue;const ok=crOk(n);if(ok===false)continue;tried++;if(ok)out.push([n,n])}}
+  return out},
 setPic=(el,u)=>{if(u){el.style.backgroundImage='url("'+String(u).replace(/["\\]/g,'')+'")';el.classList.remove('crs-d');el.innerHTML=''}},
 fillPics=box=>box.querySelectorAll('[data-cpo]').forEach(b=>{const n=b.dataset.cpo,a=b.querySelector('.crs-a');let c=null;try{c=JSON.parse(localStorage['akCrD_'+n]||'null')}catch{}
  if(c&&c.d&&c.d.pic)setPic(a,c.d.pic);else if(window.crDoc)window.crDoc(n).then(x=>{if(x&&x.pic)setPic(a,x.pic)}).catch(()=>{})});
@@ -4861,7 +4864,7 @@ function secs(){
  flicks();
  const kn=KG().filter(n=>n!=='akano'),ks=kn.map(crOk),pend=ks.includes(undefined),kv=kn.filter((n,i)=>ks[i]===true);
  const V=kind==='c'?[]:vds.filter(mine),C=kind==='v'?[]:Object.values(comics||{}).filter(mine),F=kind==='c'?[]:(FL||[]).filter(mine);
- const hk=!!bar&&V.length+C.length+F.length>0;
+ const hk=!!bar&&(kind==='h'||V.length+C.length+F.length>0);
  let kb=bar&&bar.querySelector('[data-akt]'),d=h.querySelector(':scope>.akks'),sp=h.querySelector(':scope>.akks-s');
  /* কেপ্ট ট্যাব (Home / Videos / Comics-এর ট্যাব বারে): শুধু যখন কেপ্ট ক্রিয়েটরদের কনটেন্ট আছে */
  if(!hk){TAB[kind]=0;if(kb){kb.remove();kb=null}}
@@ -4872,17 +4875,19 @@ function secs(){
  if(on){
   [...bar.children].forEach(x=>{if(x!==kb&&!x.dataset.gn)x.classList.remove('on')});
   h.classList.add('akon-'+kind);
-  const key=[language,kind,kv.join(','),...V.map(x=>x.id),'|',...C.map(x=>x.id),'|',...F.map(x=>x.id)].join();
-  if(!d){d=document.createElement('div');d.className='akks';bar.after(d)}
+  const HM=kind==='h',nw=(a,b)=>(+b.t||0)-(+a.t||0);
+   const Vs=HM?[]:V.slice(0,12),Cs=HM?C.filter(x=>!x.priv).sort(nw).slice(0,3):C.slice(0,24),Fs=HM?[...F].sort(nw).slice(0,4):F.slice(0,12);
+   const key=[language,kind,kv.join(','),...Vs.map(x=>x.id),'|',...Cs.map(x=>x.id),'|',...Fs.map(x=>x.id)].join();
+  if(!d){d=document.createElement('div');d.className=HM?'akks akks-h':'akks';bar.after(d)}
   if(d.dataset.k!==key){d.dataset.k=key;
    try{const fh='<div class="flk-h akh-c">'+FCUP+'<b>'+esc((typeof CLP!=='undefined'&&CLP&&CLP.ttl)||'Flicks')+'</b><span class="flk-bt">Beta</span><button type="button" class="flk-all" data-fk="">'+T('সব দেখুন','View all')+'</button></div>',ch='<div class="flk-h akh-c">'+CMI+'<b>'+T('কমিকস','Comics')+'</b><button type="button" class="flk-all" data-go="comics">'+T('সব দেখুন','View all')+'</button></div>';
     const kr=kv.length?'<div class=akks-k><h2>'+T('আপনার কেপ্ট ক্রিয়েটর','Your kept creators')+'</h2><div class=akk-l>'+kv.slice(0,12).map(n=>'<div class=akk-r><button type=button class=akk-p data-cpo="'+esc(n)+'"><span class="crs-a crs-d">'+(typeof redAv==='function'?redAv(40):'')+'</span><b>@'+esc(n)+'</b></button><i data-akph="'+esc(n)+'"></i></div>').join('')+'</div></div>':'';
-    d.innerHTML=kr+((V.length?'<div class=akks-v>'+V.slice(0,12).map(vCard).join('')+'</div>':'')+(C.length?ch+'<div class="rail comic-list">'+C.slice(0,24).map(x=>cardH(x,!!x.free)).join('')+'</div>':'')+(F.length?fh+'<div class=akks-f>'+F.slice(0,12).map(x=>flkCard(x,0)).join('')+'</div>':'')).replace(/loading=("?)lazy\1/g,'loading=eager')}catch(e){console.warn(e)}
+    d.innerHTML=kr+((Vs.length?'<div class=akks-v>'+Vs.map(vCard).join('')+'</div>':'')+(Cs.length?ch+'<div class="rail comic-list'+(HM?' akks-c':'')+'">'+Cs.map(x=>cardH(x,!!x.free)).join('')+'</div>':'')+(Fs.length?fh+'<div class=akks-f>'+Fs.map(x=>flkCard(x,0)).join('')+'</div>':'')).replace(/loading=("?)lazy\1/g,'loading=eager')}catch(e){console.warn(e)}
    d.querySelectorAll('[data-akph]').forEach(i=>i.replaceWith(mk(i.dataset.akph,'akk-b')));fillPics(d);
    try{cmPaint()}catch{}}
  }else{h.classList.remove('akon-h','akon-v','akon-c');if(d){d.remove();d=null}}
  /* ৩ জনের কম ক্রিয়েটর কিপ থাকলে: কনটেন্টের নিচে (Coming soon-এরও নিচে) pfp + @username + কিপ বাটন, ভিউ বেশি যাদের তারা আগে; না থাকলে কিছুই না */
- const cd=(!pend&&kv.length<3)?cands(kind):[];
+ const cd=(!pend&&kv.length<3&&(kind!=='h'||on))?cands(kind):[];
  if(!cd.length){if(sp){sp.remove();sp=null}}
  else{const k2=[language,kind,...cd.map(x=>x[0])].join();
   if(!sp)sp=document.createElement('div'),sp.className='akks-s';
@@ -7407,5 +7412,11 @@ addEventListener('click',e=>{
 },true);
 addEventListener('scroll',shut,true);
 })();</script>
+<style>
+#app .akks-h .akks-c{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:visible;margin:0;padding:0}
+#app .akks-h .akks-c>*{width:auto!important;min-width:0!important;max-width:100%;margin:0;overflow:hidden}
+#app .akks-h .akks-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible}
+#app .akks-h .akks-f .flk-c{width:100%;min-width:0}
+</style>
 </body>
 </html>
