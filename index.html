@@ -4284,7 +4284,7 @@ async function bgTx(delta){const k=await bgKey(),ref=doc(db,'wallets',k);const n
 const bgAdd=n=>bgTx(bgNum(n)),bgSpend=n=>bgTx(-bgNum(n));
 function bgLoad(){if(BGL)return BGL;BGL=(async()=>{try{const k=await bgKey(),r=await getDoc(doc(db,'wallets',k));BGC={k,n:bgNum(r.exists()?r.data().bg:0)};let old=0;try{old=bgNum(localStorage.akBg)}catch{}
  if(old>0){await bgAdd(old);try{localStorage.removeItem('akBg')}catch{}}}catch{}BGL=null})();return BGL}
-bgLoad();
+setTimeout(()=>{try{au.authStateReady().then(()=>{let o=0;try{o=bgNum(localStorage.akBg)}catch{}if(au.currentUser||bgCu()||o>0)bgLoad()}).catch(()=>{})}catch{}},0);
 Object.assign(CRK,{mode:'burger',pack:'burger',qty:'burger'});
 async function bgRedeem(code){
  code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!code)return T('কোড লিখুন','Enter the code');
@@ -4554,7 +4554,7 @@ async function home(){
    let ai=0;const arr=(hl[ht]||[]).slice().sort(ordCmp);let out='',pi=0;
    arr.forEach((x,i)=>{out+=vCard(x);if((i===1||(i>1&&(i-1)%3===0))&&pi<posts.length){out+=pCard(posts[pi],pi);pi++}if(adps.length&&(i===2||(i>2&&(i-2)%5===0))){out+=aCard(adps[ai%adps.length]);ai++}});if(adps.length&&!ai&&arr.length){out+=aCard(adps[0]);ai=1}
    for(let k=0;k<2&&pi<posts.length;k++){out+=pCard(posts[pi],pi);pi++}
-   sv.innerHTML=`<div class=hft><button type=button data-ht=f class="${ht==='f'?'on':''}">ফিচারড</button><button type=button data-ht=r class="${ht==='r'?'on':''}">প্রস্তাবিত</button>${hsOn?`<button type=button data-ht=s class="${ht==='s'?'on':''}">${T('সিরিজ','Series')}</button>`:''}</div>${(hmC[ht]&&hmC[ht].length)?`<div class="grid comic-list">${collapse(hmC[ht]).map(cardOf).join('')}</div>`:''}<div class=hfl>${out||((hmC[ht]&&hmC[ht].length)?'':'<p class="soon emp e-soon">শীঘ্রই আসছে</p>')}</div>${ht==='f'?flkShelf('h'):''}`;flkFill();
+   sv.innerHTML=`<div class=hft><button type=button data-ht=f class="${ht==='f'?'on':''}">ফিচারড</button><button type=button data-ht=r class="${ht==='r'?'on':''}">প্রস্তাবিত</button>${hsOn?`<button type=button data-ht=s class="${ht==='s'?'on':''}">${T('সিরিজ','Series')}</button>`:''}</div>${(hmC[ht]&&hmC[ht].length)?`<div class="flk-h akh-c"><svg class="flk-cup" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.2" fill="#fff" stroke="#111" stroke-width="2"/><path d="M3 12.2h18M12 3v9.2M12 12.2V21" stroke="#111" stroke-width="2"/><rect x="12" y="12.2" width="9" height="8.8" fill="#111"/><path d="M5.6 6.2h3.6M5.6 8.8h2.4" stroke="#111" stroke-width="1.6" stroke-linecap="round"/></svg><b>${T('কমিকস','Comics')}</b><button type=button class=flk-all data-go=comics>${T('সব দেখুন','View all')}</button></div><div class="grid comic-list">${collapse(hmC[ht]).map(cardOf).join('')}</div>`:''}<div class=hfl>${out||((hmC[ht]&&hmC[ht].length)?'':'<p class="soon emp e-soon">শীঘ্রই আসছে</p>')}</div>${ht==='f'?flkShelf('h'):''}`;flkFill();
    sv.querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{ht=b.dataset.ht;drawFeed();if(hmC[ht]&&hmC[ht].length)reveal()})};
   cache('adposts',async()=>(await dat('site','adposts'))||{list:[]}).then(d=>{adps=((d&&d.list)||[]).filter(x=>x&&x.on!==false&&(x.cap||x.img));if(adps.length&&$('#sv'))drawFeed()}).catch(()=>{});
   await Promise.race([loadHm(),new Promise(r=>setTimeout(r,1500))]);if(thisRoute!==routeVersion)return;drawFeed();reveal()}
@@ -4801,7 +4801,7 @@ const vsN=n=>VSET.has(String(n||'').toLowerCase());
 const ownerL=x=>{const a=[[x&&x.owner,x&&x.owv],[x&&x.owner2,x&&x.owv2]].map(([n,v])=>{n=String(n||'').trim().replace(/^@+/,'');return[n,!!v||vsN(n)]}).filter(q=>q[0]);return a.length?a:[['akano',false]]};
 const owner=x=>ownerL(x).map(q=>'@'+q[0]).join(' & ');
 /* ===== AKANO Keep: রিডারের তালিকা লোকাল, ক্রিয়েটর অ্যাকাউন্টের তালিকা Firestore (userData) ===== */
-{const KG=()=>{try{const u=me();if(u){const m=JSON.parse(localStorage.akKeepC||'null');if(m&&m.u===u&&Array.isArray(m.a))return m.a.filter(n=>!isMe(n))}const a=JSON.parse(localStorage.akKeep||'[]');return Array.isArray(a)?a.filter(n=>!isMe(n)):[]}catch{return[]}},
+{const KG=()=>{try{const u=me();let a;if(u){const m=JSON.parse(localStorage.akKeepC||'null');a=m&&m.u===u&&Array.isArray(m.a)?m.a:[]}else a=JSON.parse(localStorage.akKeep||'[]');return Array.isArray(a)?a.filter(n=>n&&!isMe(n)):[]}catch{return[]}},
 low=n=>String(n||'').trim().replace(/^@+/,'').toLowerCase(),has=n=>KG().includes(low(n)),
 me=()=>{try{return low((JSON.parse(localStorage.akCrS||'null')||{}).u)}catch{return''}},isMe=n=>{const m=me();return !!m&&low(n)===m},
 CRM=new Map(),crOk=n=>{n=low(n);const c=CRM.get(n);if(c&&(c.v||Date.now()-c.t<3e5))return c.v;
@@ -4809,14 +4809,15 @@ CRM=new Map(),crOk=n=>{n=low(n);const c=CRM.get(n);if(c&&(c.v||Date.now()-c.t<3e
  else if(c&&c.v===false&&window.crDoc){CRM.set(n,{v:undefined,t:Date.now()});window.crDoc(n).then(d=>{CRM.set(n,{v:!!(d&&!d.moved),t:Date.now()});later()},()=>{})}
  return c?c.v:undefined},
 mine=x=>ownerL(x).some(q=>has(q[0])),lab=n=>has(n)?T('কেপ্ট','Kept'):T('কিপ','Keep');
-let ksU='',ksT=0,ksRetry=0,lastRt='';const TAB={h:0,v:0,c:0};
+let ksU='',ksT=0,ksRetry=0,lastRt='';const TAB={h:0,v:0,c:0},CMI='<svg class="flk-cup" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.2" fill="#fff" stroke="#111" stroke-width="2"/><path d="M3 12.2h18M12 3v9.2M12 12.2V21" stroke="#111" stroke-width="2"/><rect x="12" y="12.2" width="9" height="8.8" fill="#111"/><path d="M5.6 6.2h3.6M5.6 8.8h2.4" stroke="#111" stroke-width="1.6" stroke-linecap="round"/></svg>';
 /* ক্রিয়েটর লগইন থাকলে কিপ তালিকা Firestore (userData/c_username)-এ, যেকোনো ডিভাইসে লগইন করলেই পাবেন; রিডারের তালিকা শুধু লোকাল */
 const ksPush=a=>{clearTimeout(ksT);ksT=setTimeout(async()=>{try{const k=await bgKey();if(k.indexOf('c_')!==0)return;await setDoc(doc(db,'userData',k),{keep:a,t:serverTimestamp()},{merge:true})}catch{}},600)},
 ksSet=a=>{const u=me();if(u){try{localStorage.akKeepC=JSON.stringify({u,a})}catch{return false}ksPush(a);return true}try{localStorage.akKeep=JSON.stringify(a)}catch{return false}return true},
 ksLoad=async()=>{const u=me();if(!u){ksU='';return}if(ksU===u||Date.now()<ksRetry)return;ksU=u;
- try{const k=await bgKey();if(k!=='c_'+u){ksU='';ksRetry=Date.now()+6e4;return}const r=await getDoc(doc(db,'userData',k));let un;
-  if(r.exists()&&Array.isArray(r.data().keep))un=r.data().keep.map(low);
-  else{let loc=[],rd=[];try{const m=JSON.parse(localStorage.akKeepC||'null');if(m&&m.u===u&&Array.isArray(m.a))loc=m.a}catch{}try{rd=JSON.parse(localStorage.akKeep||'[]').map(low)}catch{}un=[...loc,...rd];ksPush([...new Set(un)].filter(n=>n&&!isMe(n)))}
+ try{const k=await bgKey();if(k!=='c_'+u){ksU='';ksRetry=Date.now()+6e4;return}const r=await getDoc(doc(db,'userData',k));let loc=[];
+  try{const m=JSON.parse(localStorage.akKeepC||'null');if(m&&m.u===u&&Array.isArray(m.a))loc=m.a}catch{}
+  /* সার্ভারে তালিকা থাকলে সেটাই; না থাকলে নতুন অ্যাকাউন্ট খালি থেকে শুরু (ডিভাইসের রিডার তালিকা নেয় না) */
+  let un=r.exists()&&Array.isArray(r.data().keep)?r.data().keep.map(low):loc;
   un=[...new Set(un)].filter(n=>n&&!isMe(n)).slice(0,200);localStorage.akKeepC=JSON.stringify({u,a:un});later()}catch{ksU='';ksRetry=Date.now()+6e4}};
 window.akSelf=isMe;
 let FL=null,asked=0,card=null,t=0;
@@ -4871,7 +4872,8 @@ function secs(){
   const key=[language,kind,KG().join(','),...V.map(x=>x.id),'|',...C.map(x=>x.id),'|',...F.map(x=>x.id)].join();
   if(!d){d=document.createElement('div');d.className='akks';bar.after(d)}
   if(d.dataset.k!==key){d.dataset.k=key;
-   try{d.innerHTML=((V.length?'<div class=akks-v>'+V.slice(0,12).map(vCard).join('')+'</div>':'')+(C.length?'<div class="rail comic-list">'+C.slice(0,24).map(x=>cardH(x,!!x.free)).join('')+'</div>':'')+(F.length?'<div class=akks-f>'+F.slice(0,12).map(x=>flkCard(x,0)).join('')+'</div>':'')).replace(/loading=("?)lazy\1/g,'loading=eager')}catch(e){console.warn(e)}
+   try{const fh='<div class="flk-h akh-c">'+FCUP+'<b>'+esc((typeof CLP!=='undefined'&&CLP&&CLP.ttl)||'Flicks')+'</b><span class="flk-bt">Beta</span><button type="button" class="flk-all" data-fk="">'+T('সব দেখুন','View all')+'</button></div>',ch='<div class="flk-h akh-c">'+CMI+'<b>'+T('কমিকস','Comics')+'</b><button type="button" class="flk-all" data-go="comics">'+T('সব দেখুন','View all')+'</button></div>';
+    d.innerHTML=((V.length?'<div class=akks-v>'+V.slice(0,12).map(vCard).join('')+'</div>':'')+(C.length?ch+'<div class="rail comic-list">'+C.slice(0,24).map(x=>cardH(x,!!x.free)).join('')+'</div>':'')+(F.length?fh+'<div class=akks-f>'+F.slice(0,12).map(x=>flkCard(x,0)).join('')+'</div>':'')).replace(/loading=("?)lazy\1/g,'loading=eager')}catch(e){console.warn(e)}
    try{cmPaint()}catch{}}
  }else{h.classList.remove('akon-h','akon-v','akon-c');if(d){d.remove();d=null}}
  /* ৩ জনের কম ক্রিয়েটর কিপ থাকলে: কনটেন্টের নিচে (Coming soon-এরও নিচে) pfp + @username + কিপ বাটন, ভিউ বেশি যাদের তারা আগে; না থাকলে কিছুই না */
@@ -7360,6 +7362,7 @@ html body .cpv-ed.akk.on{background:#e6e8ec!important;color:#111!important}
 .akk-r{flex:none;display:flex;align-items:center;gap:10px;padding:2px 4px;border:0;border-radius:0;background:none;color:inherit}
 .akon-h>*:not(.hft):not(.akks):not(.akks-s),.akon-v>*:not(h1):not(.sb):not(#chp):not(.akks):not(.akks-s),.akon-c>*:not(h1):not(.sb):not(#src):not(.akks):not(.akks-s){display:none!important}
 .akks,.akks *{animation:none!important}
+.akh-c{margin:12px 2px 8px}.akks .flk-h{margin-top:16px}
 .akk-p{display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;font:inherit;font-size:14px;padding:0;cursor:pointer}.akk-p .crs-a{width:34px;height:34px;flex:none}
 .akk-b{border:0;border-radius:8px;padding:7px 13px;font:inherit;font-size:13.5px;font-weight:700;background:#111;color:#fff;cursor:pointer}.akk-b.on{background:#e6e8ec;color:#111}
 </style><script id=ak-n12j>(function(){
