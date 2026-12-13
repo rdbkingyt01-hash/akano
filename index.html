@@ -7465,5 +7465,27 @@ document.body.appendChild(d)}
 addEventListener('beforeinstallprompt',()=>setTimeout(show,800));addEventListener('appinstalled',()=>{put('akPwaInst');const d=document.getElementById('akip');if(d)d.remove()});
 addEventListener('load',()=>setTimeout(show,1500));
 })();</script>
+<style id=ak-v6>
+/* খালি অবস্থা: সব ট্যাব/সার্চে রঙিন আইকন, মাঝখানে (পুরনো .emp স্টাইলগুলোর উপরে) */
+html body .emp:not([hidden]):not(.e-ok):not(#_a):not(#_b){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:46vh!important;width:100%!important;margin:0 auto!important;padding:20px 12px!important;grid-column:1/-1;font-size:0!important;background:none!important;border:0!important}
+html body .emp:not([hidden]):not(.e-ok):not(#_a):not(#_b)::before{content:''!important;display:block!important;width:112px!important;height:112px!important;margin:0 0 14px!important;-webkit-mask:none!important;mask:none!important;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA5NiA5Nic+PGVsbGlwc2UgY3g9JzQ4JyBjeT0nODYnIHJ4PScyOCcgcnk9JzUnIGZpbGw9JyMwMDAnIG9wYWNpdHk9Jy4wOCcvPjxwYXRoIGQ9J00xOCA0MGg2MGwtNiA0MGE1IDUgMCAwIDEtNSA0SDI5YTUgNSAwIDAgMS01LTR6JyBmaWxsPScjZmZiNTJlJy8+PHBhdGggZD0nTTE4IDQwbC05LTEzIDI3LTYgMTIgMTl6JyBmaWxsPScjZmY3YTQ1Jy8+PHBhdGggZD0nTTc4IDQwbDktMTMtMjctNi0xMiAxOXonIGZpbGw9JyNmZjVhN2EnLz48Y2lyY2xlIGN4PSczOCcgY3k9JzU2JyByPSc2JyBmaWxsPScjZmZmJy8+PGNpcmNsZSBjeD0nNTgnIGN5PSc1Nicgcj0nNicgZmlsbD0nI2ZmZicvPjxjaXJjbGUgY3g9JzM5JyBjeT0nNTcnIHI9JzMnIGZpbGw9JyMxNDE0MWEnLz48Y2lyY2xlIGN4PSc1NycgY3k9JzU3JyByPSczJyBmaWxsPScjMTQxNDFhJy8+PHBhdGggZD0nTTQyIDcycTYtNSAxMiAwJyBmaWxsPSdub25lJyBzdHJva2U9JyMxNDE0MWEnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGNpcmNsZSBjeD0nNDgnIGN5PScxNCcgcj0nNicgZmlsbD0nIzRjN2RmZicvPjxjaXJjbGUgY3g9JzY3JyBjeT0nOScgcj0nMycgZmlsbD0nIzNjY2Y3ZScvPjwvc3ZnPg==) center/contain no-repeat!important}
+html body .emp:not([hidden]):not(.e-ok):not(#_a):not(#_b)::after{content:"Nothing here yet"!important;display:block!important;font:600 16px/1.4 system-ui,sans-serif!important;color:#555!important}
+html body .emp.e-search:not([hidden]):not(#_a):not(#_b)::after,html body .emp.e-sr:not([hidden]):not(#_a):not(#_b)::after{content:"No results found"!important}
+html body .emp.e-error:not([hidden]):not(#_a):not(#_b)::after{content:"Couldn't load. Please try again."!important}
+</style>
+<script id=ak-empty>(function(){
+let tm=0;
+const mk=c=>{const e=document.createElement('p');e.className='ld emp '+c+' akx';e.textContent=c==='e-search'?'No results found':'Nothing here yet';return e};
+const blank=el=>!el.textContent.trim()&&!el.querySelector('img,video,iframe,svg,input,.sk,.spin');
+function check(){
+ /* কেপ্ট ট্যাব: ভিডিও/কমিক/ফ্লিক কিছুই না থাকলে */
+ document.querySelectorAll('.akks').forEach(d=>{const has=d.querySelector('[data-vid],.card,.flk-c'),x=d.querySelector(':scope>.akx');if(has){if(x)x.remove()}else if(!x)d.appendChild(mk('e-soon'))});
+ /* সার্চ: লেখা আছে কিন্তু ফলাফল খালি */
+ [['#spRes','#sp input'],['#sr','#hq']].forEach(([r,q])=>{const el=document.querySelector(r),i=document.querySelector(q);if(el&&i&&i.value.trim()&&blank(el))el.appendChild(mk('e-search'))});
+}
+const later=()=>{clearTimeout(tm);tm=setTimeout(check,1200)};
+addEventListener('input',later,true);
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});later();
+})();</script>
 </body>
 </html>
