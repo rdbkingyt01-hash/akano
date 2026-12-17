@@ -3623,7 +3623,7 @@ html body .crs-a.crs-d svg,html body .cpv-av.d svg{display:block;width:100%;heig
 </style>
 <script>
 /* imgbb: paste your imgbb API key below (https://api.imgbb.com). All user images (creator profile pic, cover, submissions) upload here; falls back to old method if key empty/fails. */
-window.AK_IMGBB_KEY='server';
+window.AK_IMGBB_KEY='c005e817a92c4e89aedd88dc65366988';
 window.akImgbb=async function(src,name){
   const k=window.AK_IMGBB_KEY;if(!k||k==='PASTE_IMGBB_API_KEY')return'';
   try{
@@ -3634,7 +3634,7 @@ window.akImgbb=async function(src,name){
     if(!b64)return'';
     const fd=new FormData();fd.append('image',b64);if(name)fd.append('name',String(name).replace(/[^\w.-]/g,'_').slice(0,60));
     const ct=new AbortController(),t=setTimeout(()=>ct.abort(),90000);
-    const r=await fetch((location.hostname.endsWith('.vercel.app')?'/api/imgbb':'https://akanoplus.vercel.app/api/imgbb'),{method:'POST',body:fd,signal:ct.signal});
+    const r=await fetch('https://api.imgbb.com/1/upload?key='+encodeURIComponent(k),{method:'POST',body:fd,signal:ct.signal});
     clearTimeout(t);const j=await r.json();
     return(j&&j.success&&j.data&&(j.data.display_url||j.data.url))||'';
   }catch(e){return''}
