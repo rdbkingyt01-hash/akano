@@ -8011,3 +8011,14 @@ html body .akk-p b,html body .crs-r b{flex:0 1 auto!important;margin:0!important
 </style>
 <script>document.addEventListener('click',e=>{const c=e.target.closest('#sp [data-cpo]');if(!c)return;const q=document.getElementById('spq');if(!q||!q.value.trim())return;const n=(q.value.trim()[0]==='@'?'@':'')+c.dataset.cpo;try{let h=JSON.parse(localStorage.akSh||'[]');h=[n,...h.filter(x=>String(x).replace(/^@+/,'').toLowerCase()!==c.dataset.cpo)];localStorage.akSh=JSON.stringify(h.slice(0,12))}catch{}},true);
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('qx')&&d.open)d.querySelectorAll('[data-qd]').forEach(p=>{const b=p.nextElementSibling;if(b&&b.hasAttribute('data-qmo')&&p.scrollHeight>p.clientHeight+2)b.hidden=false})},true);</script>
+
+<style>
+html body #app .dq-l .dq-r,html body #app .dq-l .dq-r+.dq-r{background:#fff!important;border:0!important;outline:0!important;box-shadow:none!important}
+html body #app .dq-l .dq-i{background:#f2f2f4!important;border:0!important}
+html body #app .dq-r .dq-c,html body #app .dq-r .dq-c:active{border:0!important;outline:0!important;box-shadow:none!important;background:#ececef!important;color:#666!important;-webkit-text-fill-color:currentColor!important}
+html body #app .dq-r .dq-c.rd{background:#111!important;color:#fff!important}
+html body #app .dq-r .dq-c.ad{background:#1cb0f6!important;color:#fff!important}
+html body #app .dq-r .dq-c.cl{background:#ececef!important;color:#9a9a9a!important}
+</style>
+
+<style>html body #app .dq-hd h2{display:none!important}html body #app .dq-hd{justify-content:flex-end!important}</style>
