@@ -3935,12 +3935,12 @@ $('#sq').innerHTML=ic('search');
 const SPH={get(){try{return JSON.parse(localStorage.akSh||'[]').filter(x=>typeof x==='string')}catch{return[]}},set(a){try{localStorage.akSh=JSON.stringify(a.slice(0,12))}catch{}},add(q){q=String(q||'').trim();if(!q)return;this.set([q,...this.get().filter(x=>x.toLowerCase()!==q.toLowerCase())])}};
 let spOn=false,spTok=0,spD=0,spSd=null;
 /* creator accounts in search: only verified creators (auto 2×10K views or admin-given) */
-function crSrch(hit,vl,fl){try{const ns=new Set([...VSET,...CRALL]),vf=new Set(VSET),ad=q=>{};
+function crSrch(hit,vl,fl){try{const ns=new Set([...VSET,...CRALL,...(window.akPRE||[])]),vf=new Set(VSET),ad=q=>{};
  (vl||[]).forEach(x=>ownerL(x).forEach(ad));Object.values(comics||{}).forEach(x=>{try{crL(x).forEach(ad)}catch{}});(fl||[]).forEach(x=>{ad([x.owner,x.owv]);ad([x.owner2,x.owv2])});
  const ls=n=>{try{const c=JSON.parse(localStorage['akCrD_'+n]||'null');return(c&&c.d)||null}catch{return null}};
  const cr=[...ns].filter(n=>n&&n!=='akano'&&hit(n)&&!(ls(n)||{}).moved).slice(0,6);if(!cr.length)return'';
  return `<div class=sx><div><h2>${T('ক্রিয়েটর','Creators')}</h2></div></div><div class=crs-l>${cr.map(n=>{const pic=(ls(n)||{}).pic||'';return `<button type=button class=crs-r data-cpo="${esc(n)}"><span class="crs-a${pic?'':' crs-d'}"${pic?` style="background-image:url('${esc(pic)}')"`:''}>${pic?'':redAv(40)}</span><b>@${esc(n)}${vf.has(n)?vtk():''}</b></button>`}).join('')}</div>`}catch{return''}}
-async function crSrchV(hit){try{const ns=[...new Set([...VSET,...CRALL])].filter(n=>n&&n!=='akano'&&hit(n)).slice(0,8),vf=new Set(VSET),ok=[];
+async function crSrchV(hit){try{const ns=[...new Set([...VSET,...CRALL,...(window.akPRE||[])])].filter(n=>n&&n!=='akano'&&hit(n)).slice(0,8),vf=new Set(VSET),ok=[];
  await Promise.all(ns.map(async n=>{try{const d=await window.crDoc(n);if(d&&d.uid&&!d.moved)ok.push([n,d])}catch{}}));
  ok.sort((a,b)=>ns.indexOf(a[0])-ns.indexOf(b[0]));const cr=ok.slice(0,6);if(!cr.length)return'';
  return `<div class=sx><div><h2>${T('ক্রিয়েটর','Creators')}</h2></div></div><div class=crs-l>${cr.map(([n,d])=>`<button type=button class=crs-r data-cpo="${esc(n)}"><span class="crs-a${d.pic?'':' crs-d'}"${d.pic?` style="background-image:url('${esc(d.pic)}')"`:''}>${d.pic?'':redAv(40)}</span><b>@${esc(n)}${(vf.has(n)||d.ver)?vtk():''}</b></button>`).join('')}</div>`}catch{return''}}
@@ -3984,7 +3984,8 @@ async function spRender(commit){const q=$('#spq'),L=$('#spl');if(!q||!L)return;c
   try{if(vm.length)vv={...vv,...await vviews(vm.map(x=>x.id))}}catch{}
   if(!cur())return 0;
   let out='';
-  out+=await crSrchV(hit);
+  try{const p=v.trim().replace(/^@+/,'').toLowerCase();window.akPRE=[];if(/^[a-z0-9_.]{2,20}$/.test(p)){const F=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');const r=await F.getDocs(F.query(F.collection(db,'creators'),F.where('u','>=',p),F.where('u','<=',p+'\uf8ff'),F.limit(8)));window.akPRE=r.docs.map(x=>x.id)}}catch{}
+   if(!cur())return 0;out+=await crSrchV(hit);
   try{const q0=v.trim().replace(/^@+/,'').toLowerCase();if(PF_RE.test(q0)&&window.crDoc&&out.indexOf('data-cpo="'+q0+'"')<0){const c0=await window.crDoc(q0);if(c0&&c0.uid&&!c0.moved)out=`<div class=sx><div><h2>${T('ক্রিয়েটর','Creators')}</h2></div></div><div class=crs-l><button type=button class=crs-r data-cpo="${esc(q0)}"><span class="crs-a${c0.pic?'':' crs-d'}"${c0.pic?` style="background-image:url('${esc(c0.pic)}')"`:''}>${c0.pic?'':redAv(40)}</span><b>@${esc(q0)}</b>${c0.ver?vtk():''}</button></div>`+out}}catch{}
   if(cm.length){try{out+=`<div class=sx><div><h2>${T('কমিকস','Comics')}</h2></div></div><div class="rail comic-list">${collapse(cm).slice(0,12).map(cardOf).join('')}</div>`}catch{}}
   if(fm.length)out+=`<div class=sx><div><h2>${FCUP}${esc(CLP.ttl||'Flicks')}<span class="flk-bt">Beta</span></h2></div></div><div class="flk-rail">${fm.slice(0,4).map(c=>flkCard(c)).join('')}</div>`;
@@ -4059,6 +4060,7 @@ async function openComments(kind,ref,opt){opt=opt||{};const host=opt.host||null;
   const n=pfGet().u,em=q('#cme'),bad=x=>{em.textContent=x};
   const m=ta.value.replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').replace(/\n{3,}/g,'\n\n').trim().slice(0,MAXC);
   if(q('#cmh').value)return;
+  {let p={};try{p=JSON.parse(localStorage.akProf||'{}')||{}}catch{}if(!p.u)return bad(T('কমেন্ট করতে আগে প্রোফাইল তৈরি করুন।','Create a profile first to comment.'));}
   if(n.length<2)return bad(T('আগে প্রোফাইলে একটি নাম দিন।','Set a name in your profile first.'));
   if(m.length<2)return bad(T('মন্তব্য লিখুন।','Write a comment.'));
   if(wc(m)>MAXW)return bad(T('সর্বোচ্চ '+bn(MAXW)+' শব্দ লেখা যাবে।','Maximum '+MAXW+' words.'));
@@ -4095,7 +4097,7 @@ async function settings(){
   <div class=st-top><button class=st-c data-go=home aria-label="${T('ফিরে যান','Back')}">${ic('arrow')}</button><h1>${T('সেটিংস','Settings')}</h1><span class=st-c style="visibility:hidden"></span></div>
   ${pfRow()}
   <div class=st-g>
-   <div class=st-row id=stLangW>${ic('globe')}<span>${T('ভাষা','Language')}</span><button type=button id=stLang class="lg-v notranslate" translate=no>${(window.akGTN||{})[localStorage.akGT]||(en?'English':'বাংলা')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lg-m notranslate" translate=no><button type=button data-l=bn class="${en||localStorage.akGT?'':'on'}">বাংলা<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type=button data-l=en class="${en&&!localStorage.akGT?'on':''}">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>${Object.entries(window.akGTN||{}).map(([k,v])=>'<button type="button" data-gt="'+k+'" translate="no">'+v+'</button>').join('')}</div></div>
+   <div class=st-row id=stLangW>${ic('globe')}<span>${T('ভাষা','Language')}</span><button type=button id=stLang class="lg-v notranslate" translate=no>${(window.akGTN||{})[localStorage.akGT]||(en?'English':'বাংলা')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lg-m notranslate" translate=no><button type=button data-l=bn class="${en||localStorage.akGT?'':'on'}">বাংলা<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type=button data-l=en class="${en&&!localStorage.akGT?'on':''}">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>${Object.entries(window.akGTN||{}).map(([k,v])=>'<button type="button" data-gt="'+k+'" translate="no" class="'+(localStorage.akGT===k?'on':'')+'">'+v+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>').join('')}</div></div>
    <button type=button class=st-up data-go=premium><span class=st-upi><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-linecap=round aria-hidden=true><path d="M10 5v10M5 10h10" stroke-width=3.4 /><path d="M18.5 16.1v4.8M16.1 18.5h4.8" stroke-width=2.3 /></svg></span><span class=st-upt><b>Akano Plus</b><small>${isPrem()?(dl()<=5?T(bn(dl())+' দিন বাকি · নবায়ন করুন',dl()+' days left · renew'):T('সক্রিয় · ধন্যবাদ!','Active · thank you!')):T('বিজ্ঞাপনমুক্ত · সব পেইড অ্যানিমেশন ও কমিকস','Ad-free · all paid animation & comics')}</small></span><span class=st-upb><i><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 19V6M6 11l6-6 6 6"/></svg></i>${isPrem()?(dl()<=5?T('নবায়ন','Renew'):T('দেখুন','View')):T('আপগ্রেড','Upgrade')}</span></button>
    ${row('ct:bookmark','Saved','saved')}
    ${row('ct:calendar',T('ডেইলি কোয়েস্ট','Daily Quests'),'news')}
@@ -4578,7 +4580,8 @@ async function home(){
    try{if(vm.length)vv={...vv,...await vviews(vm.map(x=>x.id))}}catch{}
    if(!cur())return;
    let out='';
-   out+=await crSrchV(hit);
+   try{const p=v.trim().replace(/^@+/,'').toLowerCase();window.akPRE=[];if(/^[a-z0-9_.]{2,20}$/.test(p)){const F=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');const r=await F.getDocs(F.query(F.collection(db,'creators'),F.where('u','>=',p),F.where('u','<=',p+'\uf8ff'),F.limit(8)));window.akPRE=r.docs.map(x=>x.id)}}catch{}
+   if(!cur())return 0;out+=await crSrchV(hit);
    if(cm.length){try{out+=`<div class=sx><div><h2>কমিকস</h2></div></div><div class="rail comic-list">${collapse(cm).slice(0,12).map(cardOf).join('')}</div>`}catch{}}
    if(vm.length)out+=`<div class=sx><div><h2>ভিডিও</h2></div></div><div class="vg hfl">${vm.map(vCard).join('')}</div>`;
    $('#sr').innerHTML=out||(bad&&!cm.length?'<p class="ld emp e-error">লোড করা যায়নি।</p>':'<p class="ld emp e-search">কিছু পাওয়া যায়নি।</p>')};
@@ -4978,7 +4981,7 @@ addEventListener('click',e=>{if(!e.target.closest)return;
 },true);
 addEventListener('storage',e=>{if(e.key==='akKeep'||e.key==='akKeepC')later()});
 setTimeout(()=>{new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});later()},0)}
-const vtk=()=>'<svg class=vtk viewBox="0 0 24 24" role=img aria-label="Verified"><circle cx="12" cy="12" r="8.6" style="fill:#F5392F"/><circle cx="12" cy="12" r="9.3" fill="none" stroke="#F5392F" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.2"/><path d="M7.6 12.2l3 3 5.8-5.8" fill="none" stroke="#14300f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const vtk=()=>'<svg class=vtk viewBox="0 0 24 24" role=img aria-label="Verified"><path d="M23.05 12.00 L22.97 12.57 L22.74 13.13 L22.39 13.65 L21.98 14.12 L21.56 14.56 L21.19 14.98 L20.89 15.41 L20.70 15.88 L20.61 16.38 L20.57 16.95 L20.56 17.56 L20.51 18.18 L20.39 18.80 L20.16 19.35 L19.82 19.82 L19.35 20.16 L18.80 20.39 L18.18 20.51 L17.56 20.56 L16.95 20.57 L16.38 20.61 L15.88 20.70 L15.41 20.89 L14.98 21.19 L14.56 21.56 L14.12 21.98 L13.65 22.39 L13.13 22.74 L12.57 22.97 L12.00 23.05 L11.43 22.97 L10.87 22.74 L10.35 22.39 L9.88 21.98 L9.44 21.56 L9.02 21.19 L8.59 20.89 L8.12 20.70 L7.62 20.61 L7.05 20.57 L6.44 20.56 L5.82 20.51 L5.20 20.39 L4.65 20.16 L4.18 19.82 L3.84 19.35 L3.61 18.80 L3.49 18.18 L3.44 17.56 L3.43 16.95 L3.39 16.38 L3.30 15.88 L3.11 15.41 L2.81 14.98 L2.44 14.56 L2.02 14.12 L1.61 13.65 L1.26 13.13 L1.03 12.57 L0.95 12.00 L1.03 11.43 L1.26 10.87 L1.61 10.35 L2.02 9.88 L2.44 9.44 L2.81 9.02 L3.11 8.59 L3.30 8.12 L3.39 7.62 L3.43 7.05 L3.44 6.44 L3.49 5.82 L3.61 5.20 L3.84 4.65 L4.18 4.18 L4.65 3.84 L5.20 3.61 L5.82 3.49 L6.44 3.44 L7.05 3.43 L7.62 3.39 L8.12 3.30 L8.59 3.11 L9.02 2.81 L9.44 2.44 L9.88 2.02 L10.35 1.61 L10.87 1.26 L11.43 1.03 L12.00 0.95 L12.57 1.03 L13.13 1.26 L13.65 1.61 L14.12 2.02 L14.56 2.44 L14.98 2.81 L15.41 3.11 L15.88 3.30 L16.38 3.39 L16.95 3.43 L17.56 3.44 L18.18 3.49 L18.80 3.61 L19.35 3.84 L19.82 4.18 L20.16 4.65 L20.39 5.20 L20.51 5.82 L20.56 6.44 L20.57 7.05 L20.61 7.62 L20.70 8.12 L20.89 8.59 L21.19 9.02 L21.56 9.44 L21.98 9.88 L22.39 10.35 L22.74 10.87 L22.97 11.43Z" fill="#5BC83F"/><path d="M7.6 12.4l3 3 5.8-6.4" fill="none" stroke="#17330f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ownerH=x=>{const a=ownerL(x),f=a[0],nm=q=>'<span class=own'+(a.length===1?' data-cpo='+esc(String(q[0]).toLowerCase()):'')+'>'+esc('@'+q[0])+'</span>'+(q[1]?vtk():'');return a.length>1?`<span class=ow2 role=button tabindex=0 data-ow2="${esc(JSON.stringify(a))}">${nm(f)}<em>+${a.length-1}</em></span>`:nm(f)};
 const crL=c=>{const a=[[c&&c.creator,c&&c.crv],[c&&c.creator2,c&&c.crv2]].map(([n,v])=>{n=String(n||'').trim().replace(/^@+/,'');return[n,!!v||vsN(n)]}).filter(q=>q[0]);return a.length?a:(c&&c.orig?[['akanooriginal',true]]:a)};
 const crTxt=c=>crL(c).map(q=>'@'+q[0]).join(' & ');
@@ -5293,7 +5296,7 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
    finish:async d=>{const u=d.u.toLowerCase(),em=d.email.toLowerCase();let cu=null;
     try{if((await getDoc(doc(db,'creators',u))).exists())return T('এই ইউজারনেম নেওয়া হয়ে গেছে','Username already taken.');
      try{cu=(await createUserWithEmailAndPassword(crAuth,em,d.p)).user}catch(e){const c=aErr(e);if(c==='email-already-in-use'){try{cu=(await signInWithEmailAndPassword(crAuth,em,d.p)).user}catch{return T('এই Gmail-এ আগে থেকেই অ্যাকাউন্ট আছে। লগইন করুন, অথবা লগইন পেজ থেকে পাসওয়ার্ড রিসেট করুন।','This Gmail already has an account. Log in, or reset the password from the log in page.')}}else return aMsg(c)}
-     let pic0=d.pic||'';if(/^data:/.test(pic0)){pic0=await window.akImgbb(pic0,'pic-'+u)||''}
+     let pic0=d.pic||'';if(/^data:/.test(pic0)){pic0=await window.akImgbb(pic0,'pic-'+u)||'';if(!pic0)aToast(T('ছবি আপলোড হয়নি, প্রোফাইল থেকে আবার দিন','Photo upload failed. Add it again from your profile.'))}
      const sRef=doc(crDb,'creatorSecret',cu.uid);let hasS=false;try{hasS=(await getDoc(sRef)).exists()}catch{}const bt=writeBatch(crDb);if(!hasS)bt.set(sRef,{ref:a.ref,u});bt.set(doc(crDb,'creators',u),{u,uid:cu.uid,t:Date.now(),...(pic0?{pic:pic0}:{})});await bt.commit();
      try{await updateProfile(cu,{displayName:u})}catch{}
      LSs('akCrS',{u});LSs('akCrA',null);try{await window.crDoc(u,1)}catch{}return''
@@ -5353,6 +5356,7 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
       const nd={u:nu,uid:cu.uid,t:f.t||Date.now(),prev:[u0,...(Array.isArray(f.prev)?f.prev:[])].filter(z=>z!==nu).slice(0,10)};
       {const pc=up.pic!==undefined?up.pic:(f.pic||'');if(pc)nd.pic=pc}{const cv0=up.cover!==undefined?up.cover:(f.cover||'');if(cv0)nd.cover=cv0}{const bo=up.bio!==undefined?up.bio:(f.bio||'');if(bo)nd.bio=bo}{const cn0=up.cn!==undefined?up.cn:(f.cn||'');if(cn0)nd.cn=cn0}if(f.ver)nd.ver=true;
       b.set(doc(crDb,'creators',nu),nd);await b.commit();try{await updateProfile(cu,{displayName:nu})}catch{}LSs('akCrS',{u:nu})}
+      try{for(const k of[u0,nu]){delete crDocC[k];localStorage.removeItem('akCrD_'+k)}}catch{}
      try{localStorage.removeItem('akCrD_'+u0);localStorage.removeItem('akCrD_'+nu)}catch{}try{const pp=JSON.parse(localStorage.akProf||'null')||{};pp.u=nu;pp.cr=1;pp.pic=(up.pic!==undefined?up.pic:(f.pic||''));localStorage.akProf=JSON.stringify(pp);localStorage.akUn=nu;pfHdr()}catch{}
      if(d.p){try{await updatePassword(cu,d.p)}catch{return T('প্রোফাইল সেভ হয়েছে, কিন্তু পাসওয়ার্ড বদলানো যায়নি। আবার চেষ্টা করুন।','Profile saved, but the password could not be changed. Try again.')}}
      return''}catch(e){const c=aErr(e);try{console.error('creator save failed',e)}catch{}return c==='permission-denied'?T('সেভ হয়নি (permission-denied)। Firestore Rules আপডেট করা আছে কি না দেখুন।','Could not save (permission-denied). Check that the Firestore rules are updated.'):aMsg(c)}},
@@ -5550,7 +5554,7 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
   shut();ov=document.createElement('div');ov.id='cpf';document.documentElement.classList.add('clp-on');
   ov.innerHTML='<div class=cpf-in><button type=button class=cpf-bk data-bk aria-label="Back">'+BK+'</button><p class=cpf-em>'+T('লোড হচ্ছে...','Loading...')+'</p></div>';
   document.body.appendChild(ov);
-  const me=ov;me.onclick=ev=>{if(ev.target.closest('[data-bk]'))shut()};
+  const me=ov;window.crDoc(u).then(d=>{const em=me.querySelector('.cpf-em');if(!d||!em)return;em.insertAdjacentHTML('beforebegin','<div style="text-align:center;padding-top:90px">'+(d.pic?'<img src="'+esc(d.pic)+'" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover">':'')+'<h2>@'+esc(d.u)+(d.ver?vtk():'')+'</h2></div>')}).catch(()=>{});me.onclick=ev=>{if(ev.target.closest('[data-bk]'))shut()};
   let r;try{r=await window.cpStats(u)}catch{r=null}
   if(ov!==me)return;
   let dcOk=false;try{const dc=await window.crDoc(u);dcOk=!!(dc&&!dc.moved)}catch{}if(ov!==me)return;if(!r||!dcOk){shut();aToast(T('এই ক্রিয়েটরের প্রোফাইল পাওয়া যায়নি','This creator has no public profile'));return}
@@ -8005,3 +8009,5 @@ html body .dq-l .dq-r{background:#f5f5f3;border:0;border-radius:22px;padding:10p
 html body .dq-l .dq-i{width:46px;height:46px;flex:none;background:#fff;border-radius:16px;display:grid;place-items:center}html body .dq-l .dq-i>*{max-width:26px;max-height:26px}
 </style>
 <script>(()=>{const done=new WeakSet();new MutationObserver(()=>document.querySelectorAll('.crs-r[data-cpo] .crs-d').forEach(async a=>{if(done.has(a)||!window.crDoc)return;done.add(a);try{const d=await window.crDoc(a.closest('[data-cpo]').dataset.cpo);if(d&&d.pic){a.style.backgroundImage='url("'+d.pic.replace(/"/g,'%22')+'")';a.innerHTML='';a.classList.remove('crs-d')}}catch{}})).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+
+<style>html body .vtk path:first-of-type{fill:#F0392F!important}</style>
