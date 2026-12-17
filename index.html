@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://www.googletagmanager.com https://cdnjs.cloudflare.com https://player.vimeo.com https://www.google.com https://www.recaptcha.net https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://translate.google.com https://*.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://*.firebaseio.com wss://*.firebaseio.com https://api.imgbb.com https://*.ibb.co https://images.weserv.nl https://vimeo.com https://*.vimeo.com https://*.wikipedia.org https://*.workers.dev https://api.open-meteo.com https://geocoding-api.open-meteo.com https://open.er-api.com https://api.aladhan.com https://restcountries.com; frame-src https://translate.google.com https://player.vimeo.com https://www.google.com https://www.recaptcha.net https://www.youtube-nocookie.com https://www.youtube.com https://www.dailymotion.com https://geo.dailymotion.com https://www.facebook.com https://web.facebook.com https://www.tiktok.com https://www.instagram.com https://streamable.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; manifest-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://www.googletagmanager.com https://cdnjs.cloudflare.com https://player.vimeo.com https://www.google.com https://www.recaptcha.net https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://translate.google.com https://*.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://*.firebaseio.com wss://*.firebaseio.com https://akanoplus.vercel.app https://api.imgbb.com https://*.ibb.co https://images.weserv.nl https://vimeo.com https://*.vimeo.com https://*.wikipedia.org https://*.workers.dev https://api.open-meteo.com https://geocoding-api.open-meteo.com https://open.er-api.com https://api.aladhan.com https://restcountries.com; frame-src https://translate.google.com https://player.vimeo.com https://www.google.com https://www.recaptcha.net https://www.youtube-nocookie.com https://www.youtube.com https://www.dailymotion.com https://geo.dailymotion.com https://www.facebook.com https://web.facebook.com https://www.tiktok.com https://www.instagram.com https://streamable.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; manifest-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display="none"}}</script>
 <title>Akanoplus</title>
@@ -3623,7 +3623,7 @@ html body .crs-a.crs-d svg,html body .cpv-av.d svg{display:block;width:100%;heig
 </style>
 <script>
 /* imgbb: paste your imgbb API key below (https://api.imgbb.com). All user images (creator profile pic, cover, submissions) upload here; falls back to old method if key empty/fails. */
-window.AK_IMGBB_KEY=window.AK_IMGBB_KEY||'5486f519fe859e46f895428b61090a68';
+window.AK_IMGBB_KEY='server';
 window.akImgbb=async function(src,name){
   const k=window.AK_IMGBB_KEY;if(!k||k==='PASTE_IMGBB_API_KEY')return'';
   try{
@@ -3634,7 +3634,7 @@ window.akImgbb=async function(src,name){
     if(!b64)return'';
     const fd=new FormData();fd.append('image',b64);if(name)fd.append('name',String(name).replace(/[^\w.-]/g,'_').slice(0,60));
     const ct=new AbortController(),t=setTimeout(()=>ct.abort(),90000);
-    const r=await fetch('https://api.imgbb.com/1/upload?key='+encodeURIComponent(k),{method:'POST',body:fd,signal:ct.signal});
+    const r=await fetch((location.hostname.endsWith('.vercel.app')?'/api/imgbb':'https://akanoplus.vercel.app/api/imgbb'),{method:'POST',body:fd,signal:ct.signal});
     clearTimeout(t);const j=await r.json();
     return(j&&j.success&&j.data&&(j.data.display_url||j.data.url))||'';
   }catch(e){return''}
@@ -8022,3 +8022,35 @@ html body #app .dq-r .dq-c.cl{background:#ececef!important;color:#9a9a9a!importa
 </style>
 
 <style>html body #app .dq-hd h2{display:none!important}html body #app .dq-hd{justify-content:flex-end!important}</style>
+
+<style>html body #app .dq-i{background:transparent!important;border:0!important;box-shadow:none!important}
+.pl{margin:12px 16px;padding:16px;border-radius:26px;background:#fff;color:#111}.pl h3{margin:6px 0 10px;font-size:17px}.pl small{color:#888}
+.pl button,.pls button,.pls input{display:block;width:100%;box-sizing:border-box;border:0;border-radius:16px;background:#f0f0f3;color:#111;font:600 15px inherit;padding:13px 16px;margin:8px 0;text-align:left}
+.pl button{background:linear-gradient(90deg,#d9efff var(--p,0%),#f0f0f3 var(--p,0%))}.pl svg{width:30px;height:30px;vertical-align:-8px}
+.pls{position:fixed;inset:0;z-index:99999;background:#0007;display:flex;align-items:flex-end}.pls>div{background:#fff;color:#111;width:100%;border-radius:28px 28px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom,0px))}.pls .go{background:#111;color:#fff;text-align:center}</style>
+<script type="module">
+import{getApp}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';import{getAuth,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import{getFirestore,collection,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,increment,query,limit,Timestamp}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const bn=()=>localStorage.akLang!=='en',T=(b,e)=>bn()?b:e,esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const ICON='<svg viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="11" fill="#b8efff"/><g stroke="#0a6fe0" stroke-width="5" stroke-linecap="round"><path d="M10 22v-6M16 22V10M22 22v-9"/></g></svg>';
+let db,cdb,au,me='',list=[],ok=false;
+function sheet(html){const w=document.createElement('div');w.className='pls';w.innerHTML='<div>'+html+'</div>';w.onclick=e=>{if(e.target===w)w.remove()};document.body.appendChild(w);return w}
+async function load(){try{const r=await getDocs(query(collection(db,'polls'),limit(20)));list=[];r.forEach(d=>{const p=d.data();if(p.exp.toMillis()>Date.now())list.push({id:d.id,...p});else deleteDoc(d.ref).catch(()=>{})});paint()}catch{}}
+function paint(){const app=document.getElementById('app');if(!app)return;const chip=[...app.querySelectorAll('button')].find(b=>/^(Series|সিরিজ)$/.test(b.textContent.trim()));let box=document.getElementById('plbox');
+ if(!chip||!chip.offsetParent){box?.remove();return}
+ const live=list.filter(p=>p.exp.toMillis()>Date.now());const key=JSON.stringify([live,bn(),live.map(p=>localStorage['pv_'+p.id])]);
+ if(box&&box.dataset.k===key)return;if(!box){box=document.createElement('div');box.id='plbox';chip.parentElement.after(box)}box.dataset.k=key;
+ box.innerHTML=live.map(p=>{const v=localStorage['pv_'+p.id],n=p.o.map((_,i)=>p['n'+i]||0),all=n.reduce((a,b)=>a+b,0);return '<div class="pl notranslate">'+ICON+' <b>@'+esc(p.u)+'</b><h3>'+esc(p.q)+'</h3>'+p.o.map((o,i)=>{const pc=v!==undefined&&all?Math.round(n[i]*100/all):0;return '<button data-p="'+p.id+'" data-i="'+i+'" style="--p:'+pc+'%">'+esc(o)+(v!==undefined?' · '+pc+'%'+(+v===i?' ✓':''):'')+'</button>'}).join('')+'<small>'+all+T(' ভোট · বাকি ',' votes · ')+Math.ceil((p.exp.toMillis()-Date.now())/36e5)+T(' ঘণ্টা','h left')+'</small></div>'}).join('')}
+document.addEventListener('click',async e=>{const b=e.target.closest('#plbox button[data-p]');if(!b)return;const k='pv_'+b.dataset.p;if(localStorage[k]!==undefined)return;const i=+b.dataset.i;localStorage[k]=i;
+ try{await updateDoc(doc(db,'polls',b.dataset.p),{['n'+i]:increment(1)});const p=list.find(x=>x.id===b.dataset.p);p['n'+i]=(p['n'+i]||0)+1}catch{localStorage.removeItem(k)}paint()});
+function form(){const w=sheet('<h3>'+ICON+' '+T('নতুন পোল (১২ ঘণ্টা)','New poll (12 hours)')+'</h3><input maxlength=120 placeholder="'+T('প্রশ্ন','Question')+'">'+[1,2,3,4].map(i=>'<input maxlength=60 placeholder="'+T('অপশন ','Option ')+i+'">').join('')+'<button class=go>'+T('পোস্ট করুন','Post')+'</button><small></small>');
+ w.querySelector('.go').onclick=async()=>{const [q,...o]=[...w.querySelectorAll('input')].map(x=>x.value.trim()),op=o.filter(Boolean),m=w.querySelector('small');if(!q||op.length<2){m.textContent=T('প্রশ্ন ও অন্তত ২টা অপশন দিন','Add a question and 2 options');return}
+  try{await setDoc(doc(cdb,'polls',me),{u:me,q,o:op,n0:0,n1:0,n2:0,n3:0,exp:Timestamp.fromMillis(Date.now()+12*36e5-6e4)});localStorage.removeItem('pv_'+me);w.remove();load()}catch{m.textContent=T('পোস্ট হয়নি। আগের পোল চালু থাকতে পারে।','Not posted. Your previous poll may still be live.')}}}
+document.addEventListener('click',e=>{const b=e.target.closest('#pfUp');if(!b||!me||!au?.currentUser||b.dataset.pass){if(b)delete b.dataset.pass;return}e.preventDefault();e.stopImmediatePropagation();
+ const w=sheet('<button>'+T('কনটেন্ট আপলোড','Upload content')+'</button><button>'+ICON+' '+T('পোল','Poll')+'</button>'),x=w.querySelectorAll('button');x[0].onclick=()=>{w.remove();b.dataset.pass=1;b.click()};x[1].onclick=async()=>{w.remove();if(ok)return form();
+  try{ok=(await getDoc(doc(cdb,'pollOk',me))).exists();if(ok)return form()}catch{}
+  const a=sheet('<h3>'+ICON+' '+T('পোল দেওয়ার অনুমতি','Poll access')+'</h3><button class=go>'+T('আবেদন করুন','Apply')+'</button><small></small>');
+  a.querySelector('.go').onclick=async()=>{const m=a.querySelector('small');try{await setDoc(doc(cdb,'pollReq',me),{u:me,t:Date.now()});m.textContent=T('আবেদন পাঠানো হয়েছে। অনুমোদনের অপেক্ষা করুন।','Sent. Wait for approval.')}catch{m.textContent=T('আগেই আবেদন করেছেন, অথবা পাঠানো যায়নি।','Already applied, or it could not be sent.')}}}},true);
+(function start(){try{db=getFirestore(getApp());cdb=getFirestore(getApp('cr'));au=getAuth(getApp('cr'))}catch{return setTimeout(start,500)}
+ onAuthStateChanged(au,async()=>{ok=false;try{me=JSON.parse(localStorage.akCrS||'{}').u||'';if(au.currentUser&&me)ok=(await getDoc(doc(cdb,'pollOk',me))).exists()}catch{}});load();setInterval(paint,1500);setInterval(load,6e4)})();
+</script>
