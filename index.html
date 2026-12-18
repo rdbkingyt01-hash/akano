@@ -4098,7 +4098,7 @@ async function settings(){
  $('#app').innerHTML=`<div class="sec stg-page">
   <div class=st-top><button class=st-c data-go=home aria-label="${T('ফিরে যান','Back')}">${ic('arrow')}</button><h1>${T('সেটিংস','Settings')}</h1><span class=st-c style="visibility:hidden"></span></div>
   ${pfRow()}
-  <div class=st-g>
+  <h3 class=st-h>${T('সাধারণ','General')}</h3><div class=st-g>
    <div class=st-row id=stLangW>${ic('globe')}<span>${T('ভাষা','Language')}</span><button type=button id=stLang class="lg-v notranslate" translate=no>${(window.akGTN||{})[localStorage.akGT]||(en?'English':'বাংলা')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lg-m notranslate" translate=no><button type=button data-l=bn class="${en||localStorage.akGT?'':'on'}">বাংলা<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type=button data-l=en class="${en&&!localStorage.akGT?'on':''}">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>${Object.entries(window.akGTN||{}).map(([k,v])=>'<button type="button" data-gt="'+k+'" translate="no" class="'+(localStorage.akGT===k?'on':'')+'">'+v+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>').join('')}</div></div>
    <button type=button class=st-up data-go=premium><span class=st-upi><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-linecap=round aria-hidden=true><path d="M10 5v10M5 10h10" stroke-width=3.4 /><path d="M18.5 16.1v4.8M16.1 18.5h4.8" stroke-width=2.3 /></svg></span><span class=st-upt><b>Akano Plus</b><small>${isPrem()?(dl()<=5?T(bn(dl())+' দিন বাকি · নবায়ন করুন',dl()+' days left · renew'):T('সক্রিয় · ধন্যবাদ!','Active · thank you!')):T('বিজ্ঞাপনমুক্ত · সব পেইড অ্যানিমেশন ও কমিকস','Ad-free · all paid animation & comics')}</small></span><span class=st-upb><i><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 19V6M6 11l6-6 6 6"/></svg></i>${isPrem()?(dl()<=5?T('নবায়ন','Renew'):T('দেখুন','View')):T('আপগ্রেড','Upgrade')}</span></button>
    ${row('ct:bookmark','Saved','saved')}
@@ -4109,20 +4109,20 @@ async function settings(){
    <button class="st-row" id=stDs type=button>${ctile('saver')}<span>${T('ডেটা সেভার','Data saver')}</span><i class="st-sw${DS()?' on':''}" role=switch aria-checked="${DS()}"></i></button>
    <button class="st-row" id=stAp type=button>${PS('<path d="M4.6 8.4h14.8l-1.5 11.2a3 3 0 01-3 2.6H9.1a3 3 0 01-3-2.6z" fill="#3DB8FF"/><rect x="3.4" y="2.6" width="17.2" height="5.4" rx="2.4" fill="#14141A"/><rect x="6" y="12.6" width="12" height="3.4" rx="1.2" fill="#14141A" opacity=".9"/>')}<span>${T('পরের পর্ব অটোপ্লে','Autoplay next episode')}</span><i class="st-sw${AP()?' on':''}" role=switch aria-checked="${AP()}"></i></button>
   </div>
-  <div class=st-g>
+  <h3 class=st-h>${T('আরও','More')}</h3><div class=st-g>
    ${row('fragiks','Fragiks','faq')}
    ${row('ct:heart',T('আমাদের সাপোর্ট করুন','Support us'),'support')}
    ${row('creator',T('আপলোড','Upload'),'submit')}
   </div>
-  <div class=st-g>
+  <h3 class=st-h>${T('যোগাযোগ','Contact')}</h3><div class=st-g>
    ${lnk(FBX,T('ফেসবুক পেজ','Facebook Page'),'https://www.facebook.com/share/1Dakj9PjWA/')}
    ${lnk(FBX,T('ফেসবুক গ্রুপ','Facebook Group'),FBG)}
    ${lnk(ctile('mail'),T('ইমেইল','Email'),'mailto:help.akano@gmail.com')}
   </div>
-  <div class=st-g>
+  <h3 class=st-h>${T('অ্যাপ','App')}</h3><div class=st-g>
    ${pwaBtn()?(pwaInst()?`<button class=st-row id=pwaO type=button>${ic('arrow')}<span>Visit</span>${ic('chev')}</button>`:`<button class=st-row id=pwaI type=button>${ic('dl')}<span>Install</span>${ic('chev')}</button>`):''}
   </div>
-  <div class=st-g>
+  <h3 class=st-h>${T('সম্পর্কে','About')}</h3><div class=st-g>
    ${row('ct:info',T('Akano সম্পর্কে','About Akano'),'about')}
   </div>
   ${crSessU()?`<div class=st-g><button class=st-row id=stOut type=button><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4M15 8l4 4-4 4M19 12H9"/></svg><span>${T('লগ আউট','Log out')}</span></button></div>`:''}
@@ -4942,7 +4942,7 @@ function secs(){
    try{cmPaint()}catch{}}
  }else{h.classList.remove('akon-h','akon-v','akon-c');if(d){d.remove();d=null}}
  /* ৩ জনের কম ক্রিয়েটর কিপ থাকলে: কনটেন্টের নিচে (Coming soon-এরও নিচে) pfp + @username + কিপ বাটন, ভিউ বেশি যাদের তারা আগে; না থাকলে কিছুই না */
- const cd=(!pend&&kv.length<3&&(kind!=='h'||on))?cands(kind):[];
+ const cd=(!pend&&kv.length<3&&(kind!=='h'||on))?cands(kind).filter(x=>{try{return!(JSON.parse(localStorage.akkHide||'[]')).includes(x[0])}catch{return true}}):[];
  if(!cd.length){if(sp){sp.remove();sp=null}}
  else{const k2=[language,kind,...cd.map(x=>x[0])].join();
   if(!sp)sp=document.createElement('div'),sp.className='akks-s';
@@ -4951,7 +4951,7 @@ function secs(){
    sp.querySelectorAll('[data-akph]').forEach(i=>i.replaceWith(mk(i.dataset.akph,'akk-b')));fillPics(sp)}
   if(h.lastElementChild!==sp)h.appendChild(sp)}
 }
-const crRow=(n,nm)=>'<div class=akk-r><button type=button class=akk-p data-cpo="'+esc(n)+'"><span class="crs-a crs-d">'+(typeof redAv==='function'?redAv(40):'')+'</span><b>@'+esc(nm)+'</b>'+(vsN(n)?vtk():'')+'</button><i data-akph="'+esc(n)+'"></i></div>';
+const crRow=(n,nm)=>'<div class=akk-r><button type=button class=akk-p data-cpo="'+esc(n)+'"><span class="crs-a crs-d">'+(typeof redAv==='function'?redAv(40):'')+'</span><b>@'+esc(nm)+'</b>'+(vsN(n)?vtk():'')+'</button><i data-akph="'+esc(n)+'"></i><button type=button class=akk-m data-m="'+esc(n)+'" aria-label=More><svg viewBox="0 0 24 24" fill=currentColor><circle cx=12 cy=5 r=2.2/><circle cx=12 cy=12 r=2.2/><circle cx=12 cy=19 r=2.2/></svg></button></div>';
 /* নতুন আপলোড আগে: প্রতি ক্রিয়েটরের সবচেয়ে নতুনটা আগে (নতুন থেকে পুরনো), জায়গা বাকি থাকলে বাকিগুলো; একজন একাই সব জায়গা নেয় না */
 const fresh3=(list,n)=>{const s=[...list].sort((a,b)=>(+b.t||0)-(+a.t||0)),seen=new Set(),first=[],rest=[];
  s.forEach(x=>{const who=ownX(x).map(q=>low(q[0])).filter(has);if(who.some(w=>!seen.has(w))){who.forEach(w=>seen.add(w));first.push(x)}else rest.push(x)});
@@ -8058,19 +8058,42 @@ document.addEventListener('click',e=>{const b=e.target.closest('#pfUp');if(!b||!
 </script>
 
 <style>.mtn{position:fixed;inset:0;z-index:100000;background:#0006;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:flex-end;padding:0 14px calc(18px + env(safe-area-inset-bottom,0px))}
-.mtn>div{width:100%;box-sizing:border-box;background:#fff;color:#111;border-radius:34px;padding:34px 22px 22px;text-align:center}
-.mtn .pill{display:inline-flex;align-items:center;gap:8px;background:#34c759;color:#fff;border-radius:22px;padding:18px 24px;font-weight:600;margin-bottom:26px}
-.mtn .pill svg{width:20px;height:20px}.mtn h2{margin:0 0 8px;font-size:26px;line-height:1.25}.mtn p{margin:0 0 26px;color:#aaa;font-size:17px}
-.mtn .bt{display:flex;gap:12px}.mtn .bt button{flex:1;border-radius:999px;padding:18px 8px;font:600 17px inherit;border:1px solid #ddd;background:#fff;color:#111}.mtn .bt button.k{background:#000;color:#fff;border:0}</style>
+.mtn>div{position:relative;width:100%;box-sizing:border-box;background:#fff;color:#111;border-radius:36px;padding:44px 22px 22px;text-align:center}
+.mtn .x{position:absolute;right:20px;top:20px;width:34px;height:34px;border:0;background:none;color:#aaa;font-size:0}.mtn .x svg{width:26px;height:26px}
+.mtn .stk{position:relative;height:104px;margin:0 8px 26px}.mtn .stk i{position:absolute;left:50%;transform:translateX(-50%);border-radius:30px 30px 0 0;background:#f1f1f1}.mtn .stk i:nth-child(1){top:0;width:62%;height:50px;background:#f6f6f6}.mtn .stk i:nth-child(2){top:12px;width:76%;height:50px;background:#ececec}
+.mtn .pill{position:absolute;left:0;right:0;top:30px;height:76px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 24px 0 20px;border-radius:30px;color:#fff;font-weight:600;font-size:18px;background:radial-gradient(120% 220% at 92% 40%,#a8f5b5 0,#3fd45f 30%,#2fc653 55%,#25b94a 100%);box-shadow:inset 0 1px 0 #fff6}
+.mtn .pill .g{display:flex;flex-direction:column;gap:7px}.mtn .pill .g b{display:block;width:62px;height:12px;border-radius:7px;background:#fff6}.mtn .pill .g b+b{width:112px}
+.mtn .pill svg{width:20px;height:20px;vertical-align:-4px;fill:#fff;stroke:none}
+.mtn h2{margin:0 0 10px;font-size:29px;line-height:1.2;font-weight:700}.mtn p{margin:0 0 30px;color:#b5b5b5;font-size:18px}
+.mtn .bt{display:flex;gap:14px}.mtn .bt button{flex:1;border-radius:999px;padding:22px 8px;font:600 19px inherit;border:1px solid #e3e3e3;background:#fff;color:#111}
+.mtn .bt button.k{position:relative;background:#000;color:#fff;border:0;overflow:hidden}.mtn .bt button.k:after{content:"";position:absolute;right:16px;top:8px;width:34px;height:34px;border-radius:50%;background:radial-gradient(#fff9,#fff0 70%)}</style>
 <script type="module">
 import{getApp}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';import{getFirestore,doc,onSnapshot}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 const bn=()=>localStorage.akLang!=='en',T=(b,e)=>bn()?b:e;let M={app:false,comics:{}},open=null;
 function card(kind){if(open)return;const w=document.createElement('div');w.className='mtn notranslate';
- w.innerHTML='<div><span class=pill><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>'+T('নতুন কিছু রান্না হচ্ছে','Cooking something new')+'</span><h2>'+(kind==='c'?T('এই কমিকটি রক্ষণাবেক্ষণে আছে','This comic is under maintenance'):T('অ্যাপ রক্ষণাবেক্ষণে আছে','The app is under maintenance'))+'</h2><p>'+T('কিছুক্ষণ পর আবার চেষ্টা করুন।','Please try again in a little while.')+'</p><div class=bt><button>'+T('বুঝেছি','Got it')+'</button><button class=k>'+T('ফ্লিকস দেখুন','Browse Flicks')+'</button></div></div>';
- const b=w.querySelectorAll('button');b[0].onclick=()=>{w.remove();open=null};b[1].onclick=()=>{w.remove();open=null;document.querySelector('#bn button:nth-child(2)')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))};
+ w.innerHTML='<div><button class=x aria-label=Close><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class=stk><i></i><i></i><div class=pill><span class=g><b></b><b></b></span><span>'+T('নতুন কিছু রান্না হচ্ছে','Cooking something new')+' <svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span></div></div><h2>'+(kind==='c'?T('এই কমিকটি রক্ষণাবেক্ষণে আছে','This comic is under maintenance'):T('অ্যাপ রক্ষণাবেক্ষণে আছে','The app is under maintenance'))+'</h2><p>'+T('কিছুক্ষণ পর আবার চেষ্টা করুন।','Please try again in a little while.')+'</p><div class=bt><button>'+T('বুঝেছি','Got it')+'</button><button class=k>'+T('ফ্লিকস দেখুন','Browse Flicks')+'</button></div></div>';
+ const b=w.querySelectorAll('button');b[0].onclick=b[1].onclick=()=>{w.remove();open=null};b[2].onclick=()=>{w.remove();open=null;document.querySelector('#bn button:nth-child(2)')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))};
  w.onclick=e=>{if(e.target===w){w.remove();open=null}};document.body.appendChild(w);open=w}
 window.akMaintComic=id=>{if(M.app||(id&&M.comics&&M.comics[id])){card('c');return true}return false};
 document.addEventListener('click',e=>{if(!M.app||e.target.closest('.mtn'))return;const b=e.target.closest('#bn button');if(b&&!b.matches(':nth-child(2)')){e.preventDefault();e.stopImmediatePropagation();card('a')}},true);
 (function start(){let db;try{db=getFirestore(getApp())}catch{return setTimeout(start,500)}
  onSnapshot(doc(db,'maint','now'),d=>{M=d.exists()?{app:!!d.data().app,comics:d.data().comics||{}}:{app:false,comics:{}};if(M.app)card('a');else if(open&&!document.querySelector('.mtn'))open=null},()=>{})})();
 </script>
+
+<style>
+html body #app .stg-page .st-h{margin:22px 6px 10px;font-size:16px;font-weight:600;color:#6b6b72}
+html body #app .stg-page .st-g{background:#fff;border-radius:30px;padding:8px;box-shadow:0 1px 0 #0000000d}
+html body #app .stg-page .st-g .st-row{background:transparent;border:0;border-radius:20px}
+html body #app .stg-page .st-row>:first-child{width:46px;height:46px;border-radius:15px;background:#f5f5f6;display:grid;place-items:center;flex:none}
+html body #app .akk-l .crs-a,html body #app .akk-l .avs,html body #app .akk-p>span:first-child{width:46px!important;height:46px!important;min-width:46px!important;flex:none}
+html body #app .akk-r{display:flex;align-items:center;gap:8px}
+html body .akk-m{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent!important;box-shadow:none!important;color:#111;display:grid;place-items:center;padding:0}html body .akk-m svg{width:20px;height:20px}
+.akm{position:fixed;inset:0;z-index:99998}.akm>button{position:absolute;background:#fff;color:#111;border:0;border-radius:18px;padding:14px 20px;font:600 15px inherit;box-shadow:0 10px 36px #0003}
+html body #app .dq-l .dq-r{border-radius:28px!important;box-shadow:0 2px 14px #0000000a!important;padding:14px 16px 14px 12px!important}
+html body #app .dq-r .dq-c{border-radius:999px!important;font-weight:600}
+</style>
+<script>document.addEventListener('click',e=>{const b=e.target.closest('.akk-m');if(!b)return;e.preventDefault();e.stopPropagation();
+ const row=b.closest('.akk-r'),n=b.dataset.m,kept=!!b.closest('.akks-k'),en=localStorage.akLang==='en',r=b.getBoundingClientRect();
+ const w=document.createElement('div');w.className='akm notranslate';const m=document.createElement('button');m.textContent=kept?(en?'Remove from Keep':'কিপ থেকে সরান'):(en?'Hide suggestion':'সাজেশন লুকান');
+ m.style.top=Math.min(r.bottom+4,innerHeight-70)+'px';m.style.right='16px';w.appendChild(m);document.body.appendChild(w);w.onclick=ev=>{if(ev.target===w)w.remove()};
+ m.onclick=()=>{try{if(kept){const k=window.akKpKey(n);if(window.akKp.has(k))window.akKp.tog(k)}else{const h=JSON.parse(localStorage.akkHide||'[]');if(!h.includes(n)){h.push(n);localStorage.akkHide=JSON.stringify(h)}}}catch{}row.remove();w.remove()}},true);</script>
