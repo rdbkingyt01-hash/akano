@@ -8029,7 +8029,7 @@ html body #app .dq-r .dq-c.cl{background:#ececef!important;color:#9a9a9a!importa
 .pl{margin:12px 16px;padding:16px;border-radius:26px;background:#fff;color:#111}.pl h3{margin:6px 0 10px;font-size:17px}.pl small{color:#888}
 .pl button,.pls button,.pls input{display:block;width:100%;box-sizing:border-box;border:0;border-radius:16px;background:#f0f0f3;color:#111;font-weight:600;font-size:15px;font-family:inherit;padding:13px 16px;margin:8px 0;text-align:left}
 .pl button{background:linear-gradient(90deg,#d9efff var(--p,0%),#f0f0f3 var(--p,0%))}.pl svg{width:30px;height:30px;vertical-align:-8px}
-.pls{position:fixed;inset:0;z-index:99999;background:#0007;display:flex;align-items:flex-end}.pls>div{background:#fff;color:#111;width:100%;border-radius:28px 28px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom,0px))}.pls .go{background:#111;color:#fff;text-align:center}</style>
+.pls{position:fixed;inset:0;z-index:2147483400;background:#0007;display:flex;align-items:flex-end}.pls>div{background:#fff;color:#111;width:100%;border-radius:28px 28px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom,0px))}.pls .go{background:#111;color:#fff;text-align:center}</style>
 <script type="module">
 import{getApp}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';import{getAuth,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import{getFirestore,collection,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,increment,query,limit,Timestamp}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
@@ -8057,7 +8057,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#pfUp');if(!b||!
  onAuthStateChanged(au,async()=>{ok=false;try{me=JSON.parse(localStorage.akCrS||'{}').u||'';if(au.currentUser&&me)ok=(await getDoc(doc(cdb,'pollOk',me))).exists()}catch{}});load();setInterval(paint,1500);setInterval(load,6e4)})();
 </script>
 
-<style>.mtn{position:fixed;inset:0;z-index:100000;background:#0006;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:flex-end;padding:0 14px calc(18px + env(safe-area-inset-bottom,0px))}
+<style>.mtn{position:fixed;inset:0;z-index:2147483400;background:#0006;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:flex-end;padding:0 14px calc(18px + env(safe-area-inset-bottom,0px))}
 .mtn>div{position:relative;width:100%;box-sizing:border-box;background:#fff;color:#111;border-radius:36px;padding:44px 22px 22px;text-align:center}
 .mtn .x{position:absolute;right:20px;top:20px;width:34px;height:34px;border:0;background:none;color:#aaa;font-size:0}.mtn .x svg{width:26px;height:26px}
 .mtn .stk{position:relative;height:104px;margin:0 8px 26px}.mtn .stk i{position:absolute;left:50%;transform:translateX(-50%);border-radius:30px 30px 0 0;background:#f1f1f1}.mtn .stk i:nth-child(1){top:0;width:62%;height:50px;background:#f6f6f6}.mtn .stk i:nth-child(2){top:12px;width:76%;height:50px;background:#ececec}
@@ -8085,7 +8085,7 @@ html body #app .stg-page .st-h{margin:22px 6px 10px;font-size:16px;font-weight:6
 html body #app .akk-l .crs-a,html body #app .akk-l .avs,html body #app .akk-p>span:first-child{width:46px!important;height:46px!important;min-width:46px!important;flex:none}
 html body #app .akk-r{display:flex;align-items:center;gap:8px}
 html body .akk-m{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent!important;box-shadow:none!important;color:#111;display:grid;place-items:center;padding:0}html body .akk-m svg{width:20px;height:20px}
-.akm{position:fixed;inset:0;z-index:99998}.akm>button{position:absolute;background:#fff;color:#111;border:0;border-radius:18px;padding:14px 20px;font-weight:600;font-size:15px;font-family:inherit;box-shadow:0 10px 36px #0003}
+.akm{position:fixed;inset:0;z-index:2147483400}.akm>button{position:absolute;background:#fff;color:#111;border:0;border-radius:18px;padding:14px 20px;font-weight:600;font-size:15px;font-family:inherit;box-shadow:0 10px 36px #0003}
 html body #app .dq-l .dq-r{border-radius:28px!important;box-shadow:0 2px 14px #0000000a!important;padding:14px 16px 14px 12px!important}
 html body #app .dq-r .dq-c{border-radius:999px!important;font-weight:600}
 </style>
@@ -8117,13 +8117,13 @@ document.addEventListener('change',async e=>{const f0=e.target;if(f0.id!=='cmgf'
 document.addEventListener('click',e=>{const b=e.target.closest('#bn button');if(!b||!b.matches(':first-child')||document.documentElement.dataset.rt!=='home')return;
  const chip=[...document.querySelectorAll('#app button')].find(x=>/^(Series|সিরিজ)$/.test(x.textContent.trim()));const first=chip&&chip.parentElement.querySelector('button');if(first&&!first.matches('.on,.act,[aria-selected=true]'))first.click();scrollTo({top:0,behavior:'smooth'})},true)})();</script>
 
-<style>.gp{position:fixed;inset:0;z-index:100001;background:#0006;display:flex;align-items:flex-end}.gp>div{background:#fff;color:#111;width:100%;height:72%;border-radius:26px 26px 0 0;display:flex;flex-direction:column;padding:14px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+<style>.gp{position:fixed;inset:0;z-index:2147483400;background:#0006;display:flex;align-items:flex-end}.gp>div{background:#fff;color:#111;width:100%;height:72%;border-radius:26px 26px 0 0;display:flex;flex-direction:column;padding:14px 14px calc(10px + env(safe-area-inset-bottom,0px))}
 .gp input{width:100%;box-sizing:border-box;border:0;background:#f3f3f5;border-radius:16px;padding:12px 14px;font:inherit;font-size:15px;color:#111;margin-bottom:10px}
 .gp .gg{flex:1;overflow:auto;columns:2;column-gap:8px}.gp .gg img{width:100%;display:block;border-radius:12px;margin:0 0 8px;background:#f3f3f5;break-inside:avoid;cursor:pointer}
 .gp .gm{padding:30px 10px;text-align:center;color:#9a9aa3;font-size:14px;column-span:all}.gp small{text-align:center;color:#b0b0b8;padding-top:6px}</style>
 <script>(()=>{const KLIPY_KEY=(()=>{try{return atob('==QOONTTMhnNDd0N28Ebxh1MoFzdx02dN10cmpmT2cGRkFWN6l2RGFEU3pXNkFUUQNnYlxWYPFXYWpnQp9UMGJWT'.split('').reverse().join(''))}catch{return''}})();const T=(b,e)=>localStorage.akLang==='en'?e:b,H=u=>String(u).replace(/"/g,'');
 const pickUrl=it=>{const f=it&&it.files||{};for(const k of['md','sm','hd','xs']){const g=f[k]&&f[k].gif;const u=g&&(g.url||g);if(typeof u==='string'&&/^https:/.test(u))return u}
- let r='';(function w(o){if(r||!o)return;if(typeof o==='string'){if(/^https:\/\/\S+\.gif(\?|$)/i.test(o))r=o;return}if(typeof o==='object')for(const k in o)w(o[k])})(f);return r};
+ let r='';(function w(o){if(r||!o)return;if(typeof o==='string'){if(/^https:[/][/]\S+[.]gif([?]|$)/i.test(o))r=o;return}if(typeof o==='object')for(const k in o)w(o[k])})(f);return r};
 window.akGifPick=()=>{const ta=document.getElementById('cmt');if(!ta)return;const w=document.createElement('div');w.className='gp notranslate';
  w.innerHTML='<div><input type=search placeholder="'+T('GIF খুঁজুন','Search GIFs')+'"><div class=gg><p class=gm></p></div><small>Powered by KLIPY</small></div>';document.body.appendChild(w);
  const inp=w.querySelector('input'),gg=w.querySelector('.gg'),msg=()=>gg.querySelector('.gm');w.onclick=e=>{if(e.target===w)w.remove()};
