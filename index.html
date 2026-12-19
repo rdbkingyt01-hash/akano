@@ -5028,7 +5028,7 @@ const CS={x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
  dn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
  pl:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',ch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'};
 /* কম রিড: একটাই ডক (site/clips), ৬ ঘণ্টা ক্যাশ, শেল্ফ+ফিড একই ডেটা শেয়ার করে */
-const flkNorm=x0=>{if(!x0||typeof x0!=='object')return x0;const x=Object.assign({},x0);let v=String(x.vid||x.link||x.url||x.src||'').trim(),m;
+const flkNorm=x0=>{if(!x0||typeof x0!=='object')return x0;const x=Object.assign({},x0);if(x.k==='v')x.k='';let v=String(x.vid||x.link||x.url||x.src||'').trim(),m;
  if(/^https?:\/\//i.test(v)){
   if(m=v.match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|embed\/|live\/|v\/|watch\?(?:[^#]*&)?v=))([\w-]{6,})/i)){x.k='y';v=m[1]}
   else if(m=v.match(/vimeo\.com\/(?:[^?#]*\/)?(\d+)(?:\/([0-9a-f]{6,}))?/i)){x.k='';v=m[1];if(m[2]&&!x.h)x.h=m[2]}
@@ -5043,6 +5043,20 @@ const flkNorm=x0=>{if(!x0||typeof x0!=='object')return x0;const x=Object.assign(
  return x};
 let _flkP=null;
 const flkLoad=()=>_flkP||(_flkP=cache('clips',async()=>(await dat('site','clips'))||{},216e5).then(d=>{setTimeout(()=>{_flkP=null},6e4);if(typeof d.ttl==='string'&&d.ttl.trim())CLP.ttl=d.ttl.trim().slice(0,30);if(+d.lf>0)CLP.lf=+d.lf;if(+d.lp>0)CLP.lp=+d.lp;if(d.an!==undefined&&isFinite(+d.an))CLP.an=Math.max(0,+d.an);return(d.list||[]).map(flkNorm).filter(x=>x&&x.vid&&x.id&&!x.dr)}).catch(e=>{_flkP=null;throw e}));
+const FTRASH='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>';
+window.akFlkDel=async id=>{
+ if(!id)return false;
+ if(!confirm(T('এই Crapo মুছে ফেলবেন?','Delete this Crapo?')))return false;
+ try{
+  await crAuth.authStateReady();
+  if(!crAuth.currentUser){aToast(T('আবার লগইন করুন','Please log in again'));return false}
+  const ref=doc(crDb,'site','clips'),sn=await getDoc(ref),d=sn.exists()?sn.data():{},list=Array.isArray(d.list)?d.list:[];
+  if(list.some(y=>y&&y.id===id))await updateDoc(ref,{list:list.filter(y=>!(y&&y.id===id))});
+  try{localStorage.removeItem('ak_clips')}catch{}
+  _flkP=null;
+  aToast(T('মুছে ফেলা হয়েছে','Deleted'));return true
+ }catch(e){console.error('crapo delete',e);aToast(T('মোছা যায়নি, আবার চেষ্টা করুন','Could not delete, try again'));return false}
+};
 const flkShelf=w=>'<div class="flk-sh" id="flkS" data-w="'+(w||'')+'" hidden></div>';
 async function flkFill(){
  if(!$('#flkS'))return;
@@ -5228,7 +5242,7 @@ const CR_AV=10000,CR_AUTO=false,crDocC={};
 window.crDoc=async(u,f)=>{u=String(u||'').replace(/^@+/,'').trim().toLowerCase();if(!u)return null;if(u==='akanooriginal'){let o=null;try{o=await dat('site','official')}catch{}return o&&o.on===false?null:{u:'akanooriginal',uid:'official',ver:true,pic:(o&&o.pic)||'',prev:[],moved:'',t:+(o&&o.t)||1,bio:String((o&&o.bio)||'').slice(0,500),cover:(o&&o.cover)||'',cn:''}}const k='akCrD_'+u;
  if(!f){if(crDocC[u]&&Date.now()-crDocC[u].t<12e4)return crDocC[u].d;try{const c=JSON.parse(localStorage[k]||'null');if(c&&Date.now()-c.t<12e4){crDocC[u]=c;return c.d}}catch{}}
  let d=null;try{const x=await getDoc(doc(db,'creators',u));d=x.exists()?x.data():null}catch{return crDocC[u]?crDocC[u].d:null}
- const pub=d?{u:d.u||u,uid:d.uid||'',ver:!!d.ver,pic:d.pic||'',prev:Array.isArray(d.prev)?d.prev:[],moved:d.moved||'',t:+d.t||0,bio:String(d.bio||'').slice(0,500),cover:d.cover||'',cn:String(d.cn||'').slice(0,40)}:null,c={t:Date.now(),d:pub};crDocC[u]=c;try{const ss=JSON.parse(localStorage.akCrS||'null');if(pub&&ss&&ss.u===pub.u){const pp=JSON.parse(localStorage.akProf||'null')||{};if((pp.pic||'')!==(pub.pic||'')||!pp.cr){pp.pic=pub.pic||'';pp.cr=1;pp.u=pub.u;localStorage.akProf=JSON.stringify(pp);setTimeout(()=>{try{pfHdr()}catch{}},0)}}}catch{}try{localStorage[k]=JSON.stringify(c)}catch{}return pub};
+ const pub=d?{u:d.u||u,uid:d.uid||'',ver:!!d.ver,pic:d.pic||'',prev:Array.isArray(d.prev)?d.prev:[],moved:d.moved||'',t:+d.t||0,bio:String(d.bio||'').slice(0,3000),cover:d.cover||'',cn:String(d.cn||'').slice(0,40)}:null,c={t:Date.now(),d:pub};crDocC[u]=c;try{const ss=JSON.parse(localStorage.akCrS||'null');if(pub&&ss&&ss.u===pub.u){const pp=JSON.parse(localStorage.akProf||'null')||{};if((pp.pic||'')!==(pub.pic||'')||!pp.cr){pp.pic=pub.pic||'';pp.cr=1;pp.u=pub.u;localStorage.akProf=JSON.stringify(pp);setTimeout(()=>{try{pfHdr()}catch{}},0)}}}catch{}try{localStorage[k]=JSON.stringify(c)}catch{}return pub};
 const crCover=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const W=720,H=270,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);const k=Math.max(W/im.width,H/im.height),w=W/k,h=H/k;g.drawImage(im,(im.width-w)/2,(im.height-h)/2,w,h,0,0,W,H);URL.revokeObjectURL(u);let q=.8,o=c.toDataURL('image/jpeg',q);while(o.length>300000&&q>.3){q-=.1;o=c.toDataURL('image/jpeg',q)}res(o)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
 const crPic=f=>window.akCrop(f,{round:1,r:1,max:1600});const crQuick=async(k,v,d)=>{try{await crAuth.authStateReady();const cu=crAuth.currentUser,u=crSessU();if(!cu||!u)return null;aToast(T('সেভ হচ্ছে...','Saving...'));let url=v;if(/^data:/.test(v)){url=await window.akImgbb(v,k+'-'+u);if(!url)throw 1}
  await updateDoc(doc(crDb,'creators',u),{[k]:url,et:Date.now()});d[k]=url;try{delete crDocC[u];localStorage.removeItem('akCrD_'+u)}catch{}aToast(T('সেভ হয়েছে','Saved'));return url}catch(e){aToast(T('সেভ হয়নি, আবার চেষ্টা করুন','Could not save. Try again.'));return null}};
@@ -5362,15 +5376,15 @@ html body .cr.cr-mid .cr-ft{margin-bottom:auto;padding-top:0;animation:crmid .28
       const _pp=await crPic(f);if(!_pp)return;d.pic=_pp;const pv=cr.querySelector('#crpv');if(pv){pv.style.backgroundImage="url('"+_pp+"')";pv.style.backgroundSize='cover';pv.style.backgroundPosition='center';pv.innerHTML=''}
       aToast(T('ছবি বাছাই হয়েছে, সেভ করুন','Photo selected, tap Save'))
      }catch{aToast(T('ছবিটি পড়া যায়নি','Could not read that image'))}finally{try{inp.value=''}catch{}}},
-    steps:[{t:T('প্রোফাইল সম্পাদনা','Edit profile'),h:d=>'<div class="cr-f crp-cvw"><div class="crp-cv" id=crcv style="'+(d.cover?"background-image:url('"+esc(d.cover)+"')":'')+'"><input type=file accept="image/*" data-file data-kind=cover hidden></div><label class="crp-chip">'+T('কভার বদলান','Change cover')+'<input type=file accept="image/*" data-file data-kind=cover hidden></label></div><label class="cr-f crp-up crp-ytav"><input type=file accept="image/*" data-file hidden><span class="crp-av" id="crpv" style="'+(d.pic?"background-image:url('"+esc(d.pic)+"')":'')+'">'+(d.pic?'':(typeof pfAv==='function'?pfAv(pfGet(),64):esc(u0[0])))+'</span><span class=cr-upt><b>'+T('প্রোফাইল ছবি','Profile picture')+'</b><small>'+T('ট্যাপ করে বদলান','Tap to change')+'</small></span></label><p class="cr-p" style="margin:2px 4px 12px">'+T('কভারে ট্যাপ করে ছবি দিন, তারপর ড্র্যাগ করে সাজিয়ে সেভ করুন','Tap the cover to add a photo, drag to position it, then Save')+'</p>'+crIn('u',T('ইউজারনেম','Username'),d,'maxlength=20 autocomplete=username','creator')+'<div class=cr-f><div class=cr-fi><div><label>'+T('বিবরণ (সর্বোচ্চ ৫০০ অক্ষর)','Description (max 500 characters)')+'</label><textarea data-k=bio rows=4 maxlength=500 placeholder="'+T('নিজের সম্পর্কে লিখুন','Write about yourself')+'">'+esc(d.bio||'')+'</textarea></div></div></div>'+crCn(d)+'<button type="button" class="crd-ed" style="margin:0 0 10px" onclick="this.nextElementSibling.classList.toggle(\'on\')">'+T('পাসওয়ার্ড বদলান','Change password')+'</button><div class="cr-rv">'+crIn('p',T('নতুন পাসওয়ার্ড','New password'),d,'type=password autocomplete=new-password','lockr')+crIn('p2',T('নতুন পাসওয়ার্ড আবার','Repeat new password'),d,'type=password autocomplete=new-password','lockr')+'</div>'+crIn('op',T('বর্তমান পাসওয়ার্ড (শুধু পাসওয়ার্ড বদলাতে লাগবে)','Current password (only needed to change the password)'),d,'type=password autocomplete=current-password','lockr'),
-     ok:d=>(d.bio&&d.bio.trim().split(/\s+/).length>150)?T('বিবরণ ১৫০ শব্দের মধ্যে রাখুন','Description must be 150 words or fewer'):!U_RE.test(d.u.toLowerCase())?T('ইউজারনেম ৩–২০ অক্ষর: a-z, 0-9, _','Username: 3–20 chars, a-z 0-9 _'):d.p&&pwWeak(d.p)?pwWeak(d.p):d.p!==d.p2?T('দুই পাসওয়ার্ড মেলেনি','Passwords do not match.'):(d.p&&!d.op)?T('পাসওয়ার্ড বদলাতে বর্তমান পাসওয়ার্ড দিন','Enter your current password to change it.'):''}],
+    steps:[{t:T('প্রোফাইল সম্পাদনা','Edit profile'),h:d=>'<div class="cr-f crp-cvw"><div class="crp-cv" id=crcv style="'+(d.cover?"background-image:url('"+esc(d.cover)+"')":'')+'"><input type=file accept="image/*" data-file data-kind=cover hidden></div><label class="crp-chip">'+T('কভার বদলান','Change cover')+'<input type=file accept="image/*" data-file data-kind=cover hidden></label></div><label class="cr-f crp-up crp-ytav"><input type=file accept="image/*" data-file hidden><span class="crp-av" id="crpv" style="'+(d.pic?"background-image:url('"+esc(d.pic)+"')":'')+'">'+(d.pic?'':(typeof pfAv==='function'?pfAv(pfGet(),64):esc(u0[0])))+'</span><span class=cr-upt><b>'+T('প্রোফাইল ছবি','Profile picture')+'</b><small>'+T('ট্যাপ করে বদলান','Tap to change')+'</small></span></label><p class="cr-p" style="margin:2px 4px 12px">'+T('কভারে ট্যাপ করে ছবি দিন, তারপর ড্র্যাগ করে সাজিয়ে সেভ করুন','Tap the cover to add a photo, drag to position it, then Save')+'</p>'+crIn('u',T('ইউজারনেম','Username'),d,'maxlength=20 autocomplete=username','creator')+'<div class=cr-f><div class=cr-fi><div><label>'+T('বিবরণ (সর্বোচ্চ ২৫০ শব্দ)','Description (max 250 words)')+'</label><textarea data-k=bio rows=6 maxlength=3000 placeholder="'+T('নিজের সম্পর্কে লিখুন','Write about yourself')+'">'+esc(d.bio||'')+'</textarea></div></div></div>'+crCn(d)+'<button type="button" class="crd-ed" style="margin:0 0 10px" onclick="this.nextElementSibling.classList.toggle(\'on\')">'+T('পাসওয়ার্ড বদলান','Change password')+'</button><div class="cr-rv">'+crIn('p',T('নতুন পাসওয়ার্ড','New password'),d,'type=password autocomplete=new-password','lockr')+crIn('p2',T('নতুন পাসওয়ার্ড আবার','Repeat new password'),d,'type=password autocomplete=new-password','lockr')+'</div>'+crIn('op',T('বর্তমান পাসওয়ার্ড (শুধু পাসওয়ার্ড বদলাতে লাগবে)','Current password (only needed to change the password)'),d,'type=password autocomplete=current-password','lockr'),
+     ok:d=>(d.bio&&d.bio.trim().split(/\s+/).length>250)?T('বিবরণ ২৫০ শব্দের বেশি হতে পারবে না','Description must be 250 words or fewer'):!U_RE.test(d.u.toLowerCase())?T('ইউজারনেম ৩–২০ অক্ষর: a-z, 0-9, _','Username: 3–20 chars, a-z 0-9 _'):d.p&&pwWeak(d.p)?pwWeak(d.p):d.p!==d.p2?T('দুই পাসওয়ার্ড মেলেনি','Passwords do not match.'):(d.p&&!d.op)?T('পাসওয়ার্ড বদলাতে বর্তমান পাসওয়ার্ড দিন','Enter your current password to change it.'):''}],
     last:T('সেভ করুন','Save'),dt:T('সেভ হয়েছে','Saved'),
     finish:async d=>{const nu=d.u.toLowerCase();try{
      await crAuth.authStateReady();const cu=crAuth.currentUser;if(!cu){LSs('akCrS',null);return T('সেশন শেষ, আবার লগইন করুন','Session expired. Please log in again.')}
      const x=await getDoc(doc(db,'creators',u0));if(!x.exists())return T('অ্যাকাউন্ট পাওয়া যায়নি','Account not found.');const f=x.data();
      if(f.uid!==cu.uid)return T('অ্যাকাউন্ট মেলেনি, আবার লগইন করুন','Account mismatch. Please log in again.');
      if(d.p){try{await reauthenticateWithCredential(cu,EmailAuthProvider.credential(cu.email,d.op))}catch{return T('বর্তমান পাসওয়ার্ড ভুল','Current password is wrong.')}}
-     const up={et:Date.now()};if((d.pic||'')!==(f.pic||''))up.pic=d.pic||'';if((d.cover||'')!==(f.cover||''))up.cover=d.cover||'';if((d.bio||'').trim()!==(f.bio||''))up.bio=(d.bio||'').trim().slice(0,500);if((d.cn||'').trim()!==(f.cn||''))up.cn=(d.cn||'').trim().slice(0,40);
+     const up={et:Date.now()};if((d.pic||'')!==(f.pic||''))up.pic=d.pic||'';if((d.cover||'')!==(f.cover||''))up.cover=d.cover||'';if((d.bio||'').trim()!==(f.bio||''))up.bio=(d.bio||'').trim().slice(0,3000);if((d.cn||'').trim()!==(f.cn||''))up.cn=(d.cn||'').trim().slice(0,40);
      for(const k of['pic','cover']){if(up[k]&&/^data:/.test(up[k])){const r=await window.akImgbb(up[k],k+'-'+nu);if(r)up[k]=r;else return T('ছবি আপলোড হয়নি, আবার চেষ্টা করুন','Image upload failed. Please try again.')}}
      if(nu===u0)await updateDoc(doc(crDb,'creators',u0),up);
      else{if((await getDoc(doc(db,'creators',nu))).exists())return T('এই ইউজারনেম নেওয়া হয়ে গেছে','Username already taken.');
@@ -5430,15 +5444,15 @@ html body .pf3 .pfx-cr{background:#111!important;color:#fff!important}
   if(!box.isConnected)return;
   const N=k=>language==='en'?String(k):bn(k);
   const av=document.getElementById('pfAv');if(av&&cd&&cd.pic)av.innerHTML='<img src="'+esc(cd.pic)+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">';
-  const tile=(k,id,img,t,v)=>'<button type="button" class="pf3-t" data-fo="'+k+'" data-id="'+esc(id)+'">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy">':'')+'<span><small>'+N(v||0)+' '+T('ভিউ','views')+'</small><b>'+esc(t||'')+'</b></span></button>';
-  const L={f:fs.map(x=>tile('v',x.vid,x.th||x.thumb||x.cover||x.img||'',x.title||x.t||'',x.views||x.v)),
+  const tile=(k,id,img,t,v)=>'<button type="button" class="pf3-t" data-fo="'+k+'" data-id="'+esc(id)+'">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy">':'')+'<span><small>'+N(v||0)+' '+T('ভিউ','views')+'</small><b>'+esc(t||'')+'</b></span>'+(k==='f'?'<span class="pf3-dx" role="button" tabindex="0" data-fdel="'+esc(id)+'" aria-label="Delete">'+FTRASH+'</span>':'')+'</button>';
+  const L={f:fs.map(x=>tile('f',x.id,x.th||x.thumb||x.cover||x.img||'',x.title||x.t||'',x.views||x.v)),
    c:cs.map(x=>tile('c',x.id,x.cover||x.thumb||'',x.title,x.views)),
    v:vs.map(x=>tile('v',x.id,x.thumb||'',x.title,vv2[x.id]))};
   const tabs=[['v',T('ভিডিও','Videos'),NVI.play],['c',T('কমিকস','Comics'),PF2_CM],['f','Crapo',FCUP]];
   const draw=k=>{box.querySelector('.pf3-g').innerHTML=L[k].join('')||'<p class="pf3-em">'+T('এখনো কিছু নেই','Nothing here yet')+'</p>';box.querySelectorAll('.pf3-qt button').forEach(b=>b.classList.toggle('on',b.dataset.tb===k))};
   box.innerHTML='<div class="qst-tabs pf3-qt">'+tabs.map(t=>'<button type="button" class="qst-tab" data-tb="'+t[0]+'" aria-label="'+t[1]+'">'+t[2]+t[1]+'</button>').join('')+'</div><div class="pf3-g"></div>';
   box.querySelector('.pf3-qt').onclick=e=>{const b=e.target.closest('[data-tb]');if(b)draw(b.dataset.tb)};
-  box.querySelector('.pf3-g').onclick=e=>{const b=e.target.closest('[data-fo]');if(b&&b.dataset.id)flkOpenLink(b.dataset.fo,b.dataset.id)};
+  box.querySelector('.pf3-g').onclick=e=>{const dx=e.target.closest('[data-fdel]');if(dx){e.preventDefault();e.stopPropagation();window.akFlkDel(dx.dataset.fdel).then(ok=>{if(ok){const t=dx.closest('.pf3-t');if(t)t.remove()}});return}const b=e.target.closest('[data-fo]');if(!b||!b.dataset.id)return;if(b.dataset.fo==='f')openFlicks(b.dataset.id);else flkOpenLink(b.dataset.fo,b.dataset.id)};
   draw(L.v.length?'v':L.c.length?'c':L.f.length?'f':'v')};
  document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('.sinf-d');if(d)d.classList.toggle('open')});
  const A={ap:apply,li:login,ed:edit,out(){LSs('akCrS',null);if(PRE.cr){PRE={};preSave()}try{signOut(crAuth).catch(()=>{})}catch{}close();go('profile')},up(){close();go('submit')}};
@@ -5545,7 +5559,7 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
   const item=(k,x)=>{const th=k==='c'?x.cover:(x.thumb||x.th||''),ttl=x.title||x.t||'',vw=k==='v'?r.vv2[x.id]:(x.views||x.v),bg=+r.bm[k+':'+x.id]||0,id=esc(x.id),im='style="background-image:url(\''+esc(th||'')+'\')"';
    if(k==='c'&&typeof cardH==='function')return '<div class="cpf-i c" data-k="c" data-i="'+id+'">'+cardH(x)+'</div>';
    if(k==='v'&&typeof vCard==='function')return '<div class="cpf-i v" data-k="v" data-i="'+id+'">'+vCard(x)+'</div>';
-   if(k==='f'&&typeof flkCard==='function')return '<div class="cpf-i f" data-k="f" data-i="'+id+'">'+flkCard(x,0)+'</div>';
+   if(k==='f'&&typeof flkCard==='function')return '<div class="cpf-i f" data-k="f" data-i="'+id+'">'+flkCard(x,0)+(own&&!(x.owner2&&String(x.owner2).replace(/^@+/,'').trim().toLowerCase()===r.u)?'<span class="cpf-dx" role="button" tabindex="0" data-fdel="'+id+'" aria-label="Delete">'+FTRASH+'</span>':'')+'</div>';
    if(k==='f')return '<button type=button class="cpf-i f" data-k="f" data-i="'+id+'"><span class=th '+im+'><span class=ov><b>'+esc(ttl)+'</b>'+mt(vw,bg)+'</span></span></button>';
    return '<button type=button class="cpf-i '+k+'" data-k="'+k+'" data-i="'+id+'"><span class=th '+im+'></span><b>'+esc(ttl)+'</b>'+mt(vw,bg)+'</button>'};
   const sec=(k,l,hd)=>all[k].length?(hd?'<div class=cpf-h>'+(k==='f'?'<span class=cpf-hi>'+(window.FCUP||ctile('coffee'))+'</span>':'')+'<span>'+l+'</span></div>':'')+'<div class="cpf-g'+(k==='f'?' f':'')+'">'+all[k].map(x=>item(k,x)).join('')+'</div>':'';
@@ -5565,7 +5579,8 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
    const mo=ev.target.closest('[data-more]');if(mo){const bp=mo.previousElementSibling;if(bp){const cl=bp.classList.toggle('clp');mo.textContent=cl?T('আরও দেখুন','See more'):T('কম দেখুন','See less')}return}
    if(ev.target.closest('#cpEd,#cpAv,#cpCv')&&own2){if(window.crEdit)window.crEdit();return}
    const tb2=ev.target.closest('.cpf-tabs [data-t]');if(tb2){ov.querySelectorAll('.cpf-tabs button').forEach(x=>x.classList.toggle('on',x===tb2));ov.querySelector('#cpfb').innerHTML=body(tb2.dataset.t);return}
-   const it=ev.target.closest('.cpf-i');if(!it)return;ev.stopPropagation();ev.preventDefault();const k=it.dataset.k,id=it.dataset.i;
+   const fd=ev.target.closest('[data-fdel]');if(fd&&own2){ev.stopPropagation();ev.preventDefault();const fid=fd.dataset.fdel;window.akFlkDel(fid).then(ok=>{if(!ok)return;const w=fd.closest('.cpf-i');if(w)w.remove();const ix=r.fs.findIndex(y=>y.id===fid);if(ix>=0)r.fs.splice(ix,1)});return}
+    const it=ev.target.closest('.cpf-i');if(!it)return;ev.stopPropagation();ev.preventDefault();const k=it.dataset.k,id=it.dataset.i;
    if(k==='c'){Object.assign(comics,Object.fromEntries(r.cs.map(c=>[c.id,c])));if(!own2)shut();const c=comics[id];if(c)c.free?openFree(id):buy(id)}
    else if(k==='v'){const x=r.vs.find(y=>y.id===id);if(!own2)shut();if(x){if(!vds.some(y=>y.id===x.id))vds=[...vds,x];openVideo(x)}}
    else if(k==='f'){if(!own2)shut();openFlicks(id)}
@@ -5676,7 +5691,7 @@ async function openFlicks(start){
   if(x.ad){const a=x.ad,lk=adLink(a.link);return '<section class="clp-s"><div class="clp-w clp-ad">'+(a.img?'<img src="'+esc(a.img)+'" alt="">':'<div class="clp-pl"></div>')+'<span class="clp-tag">'+T('বিজ্ঞাপন','Sponsored')+'</span>'+(a.name?'<div class="clp-cap">'+esc(a.name)+'</div>':'')+(lk?'<a class="clp-vis" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer sponsored">Visit</a>':'')+'</div></section>'}
   return '<section class="clp-s"><div class="clp-w"'+(x.thumb?' style="background-image:url(\''+esc(x.thumb)+'\')"':'')+'><div class="clp-pl"></div><div class="clp-hit"></div><div class="clp-pi">'+CS.pl+'</div><div class="clp-cap"><b class="clp-own"'+(x.owner&&!x.owner2?' data-cpo="'+esc(String(x.owner).replace(/^@+/,'').toLowerCase())+'"':'')+'>'+ownT(x)+(x.owner&&!x.owner2?window.akKPB(x.owner):'')+'</b>'+(x.title?'<span class="clp-ti">'+esc(x.title)+'</span>':'')+(x.desc?'<span class="clp-ds">'+esc(x.desc)+'</span>':'')+(x.lk&&x.lid?'<button type="button" class="clp-lk2" data-lk="'+esc(x.lk)+'" data-lid="'+esc(x.lid)+'">'+esc(x.lb||(x.lk==='c'?'Start reading':'Watch full episodes'))+CS.ch+'</button>':'')+'</div><div class="clp-act"><button type="button" class="clp-snd" aria-label="Sound">'+(muted?CS.off:CS.on)+'</button><button type="button" class="clp-cmb" data-fcm="'+esc(x.id)+'" aria-label="Comments">'+icf('msg')+'<span class="clp-cn" data-cmk="'+cmKey('f',x.id)+'"></span></button><button type="button" class="clp-mob" data-fmo="'+esc(x.id)+'" aria-label="More">'+FDOT+'</button></div></div></section>'};
  L=L.filter(x=>{try{slide(x);return true}catch(er){console.error('flick skip',er);return false}});
- ov.innerHTML='<div class="clp-top"><button type="button" id="clpX" aria-label="Close">'+CS.x+'</button><span class="clp-ttl">'+FCUP+'<b>'+esc(CLP.ttl||'Crapo')+'</b><span class="flk-bt">Beta</span></span></div>'
+ ov.innerHTML='<div class="clp-top"><button type="button" id="clpX" aria-label="Close">'+CS.x+'</button><span class="clp-ttl"><b>Crapo</b></span></div>'
   +'<div class="clp-feed" id="clpF">'+(L.length?L.map(slide).join(''):'<div class="clp-em">'+T('এখনো কোনো ক্র্যাপো নেই','No flicks yet')+'</div>')+'</div>'
   +'<div class="clp-nv"><button type="button" id="clpP" aria-label="Previous">'+CS.up+'</button><button type="button" id="clpN" aria-label="Next">'+CS.dn+'</button></div>';
  const F=$('#clpF');
@@ -5694,7 +5709,7 @@ async function openFlicks(start){
  const ctl=a=>{if(cur<0)return;const x=L[cur],p=F.children[cur].querySelector('.clp-pl');if(!p)return;
   if(x.k==='m'){const v=p.querySelector('video');if(!v)return;if(a==='pause')v.pause();else if(a==='play')v.play().catch(()=>{});else v.muted=muted;return}
   const f=p.querySelector('iframe');if(!f)return;
-  if(x.k==='y'||!x.k){const y=x.k==='y';try{f.contentWindow.postMessage(JSON.stringify(y?{event:'command',func:a==='pause'?'pauseVideo':a==='play'?'playVideo':muted?'mute':'unMute',args:''}:a==='mute'?{method:'setVolume',value:muted?0:1}:{method:a}),'*')}catch{}}
+  if(x.k==='y'||!x.k){const y=x.k==='y',w=f.contentWindow;try{if(y)w.postMessage(JSON.stringify({event:'command',func:a==='pause'?'pauseVideo':a==='play'?'playVideo':muted?'mute':'unMute',args:''}),'*');else if(a==='mute'){w.postMessage(JSON.stringify({method:'setMuted',value:!!muted}),'*');w.postMessage(JSON.stringify({method:'setVolume',value:muted?0:1}),'*')}else w.postMessage(JSON.stringify({method:a}),'*')}catch{}}
   else if(a==='mute'&&(x.k==='d'||x.k==='s'||x.k==='f'))p.innerHTML=embed(x)};
 let spd=+LS.get('akFsp',1)||1;
 const canSp=x=>!!x&&!x.ad&&!'dftis'.includes(x.k||'v'),fsp=n=>Number(n).toFixed(2).replace(/0$/,'').replace(/\.0$/,'.0')+'x';
@@ -8279,3 +8294,22 @@ html body #crx .crp-cvw{position:relative!important}
 html body #crx .crp-chip{position:absolute!important;z-index:3}
 html body #crx .crp-cv>input[type=file][data-file]{z-index:1!important}
 </style>
+
+<style id="crapo-fixes">
+/* Crapo player: header band above the video, plain semi-bold "Crapo" text */
+html body #clp .clp-top{background:none!important;height:calc(env(safe-area-inset-top,0px) + 56px);padding:env(safe-area-inset-top,0px) 12px 0!important;box-sizing:border-box;align-items:center}
+html body #clp .clp-ttl{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:56px;flex:none;display:flex;align-items:center;justify-content:center;gap:0;font-size:19px;line-height:1;font-weight:600;letter-spacing:.2px;color:#fff;pointer-events:none!important}
+html body #clp .clp-ttl b{font-size:1em;font-weight:600;line-height:1}
+html body #clp .clp-feed{top:calc(env(safe-area-inset-top,0px) + 56px)!important}
+/* sound icon sits inside the video's top-right corner (the title bar used to cover it, so taps never reached it) */
+html body #clp .clp-act .clp-snd{top:10px!important;z-index:6}
+html body #clp .clp-tag{top:56px}
+/* creator delete buttons */
+html body .pf3-t,html body .cpf-i.f{position:relative}
+html body .pf3-dx,html body .cpf-dx{position:absolute;top:6px;right:6px;z-index:3;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center;cursor:pointer}
+html body .pf3-dx svg,html body .cpf-dx svg{width:16px;height:16px}
+</style>
+<script>
+/* creator description: hard stop at 250 words while typing */
+document.addEventListener('input',function(e){var t=e.target;if(!t||t.tagName!=='TEXTAREA'||t.getAttribute('data-k')!=='bio')return;var re=/\S+/g,m,c=0,end=-1;while((m=re.exec(t.value))){c++;if(c===250)end=m.index+m[0].length}if(c>250&&end>0){t.value=t.value.slice(0,end)}},true);
+</script>
