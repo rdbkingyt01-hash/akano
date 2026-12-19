@@ -4195,11 +4195,11 @@ window.akMon=async()=>{
    const PAYS=['bKash','Nagad','Rocket','Bank','PayPal'],CTS=[['comic',T('কমিক','Comic')],['animation',T('অ্যানিমেশন','Animation')],['video',T('ভিডিও','Video')],['crapo','Crapo'],['other',T('অন্যান্য','Other')]];
    const needW=rq&&rq.mw?rq.mw:1,haveW=rq?rq.up:0;
    ov.innerHTML='<button type=button class="mzs-bk" data-x aria-label="'+T('ফিরে যান','Back')+'">'+BK+'</button><div class="mzs-in"><h1>'+T('মনিটাইজেশনের জন্য আবেদন','Apply for monetization')+'</h1><p class="mzs-sub">'+T('আপনার কাজ থেকে আয় শুরু করতে যোগ্যতা দেখে নিন, পেমেন্টের তথ্য দিয়ে আবেদন পাঠান।','Check your eligibility, add your payout details and send your application.')+'</p>'+(s==='rejected'?'<p class="mzs-rj">'+T('আগের আবেদন গ্রহণ করা যায়নি'+(cur.rn?': '+cur.rn:''),'Your last application was not accepted'+(cur.rn?': '+cur.rn:''))+'</p>':'')
-   +'<div class="mzs-card"><h3>'+T('যোগ্যতা','Eligibility')+'</h3>'+R(1,T('অনুমোদিত ক্রিয়েটর অ্যাকাউন্ট (@'+un+')','Approved creator account (@'+un+')'))+R(haveW>=needW,rq&&rq.mw?T('কমপক্ষে '+bn(rq.mw)+'টি কাজ প্রকাশিত','At least '+rq.mw+' works published'):T('কমপক্ষে একটি কাজ প্রকাশিত','At least one work published'),haveW,needW)+(rq&&rq.mv?R(rq.vw>=rq.mv,T('মোট কমপক্ষে '+bn(rq.mv)+' বার দেখা/পড়া','At least '+rq.mv+' total views'),rq.vw,rq.mv):'')+R(1,T('মনিটাইজেশন নীতিমালা মেনে চলা','Follow the monetization policy'))+'</div>'
-   +'<div class="mzs-card"><h3>'+T('পেমেন্ট তথ্য','Payout details')+'</h3><div class="mzs-ch" id=mzPy>'+PAYS.map(p=>'<button type=button data-p="'+p+'">'+p+'</button>').join('')+'</div><input class="mzs-i" id=mzP maxlength=60 autocomplete=off placeholder="'+T('অ্যাকাউন্ট নম্বর / ইমেইল','Account number / email')+'"></div>'
-   +'<div class="mzs-card"><h3>'+T('আপনার কনটেন্ট','Your content')+'</h3><div class="mzs-ch" id=mzCt>'+CTS.map(c=>'<button type=button data-c="'+c[0]+'">'+c[1]+'</button>').join('')+'</div><textarea class="mzs-ta" id=mzN maxlength=400 rows=3 placeholder="'+T('অ্যাডমিনের জন্য কিছু জানাতে চাইলে লিখুন (ঐচ্ছিক)','Anything for the admin? (optional)')+'"></textarea></div>'
+   +'<div class="mzs-card"><h3>'+ctile('cactus')+T('যোগ্যতা','Eligibility')+'</h3>'+R(1,T('অনুমোদিত ক্রিয়েটর অ্যাকাউন্ট (@'+un+')','Approved creator account (@'+un+')'))+R(haveW>=needW,rq&&rq.mw?T('কমপক্ষে '+bn(rq.mw)+'টি কাজ প্রকাশিত','At least '+rq.mw+' works published'):T('কমপক্ষে একটি কাজ প্রকাশিত','At least one work published'),haveW,needW)+(rq&&rq.mv?R(rq.vw>=rq.mv,T('মোট কমপক্ষে '+bn(rq.mv)+' বার দেখা/পড়া','At least '+rq.mv+' total views'),rq.vw,rq.mv):'')+R(1,T('মনিটাইজেশন নীতিমালা মেনে চলা','Follow the monetization policy'))+'</div>'
+   +'<div class="mzs-card"><h3>'+ctile('burger')+T('পেমেন্ট তথ্য','Payout details')+'</h3><div class="mzs-ch" id=mzPy>'+PAYS.map(p=>'<button type=button data-p="'+p+'">'+p+'</button>').join('')+'</div><input class="mzs-i" id=mzP maxlength=60 autocomplete=off placeholder="'+T('অ্যাকাউন্ট নম্বর / ইমেইল','Account number / email')+'"></div>'
+   +'<div class="mzs-card"><h3>'+ctile('coffee')+T('আপনার কনটেন্ট','Your content')+'</h3><div class="mzs-ch" id=mzCt>'+CTS.map(c=>'<button type=button data-c="'+c[0]+'">'+c[1]+'</button>').join('')+'</div><textarea class="mzs-ta" id=mzN maxlength=400 rows=3 placeholder="'+T('অ্যাডমিনের জন্য কিছু জানাতে চাইলে লিখুন (ঐচ্ছিক)','Anything for the admin? (optional)')+'"></textarea></div>'
    +'<label class="mzs-ag"><input type=checkbox id=mzA><span>'+T('আমি মনিটাইজেশন নীতিমালা পড়েছি এবং মানতে রাজি।','I have read the monetization policy and agree to follow it.')+'</span></label><p class="mzs-er" id=mzM></p><button type=button class="mzs-go" data-go>'+T('আবেদন পাঠান','Submit application')+'</button></div>';return}
-  const pct=s==='approved'?100:50,tt=s==='approved'?T('মনিটাইজেশন অনুমোদিত হয়েছে','Monetization approved'):T('এখনো যাচাই চলছে','Still being reviewed'),h1=s==='approved'?T('অভিনন্দন! আপনার আবেদন অনুমোদিত','Congratulations! Your application is approved'):T('আপনার আবেদন যাচাই করা হচ্ছে','Your application is being reviewed'),sb=s==='approved'?T('আয় সংক্রান্ত পরবর্তী ধাপ অ্যাডমিন আপনার Gmail-এ জানাবেন।','The admin will email the next steps about earnings to your Gmail.'):T('যাচাই শেষ হলে এখানেই জানতে পারবেন। একটু অপেক্ষা করুন!','You will see the result right here once the review is done. Please wait a little!');
+  const pct=s==='approved'?100:50,tt=s==='approved'?T('মনিটাইজড','Monetized'):T('এখনো যাচাই চলছে','Still being reviewed'),h1=s==='approved'?T('আপনার অ্যাকাউন্ট মনিটাইজড','Your account is monetized'):T('আপনার আবেদন যাচাই করা হচ্ছে','Your application is being reviewed'),sb=s==='approved'?T('আয় সংক্রান্ত পরবর্তী ধাপ অ্যাডমিন আপনার Gmail-এ জানাবেন।','The admin will email the next steps about earnings to your Gmail.'):T('যাচাই শেষ হলে এখানেই জানতে পারবেন। একটু অপেক্ষা করুন!','You will see the result right here once the review is done. Please wait a little!');
   ov.innerHTML='<button type=button class="mzs-bk" data-x aria-label="'+T('ফিরে যান','Back')+'">'+BK+'</button><div class="mzs-in"><h1>'+h1+'</h1><p class="mzs-sub">'+sb+'</p></div><div class="mzs-mid"><span class="mzs-m"></span><b>'+tt+'</b><em>'+T(bn(pct)+'% সম্পন্ন',pct+'% done')+'</em><i class="mzs-pb"><u style="width:'+pct+'%"></u></i></div>'};
  draw();
  ov.addEventListener('click',async e=>{if(e.target.closest('[data-x]')){close();return}const pb=e.target.closest('#mzPy button');if(pb){ov.querySelectorAll('#mzPy button').forEach(x=>x.classList.toggle('on',x===pb));return}const cb=e.target.closest('#mzCt button');if(cb){cb.classList.toggle('on');return}const g=e.target.closest('[data-go]');if(!g)return;const n=((ov.querySelector('#mzN')||{}).value||'').trim().slice(0,400),m=ov.querySelector('#mzM');if(rqBad()){m.textContent=T('নিয়মগুলো এখনো পূরণ হয়নি। পূরণ হলে আবেদন করতে পারবেন।','The requirements are not met yet. You can apply once they are.');return}const pay=((ov.querySelector('#mzPy .on')||{}).dataset||{}).p||'',payNo=((ov.querySelector('#mzP')||{}).value||'').trim().slice(0,60),ct=[...ov.querySelectorAll('#mzCt .on')].map(x=>x.dataset.c).join(',');if(!pay||!payNo){m.textContent=T('পেমেন্টের মাধ্যম বেছে নিয়ে নম্বর লিখুন।','Choose a payout method and enter the account number.');return}if(!(ov.querySelector('#mzA')||{}).checked){m.textContent=T('নীতিমালা মানতে রাজি হলে টিক দিন।','Please tick the policy checkbox.');return}g.disabled=true;
@@ -8380,8 +8380,6 @@ html body .pf3-dx svg,html body .cpf-dx svg{width:16px;height:16px}
 
 html body .cpf-i.c,html body .cpf-i.v{position:relative}
 /* Crapo: no shadows on thumbnails, sound icon, title or anywhere in the player */
-html body .flk-c::before{display:none!important}
-html body .flk-c i,html body .flk-c *{text-shadow:none!important}
 html body #clp,html body #clp *{text-shadow:none!important;box-shadow:none!important}
 html body #clp svg,html body #clp .clp-act .clp-snd svg,html body #clp .clp-top svg{filter:none!important}
 html body #clp .clp-top,html body #clp .clp-top *{background-image:none!important}
@@ -8434,13 +8432,6 @@ html body .cm-m .vtk{width:15px;height:15px;flex:none}
 html body #vp .vg-qm button,html body #vp .vg-qm button i{width:18px;height:18px;display:block}
 
 
-/* Crapo cards: 2-column grid, rounded thumbnail with the title underneath */
-html body .flk-c{aspect-ratio:auto!important;background:none!important;overflow:visible!important;border-radius:0!important;display:flex!important;flex-direction:column;gap:8px;text-align:left;flex:0 0 calc((100% - 12px)/2.15)!important}
-html body .flk-c .flk-t{position:relative!important;inset:auto!important;display:block;width:100%;aspect-ratio:3/4.4;border-radius:22px;background-size:cover;background-position:center;background-color:#d9d9de}
-html body .flk-c i{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;padding:0 4px!important;color:inherit!important;font-size:13px!important;font-weight:600!important;line-height:1.35!important;text-shadow:none!important;max-height:2.7em}
-html body .cpf-g.f{grid-template-columns:repeat(2,1fr)!important;gap:18px 12px!important}
-html body .cpf-g.f .flk-c{flex:none!important;width:100%!important}
-html body .flk-c .flk-x{top:8px!important;right:8px!important}
 html body .qst-tab,html body .chp button{border-radius:14px!important}
 
 /* video card: thumbnail covers the whole top of the card */
@@ -8476,6 +8467,20 @@ html body .mzs-i{width:100%;box-sizing:border-box;border:1.5px solid #e3e4e8;bor
 html body .mzs-card .mzs-ta{margin:0}
 html body .mzs-ag{display:flex;gap:10px;align-items:flex-start;margin:6px 2px 4px;font-size:13.5px;line-height:1.45}
 html body .mzs-ag input{width:20px;height:20px;margin-top:1px;accent-color:#111;flex:none}
+/* Crapo cards: full-cover thumbnail, title inside the card */
+html body .flk-c{display:block!important;position:relative!important;aspect-ratio:3/4.4!important;overflow:hidden!important;border-radius:22px!important;background:#111!important;flex:0 0 calc((100% - 12px)/2.15)!important}
+html body .flk-t{position:absolute!important;inset:0!important;width:auto!important;aspect-ratio:auto!important;border-radius:0!important;background-size:cover!important;background-position:center!important}
+html body .flk-t[style*="ytimg.com"]{transform:scale(1.34)}
+html body .flk-c i{position:absolute!important;left:10px!important;right:10px!important;bottom:10px!important;padding:8px 11px!important;border-radius:14px;background:rgba(0,0,0,.42)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff!important;font-size:13px!important;font-weight:600!important;line-height:1.35!important;max-height:none!important;text-shadow:none!important;z-index:2}
+html body .cpf-g.f{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+html body .cpf-g.f .flk-c{flex:none!important;width:100%!important}
+html body .flk-c .flk-x{top:8px!important;right:8px!important;z-index:3}
+/* monetization: small black ticks, coloured icons in the headings */
+html body .mzs-rc{width:18px!important;height:18px!important;border:1.8px solid #c4c7cd!important;background:none!important;color:#111!important}
+html body .mzs-rq.ok .mzs-rc{border:0!important;background:none!important;color:#111!important}
+html body .mzs-rc svg{width:16px;height:16px}
+html body .mzs-card h3{display:flex;align-items:center;gap:8px}
+html body .mzs-card h3 .ct{width:24px;height:24px;flex:none}
 </style>
 <script>
 /* creator description: hard stop at 250 words while typing */
