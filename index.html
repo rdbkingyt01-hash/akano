@@ -5735,7 +5735,7 @@ async function openFlicks(start){
   if(x.ad){const a=x.ad,lk=adLink(a.link);return '<section class="clp-s"><div class="clp-w clp-ad">'+(a.img?'<img src="'+esc(a.img)+'" alt="">':'<div class="clp-pl"></div>')+'<span class="clp-tag">'+T('বিজ্ঞাপন','Sponsored')+'</span>'+(a.name?'<div class="clp-cap">'+esc(a.name)+'</div>':'')+(lk?'<a class="clp-vis" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer sponsored">Visit</a>':'')+'</div></section>'}
   return '<section class="clp-s"><div class="clp-w"'+(x.thumb?' style="background-image:url(\''+esc(x.thumb)+'\')"':'')+'><div class="clp-pl"></div><div class="clp-hit"></div><div class="clp-pi">'+CS.pl+'</div><div class="clp-cap"><b class="clp-own"'+(x.owner&&!x.owner2?' data-cpo="'+esc(String(x.owner).replace(/^@+/,'').toLowerCase())+'"':'')+'>'+(()=>{try{return ownT(x)}catch{return '<span class="own">@'+esc(String(x.owner||'akano').replace(/^@+/,''))+'</span>'}})()+(()=>{try{return x.owner&&!x.owner2?window.akKPB(x.owner):''}catch{return ''}})()+'</b>'+(x.title?'<span class="clp-ti">'+esc(x.title)+'</span>':'')+(x.desc?'<span class="clp-ds">'+esc(x.desc)+'</span>':'')+(x.lk&&x.lid?'<button type="button" class="clp-lk2" data-lk="'+esc(x.lk)+'" data-lid="'+esc(x.lid)+'">'+esc(x.lb||(x.lk==='c'?'Start reading':'Watch full episodes'))+CS.ch+'</button>':'')+'</div><div class="clp-act"><button type="button" class="clp-snd" aria-label="Sound">'+(muted?CS.off:CS.on)+'</button><button type="button" class="clp-cmb" data-fcm="'+esc(x.id)+'" aria-label="Comments">'+icf('msg')+'<span class="clp-cn" data-cmk="'+cmKey('f',x.id)+'"></span></button><button type="button" class="clp-mob" data-fmo="'+esc(x.id)+'" aria-label="More">'+FDOT+'</button></div></div></section>'};
  L=L.filter(x=>{try{slide(x);return true}catch(er){console.error('flick skip',er);return false}});
- ov.innerHTML='<div class="clp-top"><button type="button" id="clpX" aria-label="Close">'+CS.x+'</button><span class="clp-ttl">'+FCUP+'<b>Crapo</b></span><button type="button" class="clp-hd" aria-label="Quality">HD</button><button type="button" class="clp-snd" aria-label="Sound">'+(muted?CS.off:CS.on)+'</button></div>'
+ ov.innerHTML='<div class="clp-top"><button type="button" id="clpX" aria-label="Close">'+CS.x+'</button><span class="clp-ttl">'+FCUP+'<b>Crapo</b></span><button type="button" class="clp-snd" aria-label="Sound">'+(muted?CS.off:CS.on)+'</button></div>'
   +'<div class="clp-feed" id="clpF">'+(L.length?L.map(slide).join(''):'<div class="clp-em">'+T('এখনো কোনো ক্র্যাপো নেই','No Crapo yet')+'</div>')+'</div>'
   +'<div class="clp-nv"><button type="button" id="clpP" aria-label="Previous">'+CS.up+'</button><button type="button" id="clpN" aria-label="Next">'+CS.dn+'</button></div>';
  const F=$('#clpF');
@@ -5804,17 +5804,7 @@ const mnH=(id,x,sub)=>{if(sub)return '<div style="padding:4px 12px 6px;font-size
  window.addEventListener('popstate',pop);document.addEventListener('keydown',key);
  ov.onclick=e=>{
   if(e.target.closest('#clpX'))return shut();
-  {const qmo=ov.querySelector('.clp-qm'),qi=e.target.closest('.clp-qm [data-q]');
-   if(qi){e.stopPropagation();const x=L[cur];if(!x)return;const q=qi.dataset.q,av=ov._qa;if(q!=='default'&&av&&!av.has(q)){aToast(T('এই কোয়ালিটি নেই','Not available'));return}
-    ov._q=ov._q||{};ov._q[x.id]=q;const f=F.children[cur].querySelector('.clp-pl iframe');try{if(x.k==='y')f.contentWindow.postMessage(JSON.stringify({event:'command',func:'setPlaybackQuality',args:[q]}),'*');else f.contentWindow.postMessage(JSON.stringify({method:'setQuality',value:q==='default'?'auto':q}),'*')}catch{}
-    if(qmo)qmo.remove();return}
-   if(e.target.closest('.clp-hd')){e.stopPropagation();if(qmo){qmo.remove();return}const x=L[cur];if(!x)return;const kk=x.k||'';
-    if(kk!=='y'&&kk!==''){aToast(T('এই ক্র্যাপোতে কোয়ালিটি নেই','Not available'));return}
-    (async()=>{const yt=kk==='y',f=F.children[cur].querySelector('.clp-pl iframe');ov._qa=null;
-     if(!yt&&f)ov._qa=await new Promise(res=>{const h=ev=>{try{const m=typeof ev.data==='string'?JSON.parse(ev.data):ev.data;if(m&&m.method==='getQualities'){window.removeEventListener('message',h);const l=(m.value||[]).map(q=>q&&q.id).filter(z=>z&&z!=='auto');res(l.length?new Set(l):null)}}catch{}};window.addEventListener('message',h);try{f.contentWindow.postMessage(JSON.stringify({method:'getQualities'}),'*')}catch{}setTimeout(()=>{window.removeEventListener('message',h);res(null)},900)});
-     const QN={hd1080:'1080p',hd720:'720p',large:'480p',medium:'360p',small:'240p',tiny:'144p'},ids=yt?Object.keys(QN):['1080p','720p','540p','360p','240p'],sel=(ov._q&&ov._q[x.id])||'default',TK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-     const m=document.createElement('div');m.className='clp-qm';m.innerHTML=['default',...ids].map(q=>'<button type="button" data-q="'+q+'"><span>'+(q==='default'?T('অটো','Auto'):(yt?QN[q]:q))+'</span>'+(q===sel?TK:'<i></i>')+'</button>').join('');ov.appendChild(m)})();return}
-   if(qmo&&!e.target.closest('.clp-qm'))qmo.remove()}
+  
    if(e.target.closest('.clp-snd')){muted=!muted;ov.querySelectorAll('.clp-snd').forEach(b=>{b.innerHTML=muted?CS.off:CS.on});ctl('mute');return}
   if(e.target.closest('#clpP'))return go1(-1);
   if(e.target.closest('#clpN'))return go1(1);
@@ -6035,13 +6025,15 @@ function vSkin(el,v){
  p.innerHTML='<button type=button class=vg-x aria-label="'+T('বন্ধ','Close')+'">'+ic('x')+'</button>'+who.map(([n,ok])=>'<div class=vg-who data-n="'+esc(n)+'"><b>'+esc(n)+'</b>'+(ok?vtk():'')+'</div>').join('')+'<p></p>';
  p.querySelector('p').textContent=d||T('কোনো বিবরণ দেওয়া নেই।','No description.');
  {const cc=document.createElement('button');cc.type='button';cc.id='vcc';cc.setAttribute('aria-label',T('ক্যাপশন','Captions'));cc.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="currentColor"/><g stroke="#111" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 10.5h4M13 10.5h4.5M6.5 14h2M11 14h6.5"/></g></svg>';rg.prepend(cc);let on=false;
-  cc.onclick=()=>{if(!v.yt){const tr=el.querySelector('video')&&el.querySelector('video').textTracks;if(tr&&tr.length){on=!on;for(const t of tr)t.mode=on?'showing':'hidden';cc.classList.toggle('on',on)}else aToast(T('এই ভিডিওতে ক্যাপশন নেই','This video has no captions'));return}const P=vpl&&vpl.p;if(!P){aToast(T('ক্যাপশন নেই','No captions'));return}try{if(on){P.unloadModule('captions');on=false;cc.classList.remove('on');return}P.loadModule('captions');on=true;cc.classList.add('on');setTimeout(()=>{try{const l=P.getOption('captions','tracklist')||[];if(!l.length){P.unloadModule('captions');on=false;cc.classList.remove('on');aToast(T('এই ভিডিওতে ক্যাপশন নেই','This video has no captions'));return}P.setOption('captions','track',l.find(x=>x.languageCode==='bn')||l.find(x=>x.languageCode==='en')||l[0])}catch{}},900)}catch{}}}
+  cc.onclick=()=>{if(!v.yt){const tr=el.querySelector('video')&&el.querySelector('video').textTracks;if(tr&&tr.length){on=!on;for(const t of tr)t.mode=on?'showing':'hidden';cc.classList.toggle('on',on)}else aToast(T('এই ভিডিওতে ক্যাপশন নেই','This video has no captions'));return}const P=vpl&&vpl.p;if(!P){aToast(T('ক্যাপশন নেই','No captions'));return}try{if(on){P.unloadModule('captions');on=false;cc.classList.remove('on');return}P.loadModule('captions');on=true;cc.classList.add('on');setTimeout(()=>{try{const l=P.getOption('captions','tracklist')||[];if(!l.length){try{P.setOption('captions','track',{languageCode:'bn'});P.setOption('captions','track',{languageCode:'en'})}catch{}aToast(T('ক্যাপশন থাকলে দেখা যাবে','Captions will show if this video has them'));return}P.setOption('captions','track',l.find(x=>x.languageCode==='bn')||l.find(x=>x.languageCode==='en')||l[0])}catch{}},900)}catch{}}}
  {const qb=document.createElement('button');qb.type='button';qb.id='vql';qb.textContent='HD';qb.setAttribute('aria-label',T('কোয়ালিটি','Quality'));rg.prepend(qb);
  const qm=document.createElement('div');qm.className='vg-qm';qm.hidden=true;el.append(qm);
  const QL={hd2160:'2160p',hd1440:'1440p',hd1080:'1080p',hd720:'720p',large:'480p',medium:'360p',small:'240p',tiny:'144p'},TK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
  let curQ='default',avail=null;
  const ids=()=>v.yt?['hd1080','hd720','large','medium','small','tiny']:['1080p','720p','540p','360p','240p'],lab=q=>v.yt?(QL[q]||q):q,f0=()=>el.querySelector('iframe#vif');
- const setQ=q=>{try{const P=vpl&&vpl.p,f=f0();if(v.yt&&P){if(P.setPlaybackQualityRange)P.setPlaybackQualityRange(q==='default'?'':q,q==='default'?'':q);if(P.setPlaybackQuality)P.setPlaybackQuality(q)}else if(f){f.contentWindow.postMessage(JSON.stringify({method:'setQuality',value:q==='default'?'auto':q}),'*')}}catch{}};
+ const YW={hd2160:3840,hd1440:2560,hd1080:1920,hd720:1280,large:854,medium:640,small:426,tiny:256};
+ const ytSize=q=>{const f=f0(),st=f&&f.parentElement;if(!f||!st||!v.yt)return;if(q==='default'||!YW[q]){['width','height','transform','clip-path'].forEach(p=>f.style.removeProperty(p));return}const W=YW[q],cw=Math.max(200,Math.min(st.clientWidth,st.clientHeight*16/9)),k=W/cw;f.style.setProperty('width',W+'px','important');f.style.setProperty('height',(W*9/16+220*k)+'px','important');f.style.setProperty('transform','translate(-50%,-50%) scale('+(1/k)+')','important');f.style.setProperty('clip-path','inset('+(110*k)+'px 0)','important')};
+ const setQ=q=>{ytSize(q);try{const P=vpl&&vpl.p,f=f0();if(v.yt&&P){if(P.setPlaybackQualityRange)P.setPlaybackQualityRange(q==='default'?'':q,q==='default'?'':q);if(P.setPlaybackQuality)P.setPlaybackQuality(q)}else if(f){f.contentWindow.postMessage(JSON.stringify({method:'setQuality',value:q==='default'?'auto':q}),'*')}}catch{}};
  const getAvail=async()=>{if(v.src)return new Set();const P=vpl&&vpl.p,f=f0();
   if(v.yt){try{const l=(P&&P.getAvailableQualityLevels?P.getAvailableQualityLevels():[]).filter(x=>QL[x]);return l.length?new Set(l):null}catch{return null}}
   if(f)return await new Promise(res=>{const h=ev=>{try{const m=typeof ev.data==='string'?JSON.parse(ev.data):ev.data;if(m&&m.method==='getQualities'){window.removeEventListener('message',h);const l=(m.value||[]).map(q=>q&&q.id).filter(x=>x&&x!=='auto');res(l.length?new Set(l):null)}}catch{}};window.addEventListener('message',h);try{f.contentWindow.postMessage(JSON.stringify({method:'getQualities'}),'*')}catch{}setTimeout(()=>{window.removeEventListener('message',h);res(null)},900)});
@@ -8429,13 +8421,25 @@ html body .pst2 .pst-i{border-radius:26px}
 html body .pst2 .pst-i img{max-height:560px}
 
 html body .cm-m .vtk{width:15px;height:15px;flex:none}
-html body #vp .vg-qm button,html body #clp .clp-qm button{display:flex;justify-content:space-between;align-items:center;gap:18px}
-html body #vp .vg-qm button i,html body #clp .clp-qm button i{width:18px;height:18px;display:block}
-html body #clp .clp-top .clp-hd{width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;margin-right:8px}
-html body #clp .clp-qm{position:absolute;top:calc(env(safe-area-inset-top,0px) + 64px);right:12px;z-index:9;display:flex;flex-direction:column;min-width:130px;max-height:60vh;overflow-y:auto;padding:6px;border-radius:16px;background:rgba(28,28,28,.94);border:1px solid rgba(255,255,255,.14)}
-html body #clp .clp-qm button{border:0;background:none;color:#fff;padding:10px 14px;text-align:left;font-size:14px;font-weight:600;border-radius:10px}
+html body #vp .vg-qm button,html body #vp .vg-qm button i{width:18px;height:18px;display:block}
+
+
+/* Crapo cards: 2-column grid, rounded thumbnail with the title underneath */
+html body .flk-c{aspect-ratio:auto!important;background:none!important;overflow:visible!important;border-radius:0!important;display:flex!important;flex-direction:column;gap:8px;text-align:left;flex:0 0 calc((100% - 12px)/2.15)!important}
+html body .flk-c .flk-t{position:relative!important;inset:auto!important;display:block;width:100%;aspect-ratio:3/4.4;border-radius:22px;background-size:cover;background-position:center;background-color:#d9d9de}
+html body .flk-c i{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;padding:0 4px!important;color:inherit!important;font-size:13px!important;font-weight:600!important;line-height:1.35!important;text-shadow:none!important;max-height:2.7em}
+html body .cpf-g.f{grid-template-columns:repeat(2,1fr)!important;gap:18px 12px!important}
+html body .cpf-g.f .flk-c{flex:none!important;width:100%!important}
+html body .flk-c .flk-x{top:8px!important;right:8px!important}
+html body .qst-tab,html body .chp button{border-radius:14px!important}
 </style>
 <script>
 /* creator description: hard stop at 250 words while typing */
 document.addEventListener('input',function(e){var t=e.target;if(!t||t.tagName!=='TEXTAREA'||t.getAttribute('data-k')!=='bio')return;var re=/\S+/g,m,c=0,end=-1;while((m=re.exec(t.value))){c++;if(c===250)end=m.index+m[0].length}if(c>250&&end>0){t.value=t.value.slice(0,end)}},true);
+</script>
+<script>
+/* usernames stay as typed: tell browser translators to leave them alone */
+(function(){var Q='.cm-m>span:first-child,.own,.cpv-nm span,.clp-own,.pst-h b,.vg-who b,.cpv-nm,.cpf-bk+.cpv-hd .cpv-nm';var t=0;function mark(){t=0;try{document.querySelectorAll(Q).forEach(function(e){if(e.getAttribute('translate')!=='no'){e.setAttribute('translate','no');e.classList.add('notranslate')}})}catch(x){}}
+function sch(){if(!t)t=setTimeout(mark,250)}
+try{new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}mark()})();
 </script>
