@@ -5448,7 +5448,7 @@ html body .pf3 .pfx-cr{background:#111!important;color:#fff!important}
   const L={f:fs.map(x=>tile('f',x.id,x.th||x.thumb||x.cover||x.img||'',x.title||x.t||'',x.views||x.v)),
    c:cs.map(x=>tile('c',x.id,x.cover||x.thumb||'',x.title,x.views)),
    v:vs.map(x=>tile('v',x.id,x.thumb||'',x.title,vv2[x.id]))};
-  const tabs=[['v',T('ভিডিও','Videos'),NVI.play],['c',T('কমিকস','Comics'),PF2_CM],['f','Crapo',FCUP]];
+  const tabs=[['v',T('ভিডিও','Videos'),NVI.play],['c',T('কমিকস','Comics'),PF2_CM],['f','Crapo','']];
   const draw=k=>{box.querySelector('.pf3-g').innerHTML=L[k].join('')||'<p class="pf3-em">'+T('এখনো কিছু নেই','Nothing here yet')+'</p>';box.querySelectorAll('.pf3-qt button').forEach(b=>b.classList.toggle('on',b.dataset.tb===k))};
   box.innerHTML='<div class="qst-tabs pf3-qt">'+tabs.map(t=>'<button type="button" class="qst-tab" data-tb="'+t[0]+'" aria-label="'+t[1]+'">'+t[2]+t[1]+'</button>').join('')+'</div><div class="pf3-g"></div>';
   box.querySelector('.pf3-qt').onclick=e=>{const b=e.target.closest('[data-tb]');if(b)draw(b.dataset.tb)};
@@ -5562,7 +5562,7 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
    if(k==='f'&&typeof flkCard==='function')return '<div class="cpf-i f" data-k="f" data-i="'+id+'">'+flkCard(x,0)+(own&&!(x.owner2&&String(x.owner2).replace(/^@+/,'').trim().toLowerCase()===r.u)?'<span class="cpf-dx" role="button" tabindex="0" data-fdel="'+id+'" aria-label="Delete">'+FTRASH+'</span>':'')+'</div>';
    if(k==='f')return '<button type=button class="cpf-i f" data-k="f" data-i="'+id+'"><span class=th '+im+'><span class=ov><b>'+esc(ttl)+'</b>'+mt(vw,bg)+'</span></span></button>';
    return '<button type=button class="cpf-i '+k+'" data-k="'+k+'" data-i="'+id+'"><span class=th '+im+'></span><b>'+esc(ttl)+'</b>'+mt(vw,bg)+'</button>'};
-  const sec=(k,l,hd)=>all[k].length?(hd?'<div class=cpf-h>'+(k==='f'?'<span class=cpf-hi>'+(window.FCUP||ctile('coffee'))+'</span>':'')+'<span>'+l+'</span></div>':'')+'<div class="cpf-g'+(k==='f'?' f':'')+'">'+all[k].map(x=>item(k,x)).join('')+'</div>':'';
+  const sec=(k,l,hd)=>all[k].length?(hd?'<div class=cpf-h>'+'<span>'+l+'</span></div>':'')+'<div class="cpf-g'+(k==='f'?' f':'')+'">'+all[k].map(x=>item(k,x)).join('')+'</div>':'';
   const L={c:T('কমিকস','Comics'),v:T('ভিডিও','Videos'),f:T('ক্র্যাপো','Crapo')};
   const body=t=>{const ks=t==='all'?['c','v','f']:[t],h=ks.map(k=>sec(k,L[k],t==='all')).join('');return h||'<p class=cpf-em>'+T('এখনো কিছু আপলোড নেই','Nothing uploaded yet')+'</p>'};
   const tb=(t,l,ic,n)=>'<button type="button" class="qst-tab'+(t==='all'?' on':'')+'" data-t="'+t+'">'+l+'</button>';
@@ -5719,7 +5719,7 @@ const spApply=r=>{const sp=r||spd;if(cur<0||!c||c.ad)return;const p=F.children[c
  try{if(c.k==='y'){w.postMessage(JSON.stringify({event:'command',func:'setPlaybackRate',args:[sp]}),'*');w.postMessage(JSON.stringify({event:'command',func:'setPlaybackQuality',args:['hd1080']}),'*')}
  else if(canSp(c)){w.postMessage(JSON.stringify({method:'setPlaybackRate',value:sp}),'*');w.postMessage(JSON.stringify({method:'setQuality',value:'1080p'}),'*')}}catch{}};
 const spKick=i=>{[0,500,1400,3000].forEach(t=>setTimeout(()=>{if(cur===i)spApply()},t));const f=F.children[i]&&F.children[i].querySelector('iframe');if(f)f.addEventListener('load',()=>{if(cur===i)spApply()})};
-const ik=p=>'<svg class="ct" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</g></svg>',IK={share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',speed:'<path d="M5 6l7 6-7 6z"/><path d="M13 6l7 6-7 6z"/>',keep:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',ni:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>'},fkk=x=>x.owner?window.akKpKey(x.owner):'i:f:'+x.id;
+const ik=p=>'<svg class="ct" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</g></svg>',IK={desc:'<path d="M5 6h14M5 12h14M5 18h9"/>',share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',speed:'<path d="M5 6l7 6-7 6z"/><path d="M13 6l7 6-7 6z"/>',keep:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',ni:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>'},fkk=x=>x.owner?window.akKpKey(x.owner):'i:f:'+x.id;
 const ytKick=i=>{const f=F.children[i]&&F.children[i].querySelector('iframe.yt');if(!f)return;const cm=(fn,a)=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:a||''}),'*')}catch{}},w=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch{}};
  let seen=0,ok=0;const h=e=>{if(e.source!==f.contentWindow)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}const st=d&&d.info&&typeof d.info==='object'?d.info.playerState:d&&d.event==='onStateChange'?d.info:undefined;if(st===undefined||st===null)return;seen=1;if(st===1)ok=1};
  window.addEventListener('message',h);f.addEventListener('load',w);[300,1200].forEach(t=>setTimeout(w,t));
@@ -5732,7 +5732,7 @@ F.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)re
 F.addEventListener('pointermove',e=>{if(hT&&Math.hypot(e.clientX-hX,e.clientY-hY)>10){clearTimeout(hT);hT=0}});
 F.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.clp-hit'))e.preventDefault()});
 const mnH=(id,x,sub)=>{if(sub)return '<div style="padding:4px 12px 6px;font-size:12px;font-weight:700;color:#8a8a92">'+T('প্লেব্যাক গতি','Playback speed')+'</div>'+[1,1.25,1.5,1.75,2].map(n=>'<button type="button" data-fsp="'+n+'"><span style="flex:1">'+(n===1?T('স্বাভাবিক','Normal')+' · ':'')+fsp(n)+'</span>'+(n===spd?'<b>'+FCK+'</b>':'')+'</button>').join('');
- const on=FSV.has(id);return '<button type="button" data-fsv="'+esc(id)+'">'+ctile('bookmark')+'<span>'+(on?T('সেভ হয়েছে','Saved'):T('সেভ করুন','Save'))+'</span></button><button type="button" data-fsh="'+esc(id)+'">'+ctile('cactus')+'<span>'+T('শেয়ার','Share')+'</span></button>'+(canSp(x)?'<button type="button" data-fspo="'+esc(id)+'">'+ctile('inhaler')+'<span>'+T('গতি','Speed')+' · '+fsp(spd)+'</span></button>':'')+'<button type="button" data-fni="'+esc(id)+'">'+ik(IK.ni)+'<span>'+T('আগ্রহী নই','Not interested')+'</span></button>'+(x.bg?'<button type="button" data-fbg="'+esc(id)+'">'+ctile('burger')+'<span>'+T('বার্গার পাঠান','Send a burger')+'</span></button>':'')};
+ const on=FSV.has(id);return (x&&x.desc?'<button type="button" data-fds="'+esc(id)+'">'+ik(IK.desc)+'<span>'+T('বিবরণ','Description')+'</span></button>':'')+'<button type="button" data-fsv="'+esc(id)+'">'+ctile('bookmark')+'<span>'+(on?T('সেভ হয়েছে','Saved'):T('সেভ করুন','Save'))+'</span></button><button type="button" data-fsh="'+esc(id)+'">'+ctile('cactus')+'<span>'+T('শেয়ার','Share')+'</span></button>'+(canSp(x)?'<button type="button" data-fspo="'+esc(id)+'">'+ctile('inhaler')+'<span>'+T('গতি','Speed')+' · '+fsp(spd)+'</span></button>':'')+'<button type="button" data-fni="'+esc(id)+'">'+ik(IK.ni)+'<span>'+T('আগ্রহী নই','Not interested')+'</span></button>'+(x.bg?'<button type="button" data-fbg="'+esc(id)+'">'+ctile('burger')+'<span>'+T('বার্গার পাঠান','Send a burger')+'</span></button>':'')};
  const lock=s=>{const p=!isPrem();s.querySelector('.clp-pl').innerHTML='<div class="clp-lk"><h3>'+T('আজকের লিমিট শেষ','Daily limit reached')+'</h3><p>'+(p?T('ফ্রিতে প্রতিদিন '+bn(CLP.lf)+'টি ক্র্যাপো দেখা যায়। Plus-এ প্রতিদিন '+bn(CLP.lp)+'টি।','Free accounts can watch '+CLP.lf+' Crapo a day. Plus gets '+CLP.lp+'.'):T('আগামীকাল আবার নতুন ক্র্যাপো দেখতে পারবেন।','Come back tomorrow for more Crapo.'))+'</p>'+(p?'<button type="button" data-up="1">'+T('Plus-এ আপগ্রেড','Upgrade to Plus')+'</button>':'')+'</div>'};
  let alerted=false;
  const alertUp=()=>{if(alerted)return;alerted=true;const p=!isPrem(),d=document.createElement('div');d.className='clp-al';d.innerHTML='<div><h3>'+T('আজকের লিমিট শেষ','Daily limit reached')+'</h3><p>'+(p?T('ফ্রিতে প্রতিদিন '+bn(CLP.lf)+'টি ক্র্যাপো দেখা যায়। Plus-এ প্রতিদিন '+bn(CLP.lp)+'টি।','Free accounts can watch '+CLP.lf+' Crapo a day. Plus gets '+CLP.lp+'.'):T('আগামীকাল আবার নতুন ক্র্যাপো দেখতে পারবেন।','Come back tomorrow for more Crapo.'))+'</p>'+(p?'<button type="button" data-up="1">'+T('Plus-এ আপগ্রেড','Upgrade to Plus')+'</button>':'')+'<button type="button" class="o" data-al="1">OK</button></div>';ov.appendChild(d)};
@@ -5769,7 +5769,8 @@ const mnH=(id,x,sub)=>{if(sub)return '<div style="padding:4px 12px 6px;font-size
   const om=ov.querySelector('.clp-mn');
   const fsh=e.target.closest('[data-fsh]');if(fsh){const x=L.find(y=>y.id===fsh.dataset.fsh);if(om)om.remove();if(x)flkShare(x);return}
   const fbg=e.target.closest('[data-fbg]');if(fbg){const x=L.find(y=>y.id===fbg.dataset.fbg);if(om)om.remove();if(x){if(cur>=0&&!F.children[cur].classList.contains('ps')){F.children[cur].classList.add('ps');ctl('pause')}let by='';try{by=String(x.owner||'akano').replace(/^@+/,'')}catch{}slMenu({k:'f',id:x.id,title:x.title||'Crapo',by})}return}
-  const fso=e.target.closest('[data-fspo]');if(fso&&om){const x=L.find(y=>y.id===fso.dataset.fspo)||{};om.innerHTML=mnH(fso.dataset.fspo,x,1);return}
+  const fds=e.target.closest('[data-fds]');if(fds&&om){const x=L.find(y=>y.id===fds.dataset.fds)||{};om.innerHTML='<div style="padding:4px 12px 6px;font-size:12px;font-weight:700;color:#8a8a92">'+T('বিবরণ','Description')+'</div><div style="padding:4px 12px 10px;font-size:14px;line-height:1.5;font-weight:500;white-space:pre-wrap;word-break:break-word;max-width:260px">'+esc(x.desc||'')+'</div>';return}
+   const fso=e.target.closest('[data-fspo]');if(fso&&om){const x=L.find(y=>y.id===fso.dataset.fspo)||{};om.innerHTML=mnH(fso.dataset.fspo,x,1);return}
   const fsq=e.target.closest('[data-fsp]');if(fsq){spd=+fsq.dataset.fsp||1;LS.set('akFsp',spd);spApply();if(om)om.remove();return}
   const fsv=e.target.closest('[data-fsv]');if(fsv){const x=L.find(y=>y.id===fsv.dataset.fsv);if(x){const on=FSV.tog(x);fsv.querySelector('span').innerHTML=on?T('সেভ হয়েছে','Saved'):T('সেভ করুন','Save')}return}
   const fkp=e.target.closest('[data-fkp]');if(fkp){const x=L.find(y=>y.id===fkp.dataset.fkp);if(om)om.remove();if(x){const on=window.akKp.tog(fkk(x));try{aToast(on?T('Keep করা হয়েছে','Kept'):T('Keep সরানো হয়েছে','Removed from Keep'))}catch{}}return}
@@ -8064,12 +8065,6 @@ html body #cpf .cpf-h{align-items:center!important;font-weight:600!important;mar
 html body #cpf .cpf-h>span:not(.cpf-hi){position:relative;top:-1px;font-weight:600}
 html body #cpf .cpf-h small{display:none!important}
 html body #cpf .cpf-g:first-child{margin-top:4px}
-/* Crapo player: sound icon in the top-right corner */
-html body #clp .clp-act{inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;display:block!important;pointer-events:none!important;gap:0!important}
-html body #clp .clp-act>button{position:absolute!important;pointer-events:auto!important;margin:0!important}
-html body #clp .clp-act .clp-mob{right:10px!important;left:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 22px)!important}
-html body #clp .clp-act .clp-cmb{right:10px!important;left:auto!important;top:auto!important;height:46px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 82px)!important}
-html body #clp .clp-act .clp-snd{right:24px!important;left:auto!important;bottom:auto!important;width:38px!important;height:38px!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important}
 /* Crapo: sound icon */
 html body #clp .clp-act .clp-snd,html body #clp .clp-act .clp-snd:hover,html body #clp .clp-act .clp-snd:active,html body #clp .clp-act .clp-snd:focus{box-shadow:none!important;text-shadow:none!important;filter:none!important;background:transparent!important;border:0!important;outline:0!important;-webkit-tap-highlight-color:transparent}
 html body #clp .clp-act .clp-snd svg *{filter:none!important;box-shadow:none!important}
@@ -8296,17 +8291,13 @@ html body #crx .crp-cv>input[type=file][data-file]{z-index:1!important}
 </style>
 
 <style id="crapo-fixes">
-/* Crapo player: header band above the video, plain semi-bold "Crapo" text */
-html body #clp .clp-top{background:none!important;height:calc(env(safe-area-inset-top,0px) + 80px);padding:env(safe-area-inset-top,0px) 12px 0!important;box-sizing:border-box;align-items:center}
-html body #clp .clp-ttl{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:46px;flex:none;display:flex;align-items:center;justify-content:center;gap:0;font-size:19px;line-height:1;font-weight:600;letter-spacing:.2px;color:#fff;pointer-events:none!important}
-html body #clp .clp-ttl b{font-size:1em;font-weight:600;line-height:1}
-html body #clp .clp-feed{top:calc(env(safe-area-inset-top,0px) + 80px)!important}
-/* sound icon sits inside the video's top-right corner (the title bar used to cover it, so taps never reached it) */
-html body #clp .clp-act .clp-snd{top:10px!important;z-index:6}
-html body #clp .clp-tag{top:12px}
-html body #clp .clp-fx{top:64px}
-html body #clp .clp-top{align-items:flex-start!important}
-html body #clp .clp-top>button{margin-top:4px}
+/* Crapo player: same place as the old Flicks title, plain semi-bold text */
+html body #clp .clp-ttl{font-weight:600;gap:0}
+html body #clp .clp-ttl b{font-weight:600}
+/* description is not shown on the slide; it lives in the 3-dot menu */
+html body #clp .clp-ds{display:none!important}
+/* profile: Crapo is plain semi-bold text, no icon */
+html body .cpf-h,html body .cpf-tabs .qst-tab,html body .pf3-qt .qst-tab{font-weight:600}
 /* creator delete buttons */
 html body .pf3-t,html body .cpf-i.f{position:relative}
 html body .pf3-dx,html body .cpf-dx{position:absolute;top:6px;right:6px;z-index:3;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center;cursor:pointer}
