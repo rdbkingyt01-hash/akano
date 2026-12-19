@@ -5548,9 +5548,9 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
    if(k==='f'&&typeof flkCard==='function')return '<div class="cpf-i f" data-k="f" data-i="'+id+'">'+flkCard(x,0)+'</div>';
    if(k==='f')return '<button type=button class="cpf-i f" data-k="f" data-i="'+id+'"><span class=th '+im+'><span class=ov><b>'+esc(ttl)+'</b>'+mt(vw,bg)+'</span></span></button>';
    return '<button type=button class="cpf-i '+k+'" data-k="'+k+'" data-i="'+id+'"><span class=th '+im+'></span><b>'+esc(ttl)+'</b>'+mt(vw,bg)+'</button>'};
-  const sec=(k,l)=>all[k].length?'<div class=cpf-h>'+(k==='f'?'<span class=cpf-hi>'+(window.FCUP||ctile('coffee'))+'</span>':'')+l+'<small>'+N(all[k].length)+'</small></div><div class="cpf-g'+(k==='f'?' f':'')+'">'+all[k].map(x=>item(k,x)).join('')+'</div>':'';
+  const sec=(k,l,hd)=>all[k].length?(hd?'<div class=cpf-h>'+(k==='f'?'<span class=cpf-hi>'+(window.FCUP||ctile('coffee'))+'</span>':'')+'<span>'+l+'</span></div>':'')+'<div class="cpf-g'+(k==='f'?' f':'')+'">'+all[k].map(x=>item(k,x)).join('')+'</div>':'';
   const L={c:T('কমিকস','Comics'),v:T('ভিডিও','Videos'),f:T('ক্র্যাপো','Crapo')};
-  const body=t=>{const ks=t==='all'?['c','v','f']:[t],h=ks.map(k=>sec(k,L[k])).join('');return h||'<p class=cpf-em>'+T('এখনো কিছু আপলোড নেই','Nothing uploaded yet')+'</p>'};
+  const body=t=>{const ks=t==='all'?['c','v','f']:[t],h=ks.map(k=>sec(k,L[k],t==='all')).join('');return h||'<p class=cpf-em>'+T('এখনো কিছু আপলোড নেই','Nothing uploaded yet')+'</p>'};
   const tb=(t,l,ic,n)=>'<button type="button" class="qst-tab'+(t==='all'?' on':'')+'" data-t="'+t+'">'+l+'</button>';
   const own2=!!own,av0=r.pic?'<img src="'+esc(r.pic)+'" alt="" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:50%">':(own2&&typeof pfAv==='function'?pfAv(pfGet(),72):redAv(80)),jt=r.t||(own2&&typeof pfGet==='function'?pfGet().c:0),jn=jt?'<div class=cpv-jn>'+CALI+T('যোগ দিয়েছেন','Joined')+' '+(typeof pfJoin==='function'?pfJoin({c:jt}):'')+'</div>':'';
   ov.classList.toggle('hascv',!!r.cover);const bl=!!(r.bio&&(r.bio.length>110||(r.bio.match(/\n/g)||[]).length>1));ov.innerHTML=(own2?'':'<button type=button class=cpf-bk data-bk aria-label="Back">'+BK+'</button>')+(r.cover?'<div class=cpv-cv id=cpCv style="background-image:url(\''+esc(r.cover)+'\')"></div>':'')+'<div class=cpv-hd><div class="cpv-av'+(r.pic?'':' d')+'" id=cpAv style="'+(r.pic?'background:url(\''+esc(r.pic)+'\') center/cover':'')+'">'+av0+'</div><div class=cpv-tx><h1 class=cpv-nm><span>@'+esc(r.u)+'</span>'+(r.ver?vtk():'')+'</h1>'+(own2?'<div class=cpv-bt><button type=button class=cpv-ed id=cpEd>'+T('সম্পাদনা','Edit')+'</button><span class=cpv-bg aria-label="Burgers">'+PF2_BG+'<b>'+N(r.bg||0)+'</b></span></div>':'')+'</div></div>'+(r.bio?'<p class="cpv-bio'+(bl?' clp':'')+'">'+esc(r.bio)+'</p>'+(bl?'<button type=button class=cpv-more data-more>'+T('আরও দেখুন','See more')+'</button>':''):'')+jn+'<div class=cpv-sv>'+window.pfSv(r)+'</div>'
@@ -8044,6 +8044,17 @@ html body .pfn-ok{width:18px;height:18px}html body .pfn-ok:after{left:6.5px;top:
 <style>
 /* Crapo cards: no outline/ring anywhere (home shelf, lists) */
 html body .flk-c,html body .flk-c:focus,html body .flk-c:focus-visible,html body .flk-c:active,html body .flk-sh .flk-c,html body .flk-rail .flk-c,html body .flk-grid .flk-c,html body .flk-c .flk-t{outline:0!important;border:0!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+/* profile section headings: semi-bold, a bit higher, no count */
+html body #cpf .cpf-h{align-items:center!important;font-weight:600!important;margin:12px 0 10px!important;line-height:1.1}
+html body #cpf .cpf-h>span:not(.cpf-hi){position:relative;top:-1px;font-weight:600}
+html body #cpf .cpf-h small{display:none!important}
+html body #cpf .cpf-g:first-child{margin-top:4px}
+/* Crapo player: sound icon in the top-right corner */
+html body #clp .clp-act{inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;display:block!important;pointer-events:none!important;gap:0!important}
+html body #clp .clp-act>button{position:absolute!important;pointer-events:auto!important;margin:0!important}
+html body #clp .clp-act .clp-mob{right:10px!important;left:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 22px)!important}
+html body #clp .clp-act .clp-cmb{right:10px!important;left:auto!important;top:auto!important;height:46px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 82px)!important}
+html body #clp .clp-act .clp-snd{right:24px!important;left:auto!important;bottom:auto!important;width:38px!important;height:38px!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important}
 /* Crapo: sound icon */
 html body #clp .clp-act .clp-snd,html body #clp .clp-act .clp-snd:hover,html body #clp .clp-act .clp-snd:active,html body #clp .clp-act .clp-snd:focus{box-shadow:none!important;text-shadow:none!important;filter:none!important;background:transparent!important;border:0!important;outline:0!important;-webkit-tap-highlight-color:transparent}
 html body #clp .clp-act .clp-snd svg *{filter:none!important;box-shadow:none!important}
