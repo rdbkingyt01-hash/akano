@@ -4078,7 +4078,7 @@ async function openComments(kind,ref,opt){opt=opt||{};const host=opt.host||null;
   if(list.length>=MAXN)return bad(T('এখানে আর মন্তব্য নেওয়া যাচ্ছে না।','Comments are full here.'));
   pb.disabled=true;bad('');const en={n,m,t:now};if(gf)en.g=gf;akPic(en);try{en.k=await akUid()}catch{}
   try{await setDoc(D('comments',key),{l:arrayUnion(en)},{merge:true});list=[...list,en];if(en.k)myUid=en.k;err=false;CML=true;CMC[key]=(CMC[key]||0)+1;cacheSet('cmc',CMC);cmPaint();setDoc(D('commentCounts','all'),{c:{[key]:increment(1)}},{merge:true}).catch(()=>{});try{localStorage.akCn=n;hist.push(now);localStorage.akCh=JSON.stringify(hist)}catch{}try{track('cm')}catch{}ta.value='';sync();draw()}
-  catch{bad(T('পোস্ট করা যায়নি, পরে আবার চেষ্টা করুন।','Could not post. Try again later.'))}
+  catch(er){console.error('comment post failed',er);bad(T('পোস্ট করা যায়নি, পরে আবার চেষ্টা করুন।','Could not post. Try again later.')+(er&&er.code?' ['+er.code+']':''))}
   pb.disabled=!ta.value.trim()};
  try{const r=await getDoc(D('comments',key));list=r.exists()&&Array.isArray(r.data().l)?r.data().l:[];if((CMC[key]||0)!==list.length){CMC[key]=list.length;CML=true;cacheSet('cmc',CMC);cmPaint();setDoc(D('commentCounts','all'),{c:{[key]:list.length}},{merge:true}).catch(()=>{})}}catch{err=true}
  if(!closed)draw()}
