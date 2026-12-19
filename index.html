@@ -4426,14 +4426,15 @@ function viewSupport(){
     d.ref=r;akCtSave({email:d.email,wa:d.wa,...(akPfName()?{}:{name:d.name})});try{localStorage.akSupT=Date.now();localStorage.akSupRef=r}catch{}return''}
    catch(er){return er&&er.code==='permission-denied'?T('সার্ভারের অনুমতি নেই—Firestore Rules-এ subapps অংশ পরীক্ষা করতে হবে।','Permission denied \u2014 the subapps rules must be published.'):T('সংযোগে সমস্যা, আবার চেষ্টা করুন','Connection problem, please try again')}},
   done:d=>`<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Support - '+d.ref)}&body=${encodeURIComponent('Reference pass: '+d.ref)}">${T('Gmail-এ যোগাযোগ করুন','Contact us on Gmail')}</a>`})}
-function viewSubmit(){
+async function viewSubmit(){
+ let PRE=false;try{const cu=String(crSessU()||'').toLowerCase();if(cu){const cs=await getDoc(doc(crDb,'creators',cu));PRE=!!(cs.exists()&&cs.data().pre)}}catch{}
  const em='help.akano@gmail.com',pu=(()=>{try{return pfHas()?(LS.get('akProf',{})||{}).u||'':''}catch{return''}})();
  const d={name:crSessU()||akName(),email:akCt().email||'',wa:akCt().wa||'',cat:'',title:'',link:'',desc:'',model:'',method:'',acct:'',rights:false,coverFile:null,coverUrl:''};
  const cvH=d=>`<label class=cr-up><input type=file accept="image/*" data-file hidden><span class=cr-upi>${ctile('picture')}</span><span class=cr-upt><b>${T('কভার / থাম্বনেইল','Cover / thumbnail')}</b><small id=cvn>${d.coverFile?esc(d.coverFile.name):T('ছবি বাছাই করুন (ঐচ্ছিক)','Choose an image (optional)')}</small></span>${d.coverUrl?`<img class=cr-upv src="${d.coverUrl}" alt="">`:''}</label>`;
  const CT=[['Animation',T('অ্যানিমেশন','Animation')],['Comic',T('কমিক','Comic')],['Crapo',T('ক্র্যাপো','Crapo')],['Other',T('অন্যান্য','Other')]],PM=[['bKash','বিকাশ'],['Nagad','নগদ'],['Rocket','রকেট'],['Bank','ব্যাংক'],['PayPal','PayPal'],['Other',T('অন্যান্য','Other')]];
  crView({d,exit:'home',name:T('আপলোড','Upload'),
   file:async(inp,cr,d)=>{const f=inp.files&&inp.files[0];if(!f)return;try{const b=await crImg(f),nf=new File([b],'cover-'+Date.now()+'.jpg',{type:'image/jpeg'});if(d.coverUrl)URL.revokeObjectURL(d.coverUrl);d.coverFile=nf;d.coverUrl=URL.createObjectURL(nf);const lb=inp.closest('.cr-up');lb.querySelector('#cvn').textContent=nf.name;let im=lb.querySelector('img');if(!im){im=document.createElement('img');im.className='cr-upv';lb.appendChild(im)}im.src=d.coverUrl}catch{const n=cr.querySelector('#cvn');if(n)n.textContent=T('ছবিটি পড়া যায়নি, অন্য ছবি দিন।','Could not read that image, try another.')}},
-  share:async d=>{try{await navigator.share({files:[d.coverFile],title:'Akano Submission '+d.ref,text:d.msg+'\n\nTo: '+d.em})}catch{}},dt:T('প্রায় শেষ','Almost done'),last:T('আবেদন করুন','Apply'),
+  share:async d=>{try{await navigator.share({files:[d.coverFile],title:'Akano Submission '+d.ref,text:d.msg+'\n\nTo: '+d.em})}catch{}},dt:T('প্রায় শেষ','Almost done'),get last(){return PRE?T('আপলোড করুন','Upload'):T('আবেদন করুন','Apply')},
   steps:crSessU()?[{t:T('কনটেন্ট','Content'),h:d=>crDD('cat',T('কাজের ধরন','Content type'),[['Animation',T('ভিডিও / অ্যানিমেশন','Video / Animation')],['Comic',T('কমিক','Comic')],['Crapo',T('ক্র্যাপো','Crapo')]],d)+crIn('title',T('শিরোনাম','Title'),d,'maxlength=80')+crIn('link',T('ভিডিও / কমিকের লিংক','Video / comic link'),d,'type=url inputmode=url maxlength=300')+'<p class="cr-p">'+T('ভিডিও হলে ভিডিওর লিংক, কমিক হলে কমিকের লিংক দিন। কমিক অ্যাডমিন অনুমোদনের পর প্রকাশ হয়। প্রি-অ্যাপ্রুভড ক্রিয়েটরের কাজ দ্রুত প্রকাশ হয়।','Give the video link or the comic link. Comics are published after admin approval; pre-approved creators are published faster.')+'</p>'+crTa('desc',T('বিবরণ','Description'),d,500)+cvH(d)+crDD('model',T('ফ্রি নাকি পেইড','Free or paid'),[['free',T('ফ্রি','Free')],['earn',T('পেইড (৫০% আয়)','Paid (50% earn)')]],d),
     ok:d=>{return !['Animation','Comic','Crapo'].includes(d.cat)?T('কাজের ধরন বাছাই করুন (ভিডিও, কমিক বা ক্র্যাপো)।','Choose a content type (Video, Comic or Crapo).'):d.title.length<2?T('শিরোনাম লিখুন।','Enter a title.'):!/^https?:\/\//i.test(d.link)?T('সঠিক লিংক দিন','Enter a valid link.'):d.desc.length<5?T('বিবরণ লিখুন।','Add a description.'):!d.model?T('ফ্রি বা পেইড বেছে নিন','Choose free or paid.'):''}}]:[
     
@@ -4448,12 +4449,14 @@ function viewSubmit(){
     h:d=>crDD('model',T('প্রকাশের ধরন','Publish type'),[['earn',T('৫০% আয়','50% earn')],['free',T('ফ্রি','Free')]],d)+`<div class="cr-rv${d.model==='earn'?' on':''}" id=rv2>${crDD('method',T('পেমেন্টের মাধ্যম','Payment method'),PM,d)+crIn('acct',T('বিকাশ/নগদ নম্বর বা PayPal ইমেইল','bKash/Nagad number or PayPal email'),d,'maxlength=80')}</div>`+crCk('rights',T('এটি আমার নিজের তৈরি বা আমার অধিকার আছে','This is my own work or I have the rights to it'),d)+crCk('terms',T('আমি <a href="#" data-terms>শর্ত ও নিয়মাবলিতে</a> সম্মত','I agree to the <a href="#" data-terms>Terms and Conditions</a>')+'<em class=cr-rq>'+T('আবশ্যক','Required')+'</em>',d),
     chg:(cr,d)=>cr.querySelector('#rv2').classList.toggle('on',d.model==='earn'),
     ok:d=>!d.model?T('প্রকাশের ধরন বাছাই করুন।','Choose how to publish.'):d.model==='earn'&&!d.method?T('পেমেন্টের মাধ্যম বাছাই করুন।','Choose a payment method.'):d.model==='earn'&&d.acct.length<4?T('পেমেন্ট নম্বর বা ইমেইল দিন।','Enter your payment number or email.'):!d.rights?T('অধিকারের ঘরে টিক দিন।','Please confirm you have the rights.'):!d.terms?T('শর্ত ও নিয়মাবলিতে সম্মতির ঘরে টিক দিন।','Please agree to the Terms and Conditions.'):''}],
-  finish:async d=>{const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';d.ref='SB'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>al[x%32]).join('');d.em=em;akCtSave({email:d.email,wa:d.wa,...(akPfName()?{}:{name:d.name})});
+  finish:async d=>{const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';d.ref='SB'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>al[x%32]).join('');
+   if(PRE&&(d.cat==='Crapo'||(d.cat==='Animation'&&d.model!=='earn'))){try{const r=await window.akDirectPub(d);if(r==='ok'){d.pub=true;d.saved=true;return''}if(r)return r}catch(er){console.error('direct upload',er);return T('আপলোড করা যায়নি, আবার চেষ্টা করুন।','Upload failed, please try again.')}}
+d.em=em;akCtSave({email:d.email,wa:d.wa,...(akPfName()?{}:{name:d.name})});
    d.msg=['Reference: '+d.ref,'Category: '+d.cat,'Publish: '+(d.model==='earn'?'50% earn':'Free'),'Title: '+d.title,'Work link: '+d.link,'Description: '+d.desc,'','Creator name: '+d.name,'Email: '+d.email,'WhatsApp: '+d.wa,'','Payment method: '+(d.method||'-'),'Payment account: '+(d.acct||'-'),d.coverFile?'Cover image: attached ('+d.coverFile.name+')':''].join('\n');
    try{let cv='';if(d.coverFile){cv=await window.akImgbb(d.coverFile,'cover-'+d.ref)||''}
     await setDoc(D('creatorReq',d.ref),{ref:d.ref,name:d.name.slice(0,60),email:d.email.slice(0,120),wa:d.wa.slice(0,30),cat:d.cat,title:d.title.slice(0,100),link:d.link.slice(0,300),desc:d.desc.slice(0,500),model:d.model,method:d.method||'',acct:(d.acct||'').slice(0,80),cover:cv,u:pu||'',status:'pending',t:Date.now()});d.saved=true}catch{d.saved=false}
    if(!d.saved){try{if(d.coverFile&&navigator.canShare&&navigator.canShare({files:[d.coverFile]}))navigator.share({files:[d.coverFile],title:'Akano Submission '+d.ref,text:d.msg+'\n\nTo: '+em}).catch(()=>{});else location.href='mailto:'+em+'?subject='+encodeURIComponent('Akano Submission '+d.ref)+'&body='+encodeURIComponent(d.msg)}catch{}}return''},
-  done:d=>{if(d.saved)return `<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><p class=cr-note>${T('আপনার আবেদন জমা হয়েছে। অনুমোদন হলে কাজটি নিজে থেকেই প্রকাশ হয়ে যাবে।','Your request is submitted. Once it is approved, your content is published automatically.')}</p><button type=button class="cr-go cr-wide" data-x>${T('বুঝেছি','Got it')}</button>`;const cs=d.coverFile&&navigator.canShare&&navigator.canShare({files:[d.coverFile]});return `<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div>${cs?`<button type=button class="cr-go cr-wide" data-share>${T('Gmail-এ পাঠান','Send by Gmail')}</button>`:`<a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Submission '+d.ref)}&body=${encodeURIComponent(d.msg)}">${T('Gmail-এ পাঠান','Send by Gmail')}</a>`}${d.coverFile&&!cs?`<a class=cr-ln download="${esc(d.coverFile.name)}" href="${d.coverUrl}">${T('কভার ছবি সেভ করুন (Gmail-এ সংযুক্ত করবেন)','Save cover image (attach it in Gmail)')}</a>`:''}`}})}
+  done:d=>{if(d.pub)return '<p class=cr-note>'+T('আপলোড হয়ে গেছে! এখনই অ্যাপে দেখা যাবে।','Uploaded! It is live in the app now.')+'</p>';if(d.saved)return `<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div><p class=cr-note>${T('আপনার আবেদন জমা হয়েছে। অনুমোদন হলে কাজটি নিজে থেকেই প্রকাশ হয়ে যাবে।','Your request is submitted. Once it is approved, your content is published automatically.')}</p><button type=button class="cr-go cr-wide" data-x>${T('বুঝেছি','Got it')}</button>`;const cs=d.coverFile&&navigator.canShare&&navigator.canShare({files:[d.coverFile]});return `<div class=cr-ref><b>${esc(d.ref)}</b><button type=button data-copy=ref>${T('কপি','Copy')}</button></div>${cs?`<button type=button class="cr-go cr-wide" data-share>${T('Gmail-এ পাঠান','Send by Gmail')}</button>`:`<a class="cr-go cr-wide" href="mailto:${em}?subject=${encodeURIComponent('Akano Submission '+d.ref)}&body=${encodeURIComponent(d.msg)}">${T('Gmail-এ পাঠান','Send by Gmail')}</a>`}${d.coverFile&&!cs?`<a class=cr-ln download="${esc(d.coverFile.name)}" href="${d.coverUrl}">${T('কভার ছবি সেভ করুন (Gmail-এ সংযুক্ত করবেন)','Save cover image (attach it in Gmail)')}</a>`:''}`}})}
 async function viewHistory(){
  const p2=n=>String(n).padStart(2,'0'),fm=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),c=t%60;return bn((h?h+':'+p2(m):m)+':'+p2(c))};
  let vl=(lsRead('videos')||{}).list||[];
@@ -4615,8 +4618,8 @@ async function home(){
   let lgUrl='';try{const lo=await cache('logo_v2',()=>dat('site','logo'));if(lo&&lo.url)lgUrl=lo.url}catch{}
   let ht='f',adps=[];const hmC={f:[],r:[]};const loadHm=()=>list('comics').then(l=>{l.forEach(c=>{if(c.hm==='f'||c.hm==='r')hmC[c.hm].push(c)});hmC.f.sort((a,b)=>ordCmp(a,b)||byT(a,b));hmC.r.sort((a,b)=>ordCmp(a,b)||byT(a,b));comics=Object.assign(comics||{},Object.fromEntries(l.map(c=>[c.id,c])));if($('#sv')&&(hmC.f.length||hmC.r.length)){drawFeed();reveal()}}).catch(()=>{});const hl={f:featuredVideos,r:recommendedVideos,s:hsv},drawFeed=()=>{const sv=$('#sv');if(!sv)return;
    const lgs=lgUrl||(()=>{const l=$('#logo');return l&&!l.hidden&&l.src&&l.src!==DEFAULT_LOGO?l.src:''})();
-   const pCard=(g,i)=>`<article class=pst data-sayc><div class=pst-h>${lgs?`<img src="${esc(lgs)}" alt="">`:''}<div><b>Akanoplus</b><small>${esc(dateLabel(g.t))}</small></div></div>${g.url?`<button class=pst-i data-gi=${i} aria-label="${esc(g.cap||'ছবি')}"><img src="${esc(g.url||g.th)}" loading=lazy alt="${esc(g.cap||'')}"></button>`:''}${g.cap?`<p data-sayt>${esc(g.cap)}</p><button type=button class=say data-say aria-label="${T('শুনুন','Listen')}">${ic('vol')}<span>${T('শুনুন','Listen')}</span></button>`:''}${/^https?:\/\//.test(g.link||'')?`<a class=pst-l href="${esc(g.link)}" target=_blank rel=noopener>${T('বিস্তারিত দেখুন','See details')}${ic('arrow')}</a>`:''}</article>`;
-   const aCard=g=>{const lk=/^https?:\/\//.test(g.link||'')?g.link:'',im=g.img?(lk?`<a class=pst-i href="${esc(lk)}" target=_blank rel="noopener noreferrer sponsored"><img src="${esc(g.img)}" loading=lazy alt=""></a>`:`<div class=pst-i><img src="${esc(g.img)}" loading=lazy alt=""></div>`):'';return `<article class="pst adp"><div class=pst-h><div><b>${esc(g.name||'')}</b><small><span class=adtg>${T('বিজ্ঞাপন','Advertisement')}</span></small></div></div>${im}${g.cap?`<p>${esc(g.cap)}</p>`:''}${lk?`<a class=pst-l href="${esc(lk)}" target=_blank rel="noopener noreferrer sponsored">${esc(g.btn||T('বিস্তারিত দেখুন','Learn more'))}${ic('arrow')}</a>`:''}</article>`};
+   const pCard=(g,i)=>`<article class="pst pst2" data-sayc><div class=pst-h>${lgs?`<img src="${esc(lgs)}" alt="">`:'<span class=pst-av></span>'}<div><b>akanooriginal${typeof vtk==='function'?vtk():''}</b><small>${g.t?ago(g.t):esc(dateLabel(g.t))}</small></div></div>${g.cap?`<p data-sayt>${esc(g.cap)}</p>`:''}${g.url?`<button class=pst-i data-gi=${i} aria-label="${esc(g.cap||'ছবি')}"><img src="${esc(g.url||g.th)}" loading=lazy alt="${esc(g.cap||'')}"></button>`:''}${g.cap?`<button type=button class=say data-say aria-label="${T('শুনুন','Listen')}">${ic('vol')}<span>${T('শুনুন','Listen')}</span></button>`:''}${/^https?:\/\//.test(g.link||'')?`<a class=pst-l href="${esc(g.link)}" target=_blank rel=noopener>${T('বিস্তারিত দেখুন','See details')}${ic('arrow')}</a>`:''}</article>`;
+    const aCard=g=>{const lk=/^https?:\/\//.test(g.link||'')?g.link:'',im=g.img?(lk?`<a class=pst-i href="${esc(lk)}" target=_blank rel="noopener noreferrer sponsored"><img src="${esc(g.img)}" loading=lazy alt=""></a>`:`<div class=pst-i><img src="${esc(g.img)}" loading=lazy alt=""></div>`):'';return `<article class="pst adp"><div class=pst-h><div><b>${esc(g.name||'')}</b><small><span class=adtg>${T('বিজ্ঞাপন','Advertisement')}</span></small></div></div>${im}${g.cap?`<p>${esc(g.cap)}</p>`:''}${lk?`<a class=pst-l href="${esc(lk)}" target=_blank rel="noopener noreferrer sponsored">${esc(g.btn||T('বিস্তারিত দেখুন','Learn more'))}${ic('arrow')}</a>`:''}</article>`};
    const perso=(l,k)=>{if(ht!=='r')return l;let h=[];try{h=LS.get('akHist',[])||[]}catch{}if(!h.length)return l;const aff={},kf=x=>{const q=[];try{ownX(x).forEach(o=>q.push('o:'+low(o[0])))}catch{}if(x.series)q.push('s:'+low(String(x.series)));if(x.cat)q.push('c:'+low(String(x.cat)));return q},seen=new Set(h.map(z=>z.ty+':'+z.id));h.slice(0,40).forEach((z,i)=>{let x=null;try{x=z.ty==='c'?comics[z.id]:(vds||[]).find(y=>y.id===z.id)}catch{}if(x)kf(x).forEach(q=>aff[q]=(aff[q]||0)+(40-i))});const sc=x=>kf(x).reduce((n,q)=>n+(aff[q]||0),0)-(seen.has(k+':'+x.id)?25:0);return [...l].sort((x,y)=>sc(y)-sc(x)||(+y.t||0)-(+x.t||0))};
    let ai=0;const arr=perso((hl[ht]||[]).slice().sort(ordCmp),'v');let out='',pi=0;
    arr.forEach((x,i)=>{out+=vCard(x);if((i===1||(i>1&&(i-1)%3===0))&&pi<posts.length){out+=pCard(posts[pi],pi);pi++}if(adps.length&&(i===2||(i>2&&(i-2)%5===0))){out+=aCard(adps[ai%adps.length]);ai++}});if(adps.length&&!ai&&arr.length){out+=aCard(adps[0]);ai=1}
@@ -5076,6 +5079,27 @@ window.akCrDel=async(kind,id)=>{
   }
   aToast(T('মুছে ফেলা হয়েছে','Deleted'));return true
  }catch(e){console.error('creator delete',e);aToast(T('মোছা যায়নি, আবার চেষ্টা করুন','Could not delete, try again'));return false}
+};
+window.akDirectPub=async d=>{
+ const u=String(crSessU()||'').toLowerCase(),bad=T('আবার লগইন করুন','Please log in again');
+ if(!u)return bad;await crAuth.authStateReady();if(!crAuth.currentUser)return bad;
+ const link=String(d.link||'').trim(),title=String(d.title||'').trim().slice(0,100),desc=String(d.desc||'').trim().slice(0,300),hs=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36);
+ let cv='';try{if(d.coverFile)cv=await window.akImgbb(d.coverFile,'cover-'+d.ref)||''}catch{}
+ if(d.cat==='Crapo'){
+  const n=flkNorm({vid:link});
+  if(!(n.vid&&(n.k==='m'||n.vid!==link)))return T('এই লিংক সমর্থিত নয়। YouTube, Vimeo, Dailymotion, Instagram, Streamable বা .mp4 লিংক দিন।','This link is not supported. Use a YouTube, Vimeo, Dailymotion, Instagram, Streamable or .mp4 link.');
+  const k=n.k||'v',id=k+'_'+(n.k==='m'?hs(link):String(n.vid).replace(/[^\w-]/g,'').slice(0,40)),ref=doc(crDb,'site','clips'),sn=await getDoc(ref),dd=sn.exists()?sn.data():{},list=Array.isArray(dd.list)?dd.list:[];
+  if(list.some(y=>y&&y.id===id))return T('এই ক্র্যাপো আগেই আছে।','This Crapo already exists.');
+  const th=cv||n.thumb||(k==='d'?'https://www.dailymotion.com/thumbnail/video/'+n.vid:'');
+  await updateDoc(ref,{list:[{id,k,vid:n.vid,h:n.h||'',title,desc,thumb:th,owner:u,owv:false,hm:true,bg:false,t:Date.now()},...list]});
+  try{localStorage.removeItem('ak_clips')}catch{}_flkP=null;return 'ok'
+ }
+ const yt=(link.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)||[])[1]||'',vm=yt?null:link.match(/vimeo\.com\/(?:.*\/)?(\d{6,})(?:\/([a-z0-9]+))?/i),dv=/^https:\/\/\S+\.(?:mp4|webm|mov)(?:\?\S*)?$/i.test(link);
+ if(!yt&&!vm&&!dv)return T('এই লিংক সমর্থিত নয়। YouTube, Vimeo বা সরাসরি .mp4 লিংক দিন।','This link is not supported. Use a YouTube, Vimeo or direct .mp4 link.');
+ let h=vm?(vm[2]||''):'';{const q=link.match(/[?&]h=([a-z0-9]+)/i);if(q&&vm)h=q[1]}
+ const ref=doc(crDb,'site','videos'),sn=await getDoc(ref),dd=sn.exists()?sn.data():{},list=Array.isArray(dd.list)?dd.list:[],id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ await updateDoc(ref,{list:[...list,{id,title,desc,vid:vm?vm[1]:'',h,yt,src:dv?link:'',thumb:cv||(yt?'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg':''),dur:0,price:0,series:'',ep:0,chap:'',ord:0,orig:false,feat:false,owner:u,owner2:'',owv:false,owv2:false,adg:false,adu:'',adn:'',ads:'',adl:[],pv:-1,cat:'',t:Date.now(),cr:true}]});
+ try{localStorage.removeItem('ak_videos')}catch{}return 'ok'
 };
 const flkShelf=w=>'<div class="flk-sh" id="flkS" data-w="'+(w||'')+'" hidden></div>';
 async function flkFill(){
@@ -6001,16 +6025,17 @@ function vSkin(el,v){
  p.querySelector('p').textContent=d||T('কোনো বিবরণ দেওয়া নেই।','No description.');
  {const cc=document.createElement('button');cc.type='button';cc.id='vcc';cc.setAttribute('aria-label',T('ক্যাপশন','Captions'));cc.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="currentColor"/><g stroke="#111" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 10.5h4M13 10.5h4.5M6.5 14h2M11 14h6.5"/></g></svg>';rg.prepend(cc);let on=false;
   cc.onclick=()=>{if(!v.yt){const tr=el.querySelector('video')&&el.querySelector('video').textTracks;if(tr&&tr.length){on=!on;for(const t of tr)t.mode=on?'showing':'hidden';cc.classList.toggle('on',on)}else aToast(T('এই ভিডিওতে ক্যাপশন নেই','This video has no captions'));return}const P=vpl&&vpl.p;if(!P){aToast(T('ক্যাপশন নেই','No captions'));return}try{if(on){P.unloadModule('captions');on=false;cc.classList.remove('on');return}P.loadModule('captions');on=true;cc.classList.add('on');setTimeout(()=>{try{const l=P.getOption('captions','tracklist')||[];if(!l.length){P.unloadModule('captions');on=false;cc.classList.remove('on');aToast(T('এই ভিডিওতে ক্যাপশন নেই','This video has no captions'));return}P.setOption('captions','track',l.find(x=>x.languageCode==='bn')||l.find(x=>x.languageCode==='en')||l[0])}catch{}},900)}catch{}}}
- {const qb=document.createElement('button');qb.type='button';qb.id='vql';qb.textContent='HD';qb.setAttribute('aria-label',T('কোয়ালিটি','Quality'));rg.prepend(qb);
+ {const qb=document.createElement('button');qb.type='button';qb.id='vql';qb.textContent='HD';qb.setAttribute('aria-label',T('কোয়ালিটি','Quality'));if(v.src)qb.hidden=true;rg.prepend(qb);
  const qm=document.createElement('div');qm.className='vg-qm';qm.hidden=true;el.append(qm);
  const QL={hd2160:'2160p',hd1440:'1440p',hd1080:'1080p',hd720:'720p',large:'480p',medium:'360p',small:'240p',tiny:'144p'};
  const setQ=q=>{try{const P=vpl&&vpl.p,f=el.querySelector('iframe#vif');if(v.yt&&P){if(P.setPlaybackQualityRange)P.setPlaybackQualityRange(q==='default'?'':q,q==='default'?'':q);P.setPlaybackQuality&&P.setPlaybackQuality(q)}else if(f){f.contentWindow.postMessage(JSON.stringify({method:'setQuality',value:q==='default'?'auto':q}),'*')}}catch{}};
- qb.onclick=e=>{e.stopPropagation();if(!qm.hidden){qm.hidden=true;return}
-  let L=[];const P=vpl&&vpl.p;
-  if(v.yt&&P){try{L=(P.getAvailableQualityLevels()||[]).filter(x=>QL[x])}catch{}}
-  else if(!v.src){L=['1080p','720p','540p','360p','240p']}
-  if(!L.length){aToast(v.src?T('এই ভিডিওর একটিই কোয়ালিটি','This video has one quality only'):T('ভিডিও চালু করার পর কোয়ালিটি দেখা যাবে','Quality is available once the video is playing'));return}
-  qm.innerHTML='<button type="button" data-q="default">'+T('অটো','Auto')+'</button>'+L.map(x=>'<button type="button" data-q="'+x+'">'+(QL[x]||x)+'</button>').join('');qm.hidden=false};
+ qb.onclick=async e=>{e.stopPropagation();if(!qm.hidden){qm.hidden=true;return}
+  let L=[];const P=vpl&&vpl.p,f=el.querySelector('iframe#vif');
+  if(v.yt&&P){try{L=(P.getAvailableQualityLevels()||[]).filter(x=>QL[x]).map(x=>[x,QL[x]])}catch{}}
+  else if(f&&!v.yt&&!v.src){L=await new Promise(res=>{const h=ev=>{try{const m=typeof ev.data==='string'?JSON.parse(ev.data):ev.data;if(m&&m.method==='getQualities'){window.removeEventListener('message',h);res((m.value||[]).filter(q=>q&&q.id&&q.id!=='auto').map(q=>[q.id,q.label||q.id]))}}catch{}};window.addEventListener('message',h);try{f.contentWindow.postMessage(JSON.stringify({method:'getQualities'}),'*')}catch{}setTimeout(()=>{window.removeEventListener('message',h);res([])},900)})}
+  if(!L.length){aToast(T('ভিডিও চালু করার পর কোয়ালিটি দেখা যাবে','Quality options appear once the video is playing'));return}
+  qm.innerHTML='<button type="button" data-q="default">'+T('অটো','Auto')+'</button>'+L.map(([q,l])=>'<button type="button" data-q="'+esc(q)+'">'+esc(l)+'</button>').join('');
+  qm.hidden=false;const br=qb.getBoundingClientRect(),er=el.getBoundingClientRect();qm.style.right=Math.max(8,er.right-br.right)+'px';qm.style.bottom=(er.bottom-br.top+8)+'px';qm.style.maxHeight=Math.max(120,br.top-er.top-80)+'px'};
  qm.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-q]');if(!b)return;setQ(b.dataset.q);qm.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));setTimeout(()=>{qm.hidden=true},180)};
  el.addEventListener('click',e=>{if(!e.target.closest('#vql,.vg-qm'))qm.hidden=true})}
  if(v.yt&&!v.thumb){const sh=el.querySelector('#vsh');if(sh)sh.style.backgroundImage="url('https://i.ytimg.com/vi/"+encodeURIComponent(v.yt)+"/hqdefault.jpg')"}
@@ -8372,6 +8397,21 @@ html body #vp .vg-qm{position:absolute;right:16px;bottom:150px;z-index:6;display
 html body #vp .vg-qm[hidden]{display:none}
 html body #vp .vg-qm button{border:0;background:none;color:#fff;padding:10px 14px;text-align:left;font-size:14px;font-weight:600;border-radius:10px}
 html body #vp .vg-qm button.on{background:rgba(255,255,255,.18)}
+
+/* video player layout: video centred, title/progress/buttons pinned to the bottom, bar on top */
+html body #vp.g .vct{position:absolute!important;left:0;right:0;bottom:0}
+html body #vp .vg-qm{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+html body #vp #vql[hidden]{display:none!important}
+/* home post (akanooriginal): post-card look, no like button */
+html body .pst.pst2{background:none;padding:14px 2px;border-radius:0;border-bottom:1px solid rgba(128,128,128,.2)}
+html body .pst2 .pst-h{margin-bottom:10px}
+html body .pst2 .pst-h img,html body .pst2 .pst-av{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#ddd;display:block}
+html body .pst2 .pst-h>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html body .pst2 .pst-h b{display:inline-flex;align-items:center;gap:4px}
+html body .pst2 .pst-h small{display:inline}
+html body .pst2 p{margin:0 0 12px}
+html body .pst2 .pst-i{border-radius:26px}
+html body .pst2 .pst-i img{max-height:560px}
 </style>
 <script>
 /* creator description: hard stop at 250 words while typing */
