@@ -5057,6 +5057,26 @@ window.akFlkDel=async id=>{
   aToast(T('মুছে ফেলা হয়েছে','Deleted'));return true
  }catch(e){console.error('crapo delete',e);aToast(T('মোছা যায়নি, আবার চেষ্টা করুন','Could not delete, try again'));return false}
 };
+window.akCrDel=async(kind,id)=>{
+ if(kind==='f')return window.akFlkDel(id);
+ if(!id)return false;
+ if(!confirm(kind==='c'?T('এই কমিক মুছে ফেলবেন?','Delete this comic?'):T('এই ভিডিও মুছে ফেলবেন?','Delete this video?')))return false;
+ try{
+  await crAuth.authStateReady();
+  if(!crAuth.currentUser){aToast(T('আবার লগইন করুন','Please log in again'));return false}
+  if(kind==='c'){
+   await deleteDoc(doc(crDb,'comics',id));
+   try{await deleteDoc(doc(crDb,'pages',id))}catch{}
+   try{localStorage.removeItem('ak_comics')}catch{}
+   try{delete comics[id]}catch{}
+  }else{
+   const ref=doc(crDb,'site','videos'),sn=await getDoc(ref),d=sn.exists()?sn.data():{},list=Array.isArray(d.list)?d.list:[];
+   if(list.some(y=>y&&y.id===id))await updateDoc(ref,{list:list.filter(y=>!(y&&y.id===id))});
+   try{localStorage.removeItem('ak_videos')}catch{}
+  }
+  aToast(T('মুছে ফেলা হয়েছে','Deleted'));return true
+ }catch(e){console.error('creator delete',e);aToast(T('মোছা যায়নি, আবার চেষ্টা করুন','Could not delete, try again'));return false}
+};
 const flkShelf=w=>'<div class="flk-sh" id="flkS" data-w="'+(w||'')+'" hidden></div>';
 async function flkFill(){
  if(!$('#flkS'))return;
@@ -5557,9 +5577,9 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
   const eyeS='<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 4.5C6.8 4.5 3 8.6 1.8 11.2a1.7 1.7 0 000 1.6C3 15.4 6.8 19.5 12 19.5s9-4.1 10.2-6.7a1.7 1.7 0 000-1.6C21 8.6 17.2 4.5 12 4.5zm0 3.2a4.3 4.3 0 110 8.6 4.3 4.3 0 010-8.6z"/></svg>';
   const mt=(vw,bg)=>'<small><span>'+PF2_EY+N(vw||0)+'</span><span>'+PF2_BG+N(bg)+'</span></small>';
   const item=(k,x)=>{const th=k==='c'?x.cover:(x.thumb||x.th||''),ttl=x.title||x.t||'',vw=k==='v'?r.vv2[x.id]:(x.views||x.v),bg=+r.bm[k+':'+x.id]||0,id=esc(x.id),im='style="background-image:url(\''+esc(th||'')+'\')"';
-   if(k==='c'&&typeof cardH==='function')return '<div class="cpf-i c" data-k="c" data-i="'+id+'">'+cardH(x)+'</div>';
-   if(k==='v'&&typeof vCard==='function')return '<div class="cpf-i v" data-k="v" data-i="'+id+'">'+vCard(x)+'</div>';
-   if(k==='f'&&typeof flkCard==='function')return '<div class="cpf-i f" data-k="f" data-i="'+id+'">'+flkCard(x,0)+(own&&!(x.owner2&&String(x.owner2).replace(/^@+/,'').trim().toLowerCase()===r.u)?'<span class="cpf-dx" role="button" tabindex="0" data-fdel="'+id+'" aria-label="Delete">'+FTRASH+'</span>':'')+'</div>';
+   if(k==='c'&&typeof cardH==='function')return '<div class="cpf-i c" data-k="c" data-i="'+id+'">'+cardH(x)+(own&&!String(x.owner2||x.creator2||'').replace(/^@+/,'').trim().toLowerCase().startsWith(r.u)?'<span class="cpf-dx" role="button" tabindex="0" data-fdel="'+id+'" data-fkd="c" aria-label="Delete">'+FTRASH+'</span>':'')+'</div>';
+   if(k==='v'&&typeof vCard==='function')return '<div class="cpf-i v" data-k="v" data-i="'+id+'">'+vCard(x)+(own&&!String(x.owner2||x.creator2||'').replace(/^@+/,'').trim().toLowerCase().startsWith(r.u)?'<span class="cpf-dx" role="button" tabindex="0" data-fdel="'+id+'" data-fkd="v" aria-label="Delete">'+FTRASH+'</span>':'')+'</div>';
+   if(k==='f'&&typeof flkCard==='function')return '<div class="cpf-i f" data-k="f" data-i="'+id+'">'+flkCard(x,0)+(own&&!(x.owner2&&String(x.owner2).replace(/^@+/,'').trim().toLowerCase()===r.u)?'<span class="cpf-dx" role="button" tabindex="0" data-fdel="'+id+'" data-fkd="f" aria-label="Delete">'+FTRASH+'</span>':'')+'</div>';
    if(k==='f')return '<button type=button class="cpf-i f" data-k="f" data-i="'+id+'"><span class=th '+im+'><span class=ov><b>'+esc(ttl)+'</b>'+mt(vw,bg)+'</span></span></button>';
    return '<button type=button class="cpf-i '+k+'" data-k="'+k+'" data-i="'+id+'"><span class=th '+im+'></span><b>'+esc(ttl)+'</b>'+mt(vw,bg)+'</button>'};
   const sec=(k,l,hd)=>all[k].length?(hd?'<div class=cpf-h>'+'<span>'+l+'</span></div>':'')+'<div class="cpf-g'+(k==='f'?' f':'')+'">'+all[k].map(x=>item(k,x)).join('')+'</div>':'';
@@ -5579,7 +5599,7 @@ html body .pf2 .pf2-t small{display:block;margin-top:4px;font-size:12.5px;color:
    const mo=ev.target.closest('[data-more]');if(mo){const bp=mo.previousElementSibling;if(bp){const cl=bp.classList.toggle('clp');mo.textContent=cl?T('আরও দেখুন','See more'):T('কম দেখুন','See less')}return}
    if(ev.target.closest('#cpEd,#cpAv,#cpCv')&&own2){if(window.crEdit)window.crEdit();return}
    const tb2=ev.target.closest('.cpf-tabs [data-t]');if(tb2){ov.querySelectorAll('.cpf-tabs button').forEach(x=>x.classList.toggle('on',x===tb2));ov.querySelector('#cpfb').innerHTML=body(tb2.dataset.t);return}
-   const fd=ev.target.closest('[data-fdel]');if(fd&&own2){ev.stopPropagation();ev.preventDefault();const fid=fd.dataset.fdel;window.akFlkDel(fid).then(ok=>{if(!ok)return;const w=fd.closest('.cpf-i');if(w)w.remove();const ix=r.fs.findIndex(y=>y.id===fid);if(ix>=0)r.fs.splice(ix,1)});return}
+   const fd=ev.target.closest('[data-fdel]');if(fd&&own2){ev.stopPropagation();ev.preventDefault();const fid=fd.dataset.fdel,fkd=fd.dataset.fkd||'f';window.akCrDel(fkd,fid).then(ok=>{if(!ok)return;const w=fd.closest('.cpf-i');if(w)w.remove();const arr=fkd==='c'?r.cs:fkd==='v'?r.vs:r.fs,ix=arr.findIndex(y=>y.id===fid);if(ix>=0)arr.splice(ix,1)});return}
     const it=ev.target.closest('.cpf-i');if(!it)return;ev.stopPropagation();ev.preventDefault();const k=it.dataset.k,id=it.dataset.i;
    if(k==='c'){Object.assign(comics,Object.fromEntries(r.cs.map(c=>[c.id,c])));if(!own2)shut();const c=comics[id];if(c)c.free?openFree(id):buy(id)}
    else if(k==='v'){const x=r.vs.find(y=>y.id===id);if(!own2)shut();if(x){if(!vds.some(y=>y.id===x.id))vds=[...vds,x];openVideo(x)}}
@@ -5732,7 +5752,7 @@ F.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)re
 F.addEventListener('pointermove',e=>{if(hT&&Math.hypot(e.clientX-hX,e.clientY-hY)>10){clearTimeout(hT);hT=0}});
 F.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.clp-hit'))e.preventDefault()});
 const mnH=(id,x,sub)=>{if(sub)return '<div style="padding:4px 12px 6px;font-size:12px;font-weight:700;color:#8a8a92">'+T('প্লেব্যাক গতি','Playback speed')+'</div>'+[1,1.25,1.5,1.75,2].map(n=>'<button type="button" data-fsp="'+n+'"><span style="flex:1">'+(n===1?T('স্বাভাবিক','Normal')+' · ':'')+fsp(n)+'</span>'+(n===spd?'<b>'+FCK+'</b>':'')+'</button>').join('');
- const on=FSV.has(id);return (x&&x.desc?'<button type="button" data-fds="'+esc(id)+'">'+ik(IK.desc)+'<span>'+T('বিবরণ','Description')+'</span></button>':'')+'<button type="button" data-fsv="'+esc(id)+'">'+ctile('bookmark')+'<span>'+(on?T('সেভ হয়েছে','Saved'):T('সেভ করুন','Save'))+'</span></button><button type="button" data-fsh="'+esc(id)+'">'+ctile('cactus')+'<span>'+T('শেয়ার','Share')+'</span></button>'+(canSp(x)?'<button type="button" data-fspo="'+esc(id)+'">'+ctile('inhaler')+'<span>'+T('গতি','Speed')+' · '+fsp(spd)+'</span></button>':'')+'<button type="button" data-fni="'+esc(id)+'">'+ik(IK.ni)+'<span>'+T('আগ্রহী নই','Not interested')+'</span></button>'+(x.bg?'<button type="button" data-fbg="'+esc(id)+'">'+ctile('burger')+'<span>'+T('বার্গার পাঠান','Send a burger')+'</span></button>':'')};
+ const on=FSV.has(id);return (x&&x.desc?'<button type="button" data-fds="'+esc(id)+'">'+ctile('coffee')+'<span>'+T('বিবরণ','Description')+'</span></button>':'')+'<button type="button" data-fsv="'+esc(id)+'">'+ctile('bookmark')+'<span>'+(on?T('সেভ হয়েছে','Saved'):T('সেভ করুন','Save'))+'</span></button><button type="button" data-fsh="'+esc(id)+'">'+ctile('cactus')+'<span>'+T('শেয়ার','Share')+'</span></button>'+(canSp(x)?'<button type="button" data-fspo="'+esc(id)+'">'+ctile('inhaler')+'<span>'+T('গতি','Speed')+' · '+fsp(spd)+'</span></button>':'')+'<button type="button" data-fni="'+esc(id)+'">'+ik(IK.ni)+'<span>'+T('আগ্রহী নই','Not interested')+'</span></button>'+(x.bg?'<button type="button" data-fbg="'+esc(id)+'">'+ctile('burger')+'<span>'+T('বার্গার পাঠান','Send a burger')+'</span></button>':'')};
  const lock=s=>{const p=!isPrem();s.querySelector('.clp-pl').innerHTML='<div class="clp-lk"><h3>'+T('আজকের লিমিট শেষ','Daily limit reached')+'</h3><p>'+(p?T('ফ্রিতে প্রতিদিন '+bn(CLP.lf)+'টি ক্র্যাপো দেখা যায়। Plus-এ প্রতিদিন '+bn(CLP.lp)+'টি।','Free accounts can watch '+CLP.lf+' Crapo a day. Plus gets '+CLP.lp+'.'):T('আগামীকাল আবার নতুন ক্র্যাপো দেখতে পারবেন।','Come back tomorrow for more Crapo.'))+'</p>'+(p?'<button type="button" data-up="1">'+T('Plus-এ আপগ্রেড','Upgrade to Plus')+'</button>':'')+'</div>'};
  let alerted=false;
  const alertUp=()=>{if(alerted)return;alerted=true;const p=!isPrem(),d=document.createElement('div');d.className='clp-al';d.innerHTML='<div><h3>'+T('আজকের লিমিট শেষ','Daily limit reached')+'</h3><p>'+(p?T('ফ্রিতে প্রতিদিন '+bn(CLP.lf)+'টি ক্র্যাপো দেখা যায়। Plus-এ প্রতিদিন '+bn(CLP.lp)+'টি।','Free accounts can watch '+CLP.lf+' Crapo a day. Plus gets '+CLP.lp+'.'):T('আগামীকাল আবার নতুন ক্র্যাপো দেখতে পারবেন।','Come back tomorrow for more Crapo.'))+'</p>'+(p?'<button type="button" data-up="1">'+T('Plus-এ আপগ্রেড','Upgrade to Plus')+'</button>':'')+'<button type="button" class="o" data-al="1">OK</button></div>';ov.appendChild(d)};
@@ -8302,6 +8322,18 @@ html body .cpf-h,html body .cpf-tabs .qst-tab,html body .pf3-qt .qst-tab{font-we
 html body .pf3-t,html body .cpf-i.f{position:relative}
 html body .pf3-dx,html body .cpf-dx{position:absolute;top:6px;right:6px;z-index:3;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center;cursor:pointer}
 html body .pf3-dx svg,html body .cpf-dx svg{width:16px;height:16px}
+
+html body .cpf-i.c,html body .cpf-i.v{position:relative}
+/* Crapo: no shadows on thumbnails, sound icon, title or anywhere in the player */
+html body .flk-c::before{display:none!important}
+html body .flk-c i,html body .flk-c *{text-shadow:none!important}
+html body #clp,html body #clp *{text-shadow:none!important;box-shadow:none!important}
+html body #clp svg,html body #clp .clp-act .clp-snd svg,html body #clp .clp-top svg{filter:none!important}
+html body #clp .clp-top,html body #clp .clp-top *{background-image:none!important}
+html body #clp .clp-cap{background-image:none!important}
+/* video player: hide YouTube's own UI/logo and the duplicate centre play button */
+html body #vp .vst iframe[src*="youtube"]{position:absolute!important;left:50%!important;top:50%!important;width:min(100vw,calc(100dvh*16/9))!important;height:calc(min(100vw,calc(100dvh*16/9))*9/16 + 220px)!important;max-height:none!important;aspect-ratio:auto!important;transform:translate(-50%,-50%);clip-path:inset(110px 0)}
+html body #vp .vbig{opacity:0!important}
 </style>
 <script>
 /* creator description: hard stop at 250 words while typing */
