@@ -4014,7 +4014,7 @@ async function cmAd(){try{if(adOff())return;const c=await adsCfg();if(!c.on||!c.
 async function openComments(kind,ref,opt){opt=opt||{};const host=opt.host||null;if(!host)await cmAd();
  document.querySelectorAll('.cs-ov').forEach(x=>x.remove());
  let title=opt.title||'';if(!title&&kind!=='f'){if(kind==='v'){const x=vds.find(y=>y.id===ref);title=x?x.title:''}else if(kind==='c'){const x=(comics||{})[ref];title=x?x.title:''}else title=ref}
- const key=cmKey(kind,ref),AVC=['#8e24aa','#00897b','#1e88e5','#e53935','#f4511e','#6d4c41','#3949ab','#43a047'],MAXW=30,MAXC=250,MAXN=300;let list=[],err=false,closed=false,pushed=false;
+ const key=cmKey(kind,ref),AVC=['#8e24aa','#00897b','#1e88e5','#e53935','#f4511e','#6d4c41','#3949ab','#43a047'],MAXW=1e9,MAXC=250,MAXN=300;let list=[],err=false,closed=false,pushed=false;
  const hc=n=>[...String(n)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
  const wc=s=>(String(s).match(/\S+/g)||[]).length;
  const ov=document.createElement('div');ov.className='cs-ov'+(host?' cs-in':'');
@@ -4049,7 +4049,7 @@ async function openComments(kind,ref,opt){opt=opt||{};const host=opt.host||null;
  /* ---- me avatar + input (max 30 words, 250 chars) ---- */
  const upAv=()=>{const a=q('#cmav');if(!a)return;let m={};try{m=pfGet()||{}}catch{}const nm=String(m.u||'');const pp=(akOk(m.pic)&&m.pic)||m.ph||'';a.className='cm-av'+(nm&&pp?' ph':'');a.style.background=nm?(pp?'url('+pp+') center/cover':AVC[hc(nm)%AVC.length]):'#bdbdbd';if(nm){a.textContent=pp?'':nm.trim().charAt(0).toUpperCase()}else{a.style.background='#f1f1f3';a.innerHTML=akPrfIc('','avs akprf pfic').replace('<svg ','<svg style="color:#111;width:100%;height:100%;display:block" ')}};
  const clip=s=>{if(s.length>MAXC)s=s.slice(0,MAXC);const re=/\S+/g;let n=0,m;while((m=re.exec(s))){if(++n>MAXW)return s.slice(0,m.index).replace(/\s+$/,'')}return s};
- const sync=()=>{const c=clip(ta.value);if(c!==ta.value)ta.value=c;const n=wc(ta.value);q('#cmw').textContent=n?bn(n)+'/'+bn(MAXW):'';pb.disabled=!ta.value.trim();ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,112)+'px'};
+ const sync=()=>{const c=clip(ta.value);if(c!==ta.value)ta.value=c;const n=ta.value.length;q('#cmw').textContent=n?bn(n)+'/'+bn(MAXC):'';pb.disabled=!ta.value.trim();ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,112)+'px'};
  ta.addEventListener('input',sync);upAv();
  /* ---- list ---- */
  let myUid='';const crU=()=>{try{return(crAuth.currentUser&&!crAuth.currentUser.isAnonymous)?crSessU():''}catch{return''}};const cmMine=(c,nm)=>!!((myUid&&c.k&&c.k===myUid)||(!c.k&&crU()&&crU()===nm));try{au.authStateReady().then(()=>{myUid=au.currentUser?au.currentUser.uid:'';if(!closed)draw()}).catch(()=>{})}catch{}
@@ -4070,7 +4070,7 @@ async function openComments(kind,ref,opt){opt=opt||{};const host=opt.host||null;
   {let p={};try{p=JSON.parse(localStorage.akProf||'{}')||{}}catch{}if(!p.u)return bad(T('কমেন্ট করতে আগে প্রোফাইল তৈরি করুন।','Create a profile first to comment.'));}
   if(n.length<2)return bad(T('আগে প্রোফাইলে একটি নাম দিন।','Set a name in your profile first.'));
   const gf=ta._gif||'';if(m.length<2&&!gf)return bad(T('মন্তব্য লিখুন।','Write a comment.'));
-  if(wc(m)>MAXW)return bad(T('সর্বোচ্চ '+bn(MAXW)+' শব্দ লেখা যাবে।','Maximum '+MAXW+' words.'));
+  if(m.length>MAXC)return bad(T('সর্বোচ্চ '+bn(MAXC)+' অক্ষর লেখা যাবে।','Maximum '+MAXC+' characters.'));
   if(/https?:\/\/|www\.|\.(com|net|org|xyz|link)\b/i.test(n+' '+m))return bad(T('লিংক দেওয়া যাবে না।','Links are not allowed.'));
   const now=Date.now();let hist=[];try{hist=JSON.parse(localStorage.akCh||'[]').filter(x=>now-x<36e5)}catch{}
   if(hist.length&&now-hist[hist.length-1]<20000)return bad(T('একটু অপেক্ষা করে আবার লিখুন।','Please wait a moment.'));
@@ -8042,9 +8042,12 @@ html body .pfn-ok{width:18px;height:18px}html body .pfn-ok:after{left:6.5px;top:
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.pw-eye');if(!b)return;e.preventDefault();const i=b.parentNode.querySelector('input');i.type=i.type==='password'?'text':'password';b.classList.toggle('show',i.type==='text')});</script>
 
 <style>
-/* Crapo: sound icon-er pichone kono shadow nei */
+/* Crapo cards: no outline/ring anywhere (home shelf, lists) */
+html body .flk-c,html body .flk-c:focus,html body .flk-c:focus-visible,html body .flk-c:active,html body .flk-sh .flk-c,html body .flk-rail .flk-c,html body .flk-grid .flk-c,html body .flk-c .flk-t{outline:0!important;border:0!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+/* Crapo: sound icon */
 html body #clp .clp-act .clp-snd,html body #clp .clp-act .clp-snd:hover,html body #clp .clp-act .clp-snd:active,html body #clp .clp-act .clp-snd:focus{box-shadow:none!important;text-shadow:none!important;filter:none!important;background:transparent!important;border:0!important;outline:0!important;-webkit-tap-highlight-color:transparent}
-html body #clp .clp-act .clp-snd svg,html body #clp .clp-act .clp-snd svg *{filter:none!important;box-shadow:none!important;text-shadow:none!important}
+html body #clp .clp-act .clp-snd svg *{filter:none!important;box-shadow:none!important}
+html body #clp .clp-act .clp-snd svg{filter:drop-shadow(0 0 1px rgba(0,0,0,.95)) drop-shadow(0 0 1px rgba(0,0,0,.7)) drop-shadow(0 1px 2px rgba(0,0,0,.45))!important;box-shadow:none!important}
 html body #clp .clp-act .clp-snd::before,html body #clp .clp-act .clp-snd::after{box-shadow:none!important;background:none!important;filter:none!important}
 </style>
 </body>
