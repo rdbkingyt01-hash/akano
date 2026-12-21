@@ -8649,15 +8649,23 @@ html body .cpf-tabs{width:auto!important;padding:0!important}
 </style>
 <script>(()=>{const d=document.documentElement;let t;
 const skip='#splash,#bn,.vc,#clp,#vp,.st-up,#akth';
-const run=()=>{document.querySelectorAll('[data-akchip],[data-akflip]').forEach(e=>{e.removeAttribute('data-akchip');e.removeAttribute('data-akflip')});
+const run=()=>{document.querySelectorAll('[data-akchip],[data-akflip]').forEach(e=>{if(e.hasAttribute('data-akchip'))['background','color','-webkit-text-fill-color','border-radius'].forEach(k=>e.style.removeProperty(k));e.removeAttribute('data-akchip');e.removeAttribute('data-akflip')});
 /* profile tabs start on the same line as the avatar and view count */
-document.querySelectorAll('.cpf-tabs').forEach(x=>{const root=x.closest('#pfCrW')?x.closest('#pfCrW').parentElement:x.parentElement;const ref=(root&&root.querySelector('.cpv-av'))||document.querySelector('.cpv-av');x.style.removeProperty('margin-left');const b=x.querySelector('button');if(ref&&b&&b.offsetWidth&&ref.offsetWidth){const gap=b.getBoundingClientRect().left-ref.getBoundingClientRect().left;if(Math.abs(gap)>2)x.style.setProperty('margin-left',(parseFloat(getComputedStyle(x).marginLeft)-gap)+'px','important')}});
+document.querySelectorAll('.cpf-tabs').forEach(x=>{const root=x.closest('#pfCrW')?x.closest('#pfCrW').parentElement:x.parentElement;const ref=(root&&root.querySelector('.cpv-av'))||document.querySelector('.cpv-av');x.style.removeProperty('margin-left');const b=x.querySelector('button');if(ref&&b&&b.offsetWidth&&ref.offsetWidth){const gap=b.getBoundingClientRect().left-ref.getBoundingClientRect().left;if(Math.abs(gap)>2)x.style.setProperty('margin-left',(parseFloat(getComputedStyle(x).marginLeft)-gap)+'px','important');x.style.setProperty('margin-right','0','important');x.style.setProperty('width',(d.clientWidth-ref.getBoundingClientRect().left)+'px','important');x.style.setProperty('max-width','none','important')}});
 if(!d.classList.contains('akdk'))return;
 /* unselected tabs get their own chip */
-document.querySelectorAll('button.on').forEach(on=>{if(on.closest(skip))return;for(const b of on.parentElement.children)if(b.tagName==='BUTTON'&&!b.classList.contains('on'))b.setAttribute('data-akchip','')});
+document.querySelectorAll('button.on').forEach(on=>{if(on.closest(skip))return;for(const b of on.parentElement.children)if(b.tagName==='BUTTON'&&!b.classList.contains('on')){b.setAttribute('data-akchip','');[['background','#2e2e31'],['color','#f1f1f1'],['-webkit-text-fill-color','#f1f1f1'],['border-radius','14px']].forEach(([k,v])=>b.style.setProperty(k,v,'important'))}});
 /* black buttons (upload, submit) turn white */
 document.querySelectorAll('button,a,label,[role=button]').forEach(e=>{if(e.closest(skip))return;const c=getComputedStyle(e).backgroundColor;if(c==='rgb(0, 0, 0)'||c==='rgb(17, 17, 17)')e.setAttribute('data-akflip','')})};
 const later=()=>{clearTimeout(t);t=setTimeout(run,60)};
 new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(later).observe(d,{attributes:true,attributeFilter:['class']});
 document.addEventListener('click',later,true);later()})();</script>
+<style id="ak-v5">
+html.akdk body button[data-akchip]:not(#_a):not(#_b){background:#2e2e31!important;color:#f1f1f1!important;-webkit-text-fill-color:#f1f1f1!important;border-radius:14px!important}
+html.akdk body .cr .cr-go:not(#_a):not(#_b){background:#3a3a3d!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .cpf-tabs{border:0!important;background:none!important}
+</style>
+<style id="ak-v6">
+html.akdk body .cr :is(.cr-fi,.cr-up,.cr-dv,.cr-dl,.cr-dl button):not(#_a):not(#_b){background:#2c2c2f!important}
+</style>
