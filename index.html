@@ -8596,3 +8596,25 @@ u.insertAdjacentHTML('beforebegin','<button type="button" id="akth" role="switch
 if(dark&&document.styleSheets.length!==n){clearTimeout(t);t=setTimeout(build,300)}};
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#akth')))return;dark=!dark;try{localStorage.akDark=dark?'1':'0'}catch(x){}if(dark)build();paint()});
 new MutationObserver(row).observe(d,{childList:true,subtree:true});paint();row()})();</script>
+<style id="ak-v2">
+/* small frosted gradient title panel */
+html body .vc.vc::after{left:6px!important;right:6px!important;bottom:6px!important;height:52px!important;border-radius:14px!important;border:0!important;background:linear-gradient(105deg,rgba(0,0,0,.62),rgba(0,0,0,.34) 60%,rgba(255,255,255,.16))!important;-webkit-backdrop-filter:blur(14px) saturate(1.6)!important;backdrop-filter:blur(14px) saturate(1.6)!important}
+html body .vc.vc b{left:16px!important;right:16px!important;bottom:30px!important;font-size:14px!important}
+html body .vc.vc .mt2{left:16px!important;right:16px!important;bottom:12px!important;font-size:11.5px!important}
+/* category tabs stand out from the page */
+html body :is(.hft,.chp,.cpf-tabs,#src.seg) button:not(.on){background:#e8e9ee!important;color:#222!important}
+html.akdk body :is(.hft,.chp,.cpf-tabs,#src.seg) button:not(.on){background:#2e2e31!important;color:#f1f1f1!important}
+html.akdk body :is(.hft,.chp,.cpf-tabs,#src.seg) button.on{background:#f1f1f1!important;color:#0f0f0f!important;-webkit-text-fill-color:#0f0f0f}
+html.akdk body :is(.cpv-nm,.cpv-nm span){color:#fff!important;-webkit-text-fill-color:#fff!important}
+</style>
+<script>(()=>{/* dark mode: turn any leftover black text or icon white */
+const d=document.documentElement,done=new Set();let t;
+const rgb=v=>{const m=/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(v||'');return m&&{l:(+m[1]+ +m[2]+ +m[3])/3,s:Math.max(+m[1],+m[2],+m[3])-Math.min(+m[1],+m[2],+m[3]),a:m[4]===undefined?1:+m[4]}};
+const black=v=>{const c=rgb(v);return c&&c.a>.3&&c.s<40&&c.l<75};
+const onLight=e=>{for(;e&&e!==document.body;e=e.parentElement){const c=rgb(getComputedStyle(e).backgroundColor);if(c&&c.a>.5)return c.l>150}return false};
+const set=(e,p)=>{e.style.setProperty(p,'#f1f1f1','important');done.add([e,p])};
+const run=()=>{if(!d.classList.contains('akdk'))return;for(const e of document.body.querySelectorAll('*')){if(e.closest('.vc,#clp,#vp,.st-up,mask,defs,script,style'))continue;const c=getComputedStyle(e),svg=e instanceof SVGElement,f=svg&&black(c.fill),k=svg&&black(c.stroke),x=black(c.webkitTextFillColor||c.color);if(!(f||k||x)||onLight(e))continue;if(x){set(e,'color');set(e,'-webkit-text-fill-color')}if(f&&!e.closest('svg.ct'))set(e,'fill');if(k&&!e.closest('svg.ct'))set(e,'stroke')}};
+const later=()=>{clearTimeout(t);t=setTimeout(run,350)};
+new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(()=>{if(d.classList.contains('akdk'))later();else{done.forEach(([e,p])=>e.style.removeProperty(p));done.clear()}}).observe(d,{attributes:true,attributeFilter:['class']});
+later()})();</script>
