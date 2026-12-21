@@ -8618,11 +8618,11 @@ const rgb=v=>{const m=/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(v||'');r
 const black=v=>{const c=rgb(v);return c&&c.a>.3&&c.s<40&&c.l<100};
 const onLight=e=>{for(;e&&e!==document.body;e=e.parentElement){const c=rgb(getComputedStyle(e).backgroundColor);if(c&&c.a>.5)return c.l>150}return false};
 const set=(e,p)=>{e.style.setProperty(p,'#f1f1f1','important');done.add([e,p])};
-const run=()=>{done.forEach(([e,p])=>e.style.removeProperty(p));done.clear();if(!d.classList.contains('akdk'))return;const hue=n=>{const c=getComputedStyle(n);return [c.fill,c.stroke].some(v=>{if(/url/.test(v))return true;const q=rgb(v);return q&&q.a>.3&&q.s>=40})};
+const run=roots=>{if(!roots){done.forEach(([e,p])=>e.style.removeProperty(p));done.clear()}if(!d.classList.contains('akdk'))return;const hue=n=>{const c=getComputedStyle(n);return [c.fill,c.stroke].some(v=>{if(/url/.test(v))return true;const q=rgb(v);return q&&q.a>.3&&q.s>=40})};
 const inside=e=>{const v=e.ownerSVGElement||e,col=[...v.querySelectorAll('path,circle,rect,ellipse,polygon')].filter(n=>!n.closest('mask,defs')&&hue(n));if(!col.length)return false;if(!e.getBBox||/^(svg|g)$/.test(e.tagName))return true;const b=e.getBBox();return col.some(n=>{const o=n.getBBox();return b.x>=o.x-1&&b.y>=o.y-1&&b.x+b.width<=o.x+o.width+1&&b.y+b.height<=o.y+o.height+1})};
-for(const e of document.body.querySelectorAll('*')){if(e.closest('#splash,.vc,#clp,#vp,.st-up,mask,defs,script,style'))continue;const c=getComputedStyle(e),svg=e instanceof SVGElement,f=svg&&black(c.fill),k=svg&&black(c.stroke),x=black(c.webkitTextFillColor||c.color);if(!(f||k||x)||onLight(e))continue;if(x){set(e,'color');set(e,'-webkit-text-fill-color')}if(svg&&(f||k)&&!inside(e)){if(f)set(e,'fill');if(k)set(e,'stroke')}}};
-const later=()=>{clearTimeout(t);t=setTimeout(run,350)};
-new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+for(const e of (roots?roots.flatMap(r=>[r,...r.querySelectorAll('*')]):document.body.querySelectorAll('*'))){if(e.closest('.flk-bt'))continue;if(e.closest('#splash,.vc,#clp,#vp,.st-up,mask,defs,script,style'))continue;const c=getComputedStyle(e),svg=e instanceof SVGElement,f=svg&&black(c.fill),k=svg&&black(c.stroke),x=black(c.webkitTextFillColor||c.color);if(!(f||k||x)||onLight(e))continue;if(x){set(e,'color');set(e,'-webkit-text-fill-color')}if(svg&&(f||k)&&!inside(e)){if(f)set(e,'fill');if(k)set(e,'stroke')}}};
+const later=()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;run()})};
+new MutationObserver(m=>{const a=m.flatMap(x=>[...x.addedNodes]).filter(n=>n.nodeType===1&&n.isConnected);if(a.length)run(a)}).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(()=>{if(d.classList.contains('akdk'))later();else{done.forEach(([e,p])=>e.style.removeProperty(p));done.clear()}}).observe(d,{attributes:true,attributeFilter:['class']});
 document.addEventListener('click',later,true);later()})();</script>
 <style id="ak-v3">
@@ -8651,13 +8651,13 @@ html body .cpf-tabs{width:auto!important;padding:0!important}
 const skip='#splash,#bn,.vc,#clp,#vp,.st-up,#akth';
 const run=()=>{document.querySelectorAll('[data-akchip],[data-akflip]').forEach(e=>{if(e.hasAttribute('data-akchip'))['background','color','-webkit-text-fill-color','border-radius'].forEach(k=>e.style.removeProperty(k));e.removeAttribute('data-akchip');e.removeAttribute('data-akflip')});
 /* profile tabs start on the same line as the avatar and view count */
-document.querySelectorAll('.cpf-tabs').forEach(x=>{const root=x.closest('#pfCrW')?x.closest('#pfCrW').parentElement:x.parentElement;const ref=(root&&root.querySelector('.cpv-av'))||document.querySelector('.cpv-av');x.style.removeProperty('margin-left');const b=x.querySelector('button');if(ref&&b&&b.offsetWidth&&ref.offsetWidth){const gap=b.getBoundingClientRect().left-ref.getBoundingClientRect().left;if(Math.abs(gap)>2)x.style.setProperty('margin-left',(parseFloat(getComputedStyle(x).marginLeft)-gap)+'px','important');x.style.setProperty('margin-right','0','important');x.style.setProperty('width',(d.clientWidth-ref.getBoundingClientRect().left)+'px','important');x.style.setProperty('max-width','none','important')}});
+document.querySelectorAll('.cpf-tabs').forEach(x=>{const root=x.closest('#pfCrW')?x.closest('#pfCrW').parentElement:x.parentElement;const ref=[...document.querySelectorAll('.cpv-av')].filter(a=>a.offsetWidth).pop();x.style.removeProperty('margin-left');const b=x.querySelector('button');if(ref&&b&&b.offsetWidth&&ref.offsetWidth){const gap=b.getBoundingClientRect().left-ref.getBoundingClientRect().left;if(Math.abs(gap)>2)x.style.setProperty('margin-left',(parseFloat(getComputedStyle(x).marginLeft)-gap)+'px','important');x.style.setProperty('margin-right','0','important');x.style.setProperty('width',(d.clientWidth-ref.getBoundingClientRect().left)+'px','important');x.style.setProperty('max-width','none','important')}});
 if(!d.classList.contains('akdk'))return;
 /* unselected tabs get their own chip */
 document.querySelectorAll('button.on').forEach(on=>{if(on.closest(skip))return;for(const b of on.parentElement.children)if(b.tagName==='BUTTON'&&!b.classList.contains('on')){b.setAttribute('data-akchip','');[['background','#2e2e31'],['color','#f1f1f1'],['-webkit-text-fill-color','#f1f1f1'],['border-radius','14px']].forEach(([k,v])=>b.style.setProperty(k,v,'important'))}});
 /* black buttons (upload, submit) turn white */
 document.querySelectorAll('button,a,label,[role=button]').forEach(e=>{if(e.closest(skip))return;const c=getComputedStyle(e).backgroundColor;if(c==='rgb(0, 0, 0)'||c==='rgb(17, 17, 17)')e.setAttribute('data-akflip','')})};
-const later=()=>{clearTimeout(t);t=setTimeout(run,60)};
+const later=()=>{if(t)return;t=1;queueMicrotask(()=>{t=0;run()})};
 new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(later).observe(d,{attributes:true,attributeFilter:['class']});
 document.addEventListener('click',later,true);later()})();</script>
@@ -8669,3 +8669,21 @@ html body .cpf-tabs{border:0!important;background:none!important}
 <style id="ak-v6">
 html.akdk body .cr :is(.cr-fi,.cr-up,.cr-dv,.cr-dl,.cr-dl button):not(#_a):not(#_b){background:#2c2c2f!important}
 </style>
+<style id="ak-v7b">
+html body .flk-bt:not(#_a):not(#_b){background:#111!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.akdk body .flk-bt:not(#_a):not(#_b){background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important}
+html.akdk body :is(.flk-h,h2):has(.flk-bt){color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* smaller cat */
+html body .emp:not([hidden]):not(.e-ok):not(#_a):not(#_b)::before,html body #app .akks:empty:last-child::before,html body :is(.cpf-em,.pf3-em):not(#_a):not(#_b)::before{width:76px!important;height:76px!important}
+/* comics: one tab row plus one filter */
+.akf-hide{display:none!important}
+#akf{flex:none;width:auto;max-width:130px;height:43px;border:0;border-radius:14px;padding:0 10px;margin-right:8px;background:#f2f2f2;color:#111;font:600 14.5px inherit}
+html.akdk #akf{background:#2e2e31;color:#f1f1f1}
+</style>
+<script>(()=>{const make=()=>{const seg=document.querySelector('#app .seg'),chp=seg&&[...document.querySelectorAll('#app .chp')].find(c=>/সব ধরন|All types/.test(c.textContent));
+if(!chp||seg.contains(document.getElementById('akf')))return;
+const s=document.createElement('select');s.id='akf';s.setAttribute('aria-label','Filter');const b=[...chp.querySelectorAll('button')];
+b.forEach((x,i)=>s.add(new Option(x.textContent.trim(),i,false,x.classList.contains('on'))));
+s.onchange=()=>b[+s.value].click();chp.classList.add('akf-hide');chp.style.setProperty('display','none','important');seg.prepend(s)};
+new MutationObserver(make).observe(document.body,{childList:true,subtree:true});make()})();</script>
+<style>html body :is(#pfCrW,#pfCrW .cpf-in){overflow:visible!important}</style>
