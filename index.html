@@ -8598,7 +8598,7 @@ document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#
 new MutationObserver(row).observe(d,{childList:true,subtree:true});paint();row()})();</script>
 <style id="ak-v2">
 /* small frosted gradient title panel */
-html body .vc.vc::after{left:6px!important;right:6px!important;bottom:6px!important;height:52px!important;border-radius:14px!important;border:0!important;background:linear-gradient(105deg,rgba(0,0,0,.62),rgba(0,0,0,.34) 60%,rgba(255,255,255,.16))!important;-webkit-backdrop-filter:blur(14px) saturate(1.6)!important;backdrop-filter:blur(14px) saturate(1.6)!important}
+html body .vc.vc::after{left:6px!important;right:6px!important;bottom:6px!important;height:52px!important;border-radius:14px!important;border:0!important;background:linear-gradient(105deg,rgba(0,0,0,.48),rgba(0,0,0,.22) 60%,rgba(255,255,255,.12))!important;-webkit-backdrop-filter:blur(14px) saturate(1.6)!important;backdrop-filter:blur(14px) saturate(1.6)!important}
 html body .vc.vc b{left:16px!important;right:16px!important;bottom:30px!important;font-size:14px!important}
 html body .vc.vc .mt2{left:16px!important;right:16px!important;bottom:12px!important;font-size:11.5px!important}
 /* category tabs stand out from the page */
@@ -8606,8 +8606,13 @@ html body :is(.hft,.chp,.cpf-tabs,#src.seg) button:not(.on){background:#e8e9ee!i
 html.akdk body :is(.hft,.chp,.cpf-tabs,#src.seg) button:not(.on){background:#2e2e31!important;color:#f1f1f1!important}
 html.akdk body :is(.hft,.chp,.cpf-tabs,#src.seg) button.on{background:#f1f1f1!important;color:#0f0f0f!important;-webkit-text-fill-color:#0f0f0f}
 html.akdk body :is(.cpv-nm,.cpv-nm span){color:#fff!important;-webkit-text-fill-color:#fff!important}
-html.akdk body :is(.cpv-ed,.cpv-sv,.cpv-bt button,.cpv-bg){background:#2e2e31!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.akdk body :is(.cpv-ed,.cpv-bt button,.cpv-bt .cpv-bg){background:#2e2e31!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html.akdk body .emp::before{filter:invert(.94)!important}
+/* profile tabs look exactly like the home tabs */
+html body :is(.hft,.cpf-tabs) button{height:43px!important;min-height:0!important;padding:0 18px!important;border:0!important;border-radius:14px!important;font-size:14.5px!important;font-weight:600!important;box-shadow:none!important}
+html body :is(.hft,.cpf-tabs) button.on{background:#111!important;color:#fff!important;-webkit-text-fill-color:#fff}
+html.akdk body :is(.hft,.cpf-tabs) button.on{background:#f1f1f1!important;color:#0f0f0f!important;-webkit-text-fill-color:#0f0f0f}
+html.akdk body .emp:not(#_a):not(#_b):not(#_c)::before,html.akdk body #app .akks:empty:last-child::before{filter:invert(.92)!important}
 </style>
 <script>(()=>{/* dark mode: turn any leftover black text or icon white */
 const d=document.documentElement,done=new Set();let t;
@@ -8615,7 +8620,9 @@ const rgb=v=>{const m=/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(v||'');r
 const black=v=>{const c=rgb(v);return c&&c.a>.3&&c.s<40&&c.l<75};
 const onLight=e=>{for(;e&&e!==document.body;e=e.parentElement){const c=rgb(getComputedStyle(e).backgroundColor);if(c&&c.a>.5)return c.l>150}return false};
 const set=(e,p)=>{e.style.setProperty(p,'#f1f1f1','important');done.add([e,p])};
-const run=()=>{done.forEach(([e,p])=>e.style.removeProperty(p));done.clear();if(!d.classList.contains('akdk'))return;const mostly=new Map(),dk=v=>{if(!mostly.has(v)){const a=[...v.querySelectorAll('path,circle,rect,ellipse')].filter(n=>!n.closest('mask,defs'));mostly.set(v,a.filter(n=>{const c=getComputedStyle(n);return black(c.fill)||black(c.stroke)}).length*2>=a.length)}return mostly.get(v)};for(const e of document.body.querySelectorAll('*')){if(e.closest('.vc,#clp,#vp,.st-up,mask,defs,script,style'))continue;const c=getComputedStyle(e),svg=e instanceof SVGElement,f=svg&&black(c.fill),k=svg&&black(c.stroke),x=black(c.webkitTextFillColor||c.color);if(!(f||k||x)||onLight(e))continue;if(x){set(e,'color');set(e,'-webkit-text-fill-color')}if(f&&(!e.closest('svg.ct')||dk(e.closest('svg.ct'))))set(e,'fill');if(k&&(!e.closest('svg.ct')||dk(e.closest('svg.ct'))))set(e,'stroke')}};
+const run=()=>{done.forEach(([e,p])=>e.style.removeProperty(p));done.clear();if(!d.classList.contains('akdk'))return;const hue=n=>{const c=getComputedStyle(n);return [c.fill,c.stroke].some(v=>{if(/url/.test(v))return true;const q=rgb(v);return q&&q.a>.3&&q.s>=40})};
+const inside=e=>{const v=e.ownerSVGElement||e,col=[...v.querySelectorAll('path,circle,rect,ellipse,polygon')].filter(n=>!n.closest('mask,defs')&&hue(n));if(!col.length)return false;if(!e.getBBox||/^(svg|g)$/.test(e.tagName))return true;const b=e.getBBox();return col.some(n=>{const o=n.getBBox();return b.x>=o.x-1&&b.y>=o.y-1&&b.x+b.width<=o.x+o.width+1&&b.y+b.height<=o.y+o.height+1})};
+for(const e of document.body.querySelectorAll('*')){if(e.closest('.vc,#clp,#vp,.st-up,mask,defs,script,style'))continue;const c=getComputedStyle(e),svg=e instanceof SVGElement,f=svg&&black(c.fill),k=svg&&black(c.stroke),x=black(c.webkitTextFillColor||c.color);if(!(f||k||x)||onLight(e))continue;if(x){set(e,'color');set(e,'-webkit-text-fill-color')}if(svg&&(f||k)&&!inside(e)){if(f)set(e,'fill');if(k)set(e,'stroke')}}};
 const later=()=>{clearTimeout(t);t=setTimeout(run,350)};
 new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(()=>{if(d.classList.contains('akdk'))later();else{done.forEach(([e,p])=>e.style.removeProperty(p));done.clear()}}).observe(d,{attributes:true,attributeFilter:['class']});
