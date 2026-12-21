@@ -8620,11 +8620,11 @@ const onLight=e=>{for(;e&&e!==document.body;e=e.parentElement){const c=rgb(getCo
 const set=(e,p)=>{e.style.setProperty(p,'#f1f1f1','important');done.add([e,p])};
 const run=roots=>{if(!roots){done.forEach(([e,p])=>e.style.removeProperty(p));done.clear()}if(!d.classList.contains('akdk'))return;const hue=n=>{const c=getComputedStyle(n);return [c.fill,c.stroke].some(v=>{if(/url/.test(v))return true;const q=rgb(v);return q&&q.a>.3&&q.s>=40})};
 const inside=e=>{const v=e.ownerSVGElement||e,col=[...v.querySelectorAll('path,circle,rect,ellipse,polygon')].filter(n=>!n.closest('mask,defs')&&hue(n));if(!col.length)return false;if(!e.getBBox||/^(svg|g)$/.test(e.tagName))return true;const b=e.getBBox();return col.some(n=>{const o=n.getBBox();return b.x>=o.x-1&&b.y>=o.y-1&&b.x+b.width<=o.x+o.width+1&&b.y+b.height<=o.y+o.height+1})};
-for(const e of (roots?roots.flatMap(r=>[r,...r.querySelectorAll('*')]):document.body.querySelectorAll('*'))){if(e.closest('.flk-bt'))continue;if(e.closest('#splash,.vc,#clp,#vp,.st-up,mask,defs,script,style'))continue;const c=getComputedStyle(e),svg=e instanceof SVGElement,f=svg&&black(c.fill),k=svg&&black(c.stroke),x=black(c.webkitTextFillColor||c.color);if(!(f||k||x)||onLight(e))continue;if(x){set(e,'color');set(e,'-webkit-text-fill-color')}if(svg&&(f||k)&&!inside(e)){if(f)set(e,'fill');if(k)set(e,'stroke')}}};
+for(const e of (roots?roots.flatMap(r=>[r,...r.querySelectorAll('*')]):document.body.querySelectorAll('*'))){if(e.closest('.flk-bt,.hft,.chp,.cpf-tabs,.seg,#akf'))continue;if(e.closest('#splash,.vc,#clp,#vp,.st-up,mask,defs,script,style'))continue;const c=getComputedStyle(e),svg=e instanceof SVGElement,f=svg&&black(c.fill),k=svg&&black(c.stroke),x=black(c.webkitTextFillColor||c.color);if(!(f||k||x)||onLight(e))continue;if(x){set(e,'color');set(e,'-webkit-text-fill-color')}if(svg&&(f||k)&&!inside(e)){if(f)set(e,'fill');if(k)set(e,'stroke')}}};
 const later=()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;run()})};
 new MutationObserver(m=>{const a=m.flatMap(x=>[...x.addedNodes]).filter(n=>n.nodeType===1&&n.isConnected);if(a.length)run(a)}).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(()=>{if(d.classList.contains('akdk'))later();else{done.forEach(([e,p])=>e.style.removeProperty(p));done.clear()}}).observe(d,{attributes:true,attributeFilter:['class']});
-document.addEventListener('click',later,true);later()})();</script>
+later()})();</script>
 <style id="ak-v3">
 /* one tab style everywhere, instant colour change */
 html body :is(.hft,.cpf-tabs){display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:12px 0!important;padding:0 16px!important;overflow-x:auto!important;scrollbar-width:none;background:none!important}
@@ -8653,14 +8653,12 @@ const run=()=>{document.querySelectorAll('[data-akchip],[data-akflip]').forEach(
 /* profile tabs start on the same line as the avatar and view count */
 document.querySelectorAll('.cpf-tabs').forEach(x=>{const root=x.closest('#pfCrW')?x.closest('#pfCrW').parentElement:x.parentElement;const ref=[...document.querySelectorAll('.cpv-av')].filter(a=>a.offsetWidth).pop();x.style.removeProperty('margin-left');const b=x.querySelector('button');if(ref&&b&&b.offsetWidth&&ref.offsetWidth){const gap=b.getBoundingClientRect().left-ref.getBoundingClientRect().left;if(Math.abs(gap)>2)x.style.setProperty('margin-left',(parseFloat(getComputedStyle(x).marginLeft)-gap)+'px','important');x.style.setProperty('margin-right','0','important');x.style.setProperty('width',(d.clientWidth-ref.getBoundingClientRect().left)+'px','important');x.style.setProperty('max-width','none','important')}});
 if(!d.classList.contains('akdk'))return;
-/* unselected tabs get their own chip */
-document.querySelectorAll('button.on').forEach(on=>{if(on.closest(skip))return;for(const b of on.parentElement.children)if(b.tagName==='BUTTON'&&!b.classList.contains('on')){b.setAttribute('data-akchip','');[['background','#2e2e31'],['color','#f1f1f1'],['-webkit-text-fill-color','#f1f1f1'],['border-radius','14px']].forEach(([k,v])=>b.style.setProperty(k,v,'important'))}});
 /* black buttons (upload, submit) turn white */
 document.querySelectorAll('button,a,label,[role=button]').forEach(e=>{if(e.closest(skip))return;const c=getComputedStyle(e).backgroundColor;if(c==='rgb(0, 0, 0)'||c==='rgb(17, 17, 17)')e.setAttribute('data-akflip','')})};
-const later=()=>{if(t)return;t=1;queueMicrotask(()=>{t=0;run()})};
+const later=()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;run()})};
 new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(later).observe(d,{attributes:true,attributeFilter:['class']});
-document.addEventListener('click',later,true);later()})();</script>
+later()})();</script>
 <style id="ak-v5">
 html.akdk body button[data-akchip]:not(#_a):not(#_b){background:#2e2e31!important;color:#f1f1f1!important;-webkit-text-fill-color:#f1f1f1!important;border-radius:14px!important}
 html.akdk body .cr .cr-go:not(#_a):not(#_b){background:#3a3a3d!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
@@ -8677,13 +8675,24 @@ html.akdk body :is(.flk-h,h2):has(.flk-bt){color:#fff!important;-webkit-text-fil
 html body .emp:not([hidden]):not(.e-ok):not(#_a):not(#_b)::before,html body #app .akks:empty:last-child::before,html body :is(.cpf-em,.pf3-em):not(#_a):not(#_b)::before{width:76px!important;height:76px!important}
 /* comics: one tab row plus one filter */
 .akf-hide{display:none!important}
-#akf{flex:none;width:auto;max-width:130px;height:43px;border:0;border-radius:14px;padding:0 10px;margin-right:8px;background:#f2f2f2;color:#111;font:600 14.5px inherit}
-html.akdk #akf{background:#2e2e31;color:#f1f1f1}
 </style>
 <script>(()=>{const make=()=>{const seg=document.querySelector('#app .seg'),chp=seg&&[...document.querySelectorAll('#app .chp')].find(c=>/সব ধরন|All types/.test(c.textContent));
 if(!chp||seg.contains(document.getElementById('akf')))return;
-const s=document.createElement('select');s.id='akf';s.setAttribute('aria-label','Filter');const b=[...chp.querySelectorAll('button')];
-b.forEach((x,i)=>s.add(new Option(x.textContent.trim(),i,false,x.classList.contains('on'))));
-s.onchange=()=>b[+s.value].click();chp.classList.add('akf-hide');chp.style.setProperty('display','none','important');seg.prepend(s)};
+const s=document.createElement('div');s.id='akf';const b=[...chp.querySelectorAll('button')],cur=b.find(x=>x.classList.contains('on'))||b[0];
+s.innerHTML='<button type="button" id="akfb"><span>'+cur.textContent.trim()+'</span> &#9662;</button><div id="akfm" hidden></div>';const m=s.lastChild,h=s.firstChild;
+b.forEach(x=>{const o=document.createElement('button');o.type='button';o.textContent=x.textContent.trim();if(x===cur)o.className='sel';o.onclick=e=>{e.stopPropagation();m.hidden=true;h.innerHTML='<span>'+o.textContent+'</span> &#9662;';[...m.children].forEach(c=>c.className=c===o?'sel':'');x.click()};m.appendChild(o)});
+h.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;const r=h.getBoundingClientRect();m.style.left=r.left+'px';m.style.top=(r.bottom+6)+'px'};
+chp.classList.add('akf-hide');chp.style.setProperty('display','none','important');seg.prepend(s)};
+document.addEventListener('click',()=>{const m=document.getElementById('akfm');if(m)m.hidden=true});
 new MutationObserver(make).observe(document.body,{childList:true,subtree:true});make()})();</script>
 <style>html body :is(#pfCrW,#pfCrW .cpf-in){overflow:visible!important}</style>
+<style id="ak-v8">
+html body :is(.hft,.chp,.cpf-tabs,.seg,#akf) button:not(#_a):not(#_b):not(#_c){height:36px!important;min-height:0!important;padding:0 14px!important;border:0!important;border-radius:12px!important;font-size:13.5px!important;font-weight:600!important;background:#f2f2f2!important;color:#333!important;-webkit-text-fill-color:#333!important;transition:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:none!important}
+html body :is(.hft,.chp,.cpf-tabs,.seg,#akf) button:is(.on,.sel):not(#_a):not(#_b):not(#_c){background:#111!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.akdk body :is(.hft,.chp,.cpf-tabs,.seg,#akf) button:not(#_a):not(#_b):not(#_c){background:#2e2e31!important;color:#f1f1f1!important;-webkit-text-fill-color:#f1f1f1!important}
+html.akdk body :is(.hft,.chp,.cpf-tabs,.seg,#akf) button:is(.on,.sel):not(#_a):not(#_b):not(#_c){background:#f1f1f1!important;color:#0f0f0f!important;-webkit-text-fill-color:#0f0f0f!important}
+#akf{flex:none;margin-right:8px}
+#akfm{position:fixed;z-index:99999;min-width:150px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:4px}
+#akfm[hidden]{display:none}
+html.akdk #akfm{background:#1f1f22}
+</style>
