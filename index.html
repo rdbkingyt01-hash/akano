@@ -8151,31 +8151,6 @@ html body #clp .clp-act .clp-snd svg *{filter:none!important;box-shadow:none!imp
 html body #clp .clp-act .clp-snd svg{filter:drop-shadow(0 0 1px rgba(0,0,0,.95)) drop-shadow(0 0 1px rgba(0,0,0,.7)) drop-shadow(0 1px 2px rgba(0,0,0,.45))!important;box-shadow:none!important}
 html body #clp .clp-act .clp-snd::before,html body #clp .clp-act .clp-snd::after{box-shadow:none!important;background:none!important;filter:none!important}
 </style>
-<style id="ak-fix">
-/* thumbnail title background: more solid */
-html body .vc::after{background:rgba(12,12,14,.84)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
-/* header: no stray line */
-html body header{border:0!important;box-shadow:none!important}
-html body header::before,html body header::after{display:none!important}
-/* same video card size on Home and Watch */
-html body .sec .vg,html body .hf .vg,html body .hf .hfl{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))!important;gap:22px 18px!important;max-width:none!important;width:100%!important}
-html body .sec .vg>.vc,html body .hf .vg>.vc,html body .hf .hfl>.vc{width:100%!important;max-width:none!important}
-html body .vg>.vc[hidden]{display:none!important}
-/* desktop mode: side bar instead of phone bottom bar */
-@media (min-width:900px){
- html body{padding-left:92px!important}
- html body #bn{left:14px!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:66px!important;height:auto!important;display:flex!important;flex-direction:column!important;gap:6px;padding:6px!important}
- html body #bn button{width:54px!important;flex:none!important}
- html body .sec,html body .hf{max-width:1400px!important;padding-left:28px!important;padding-right:28px!important}
- html:has(#vp.on) body{padding-left:0!important}
-}
-/* Crapo player */
-#clp .clp-top button,#clp .clp-nv button,#clp .clp-act button{background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.22);border-radius:50%;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .15s}
-#clp .clp-act button{width:48px;height:48px;display:grid;place-items:center;margin-bottom:12px!important}
-#clp button:active{transform:scale(.9)}
-#clp .clp-ttl{font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-@media (min-width:900px){#clp .clp-feed{width:min(460px,100%);margin:0 auto}}
-</style>
 </body>
 </html>
 
@@ -8562,3 +8537,21 @@ document.addEventListener('input',function(e){var t=e.target;if(!t||t.tagName!==
 function sch(){if(!t)t=setTimeout(mark,250)}
 try{new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}mark()})();
 </script><script>document.addEventListener('click',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('akpg')&&innerWidth>=700)t.remove()},true);</script>
+<style id="ak-fix">
+/* thumbnail title background: more solid */
+html body .vc::after{background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.34))!important;-webkit-backdrop-filter:blur(2px)!important;backdrop-filter:blur(2px)!important}
+html body .vc b,html body .vc .mt2{text-shadow:0 1px 3px rgba(0,0,0,.85)!important}
+/* header: no stray line */
+html body header{border:0!important;box-shadow:none!important}
+html body header::before,html body header::after{display:none!important}
+/* same video card size on Home and Watch */
+html body .sec .vg,html body .hf .vg,html body .hf .hfl{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))!important;gap:22px 18px!important;max-width:none!important;width:100%!important}
+html body .sec .vg>.vc,html body .hf .vg>.vc,html body .hf .hfl>.vc{width:100%!important;max-width:none!important}
+html body .vg>.vc[hidden]{display:none!important}
+/* Crapo player */
+#clp .clp-top button,#clp .clp-nv button,#clp .clp-act button{background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.22);border-radius:50%;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .15s}
+#clp .clp-act button{width:48px;height:48px;display:grid;place-items:center;margin-bottom:12px!important}
+#clp button:active{transform:scale(.9)}
+#clp .clp-ttl{font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+@media (min-width:900px){#clp .clp-feed{width:min(460px,100%);margin:0 auto}}
+</style>
