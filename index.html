@@ -4119,11 +4119,7 @@ async function settings(){
    ${row('ct:heart',T('আমাদের সাপোর্ট করুন','Support us'),'support')}
    ${row('creator',T('আপলোড','Upload'),'submit')}
   </div>
-  <h3 class=st-h>${T('যোগাযোগ','Contact')}</h3><div class=st-g>
-   ${lnk(FBX,T('ফেসবুক পেজ','Facebook Page'),'https://www.facebook.com/share/1Dakj9PjWA/')}
-   ${lnk(FBX,T('ফেসবুক গ্রুপ','Facebook Group'),FBG)}
-   ${lnk(ctile('mail'),T('ইমেইল','Email'),'mailto:help.akano@gmail.com')}
-  </div>
+  
   <h3 class=st-h>${T('অ্যাপ','App')}</h3><div class=st-g>
    ${pwaBtn()?(pwaInst()?`<button class=st-row id=pwaO type=button>${ic('arrow')}<span>Visit</span>${ic('chev')}</button>`:`<button class=st-row id=pwaI type=button>${ic('dl')}<span>Install</span>${ic('chev')}</button>`):''}
   </div>
@@ -4507,7 +4503,7 @@ async function saved(tab){
  if(savedTab==='list'){const fl=FSV.get();if(fl.length){root.insertAdjacentHTML('beforeend',`<div class=sx><div><h2>${FCUP}${esc(CLP.ttl||'Crapo')}<span class="flk-bt">Beta</span></h2></div></div><div class="flk-rail" id=fsvr>${fl.map(c=>flkCard(c,`data-fsx="${esc(c.id)}"`)).join('')}</div>`);const em=root.querySelector('.e-fav');if(em)em.remove();
   $('#fsvr').addEventListener('click',e=>{const x=e.target.closest('[data-fsx]');if(!x)return;e.stopPropagation();e.preventDefault();LS.set('akFlkSv',FSV.get().filter(o=>o.id!==x.dataset.fsx));saved('list')})}}
 }
-const V={premium:viewPremium,support:viewSupport,submit:viewSubmit,saved:()=>saved(),history:()=>saved('hist'),settings,home,comics:()=>shop(),free:()=>shop(),news,lib:()=>saved('lib'),favs:()=>saved('list'),faq,videos,badges,profile,about};
+const V={premium:viewPremium,support:viewSupport,submit:viewSubmit,saved:()=>saved(),history:()=>saved('hist'),settings,home,comics:()=>shop(),free:()=>shop(),news,lib:()=>saved('lib'),favs:()=>saved('list'),faq,videos,badges,profile,about,trending};
 const SK='<div class=sg>'+'<div class=sk></div>'.repeat(6)+'</div>';
 const skCard=()=>'<div class=skc><div class="sk skc-i"></div><div class="sk skc-t"></div><div class="sk skc-t s"></div></div>',skVid=()=>'<div class=skv><div class="sk skv-i"></div><div class="sk skc-t"></div><div class="sk skc-t s"></div></div>',skHead=w=>`<div class="sk skh" style="width:${w}%"></div>`,skBar='<div class="sk skb"></div>';
 const SKS={
@@ -4635,7 +4631,7 @@ async function home(){
    let ai=0;const arr=perso((hl[ht]||[]).slice().sort(ordCmp),'v');let out='',pi=0;
    arr.forEach((x,i)=>{out+=vCard(x);if((i===1||(i>1&&(i-1)%3===0))&&pi<posts.length){out+=pCard(posts[pi],pi);pi++}if(adps.length&&(i===2||(i>2&&(i-2)%5===0))){out+=aCard(adps[ai%adps.length]);ai++}});if(adps.length&&!ai&&arr.length){out+=aCard(adps[0]);ai=1}
    for(let k=0;k<2&&pi<posts.length;k++){out+=pCard(posts[pi],pi);pi++}
-   sv.innerHTML=`<div class=hft><button type=button data-ht=f class="${ht==='f'?'on':''}">ফিচারড</button><button type=button data-ht=r class="${ht==='r'?'on':''}">প্রস্তাবিত</button>${hsOn?`<button type=button data-ht=s class="${ht==='s'?'on':''}">${T('সিরিজ','Series')}</button>`:''}</div>${(hmC[ht]&&hmC[ht].length)?`<div class="flk-h akh-c"><svg class="flk-cup" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2.4 20.8a9.6 9.6 0 0 1 19.2 0 1.8 1.8 0 0 1-1.8 1.8H4.2a1.8 1.8 0 0 1-1.8-1.8z" fill="#FFC21A"/><rect x="3.6" y="7.2" width="16.8" height="3.4" rx="1.7" fill="#14141A"/><circle cx="7" cy="7.6" r="3.2" fill="#14141A"/><circle cx="12" cy="6" r="3.6" fill="#14141A"/><circle cx="17" cy="7.6" r="3.2" fill="#14141A"/><path d="M8.2 16.6h.01M12.4 15.2h.01M15.8 17.4h.01" stroke="#14141A" stroke-width="2" stroke-linecap="round"/></svg><b>${T('কমিকস','Comics')}</b><button type=button class=flk-all data-go=comics>${T('সব দেখুন','View all')}</button></div><div class="grid comic-list">${collapse(perso(hmC[ht],'c')).map(cardOf).join('')}</div>`:''}<div class=hfl>${out||((hmC[ht]&&hmC[ht].length)?'':'<p class="soon emp e-soon">শীঘ্রই আসছে</p>')}</div>${ht==='f'?flkShelf('h'):''}`;flkFill();
+   sv.innerHTML=`<div class=hft><button type=button data-ht=f class="${ht==='f'?'on':''}">ফিচারড</button><button type=button data-ht=r class="${ht==='r'?'on':''}">প্রস্তাবিত</button>${hsOn?`<button type=button data-ht=s class="${ht==='s'?'on':''}">${T('সিরিজ','Series')}</button>`:''}<button type=button data-go=trending>${T('ট্রেন্ডিং','Trending')}</button></div>${(hmC[ht]&&hmC[ht].length)?`<div class="flk-h akh-c"><svg class="flk-cup" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2.4 20.8a9.6 9.6 0 0 1 19.2 0 1.8 1.8 0 0 1-1.8 1.8H4.2a1.8 1.8 0 0 1-1.8-1.8z" fill="#FFC21A"/><rect x="3.6" y="7.2" width="16.8" height="3.4" rx="1.7" fill="#14141A"/><circle cx="7" cy="7.6" r="3.2" fill="#14141A"/><circle cx="12" cy="6" r="3.6" fill="#14141A"/><circle cx="17" cy="7.6" r="3.2" fill="#14141A"/><path d="M8.2 16.6h.01M12.4 15.2h.01M15.8 17.4h.01" stroke="#14141A" stroke-width="2" stroke-linecap="round"/></svg><b>${T('কমিকস','Comics')}</b><button type=button class=flk-all data-go=comics>${T('সব দেখুন','View all')}</button></div><div class="grid comic-list">${collapse(perso(hmC[ht],'c')).map(cardOf).join('')}</div>`:''}<div class=hfl>${out||((hmC[ht]&&hmC[ht].length)?'':'<p class="soon emp e-soon">শীঘ্রই আসছে</p>')}</div>${ht==='f'?flkShelf('h'):''}`;flkFill();
    sv.querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{const pv=ht;ht=b.dataset.ht;try{drawFeed()}catch(e){console.error('feed tab',e);ht=pv;try{drawFeed()}catch{}}try{if(hmC[ht]&&hmC[ht].length)reveal()}catch{}})};
   cache('adposts',async()=>(await dat('site','adposts'))||{list:[]}).then(d=>{adps=((d&&d.list)||[]).filter(x=>x&&x.on!==false&&(x.cap||x.img));if(adps.length&&$('#sv'))drawFeed()}).catch(()=>{});
   await Promise.race([loadHm(),new Promise(r=>setTimeout(r,1500))]);if(thisRoute!==routeVersion)return;drawFeed();reveal()}
@@ -4847,6 +4843,12 @@ function faq(){
  const sheet=()=>modal(`<h2 class=ai-sh>${T('প্রশ্নোত্তর','FAQ')}</h2><div class=ai-fl>${Q.map(([c,q],i)=>`<button type=button class=ai-q data-fi=${i}><span>${esc(q)}</span>${ic('chev')}</button>`).join('')}</div>`);
  $('#aiMenu').onclick=sheet}
 let vds=[],vv={};
+async function trending(){const r=routeVersion;const app=$('#app');
+ if(!vds.length)try{vds=[...((await dat('site','videos')).list||[])]}catch{}
+ try{await vviews(vds.map(x=>x.id))}catch{}
+ if(r!==routeVersion)return;
+ const v=[...vds].sort((a,b)=>(vv[b.id]||0)-(vv[a.id]||0)).slice(0,30),c=Object.values(comics||{}).sort((a,b)=>(+b.views||0)-(+a.views||0)).slice(0,30);
+ app.innerHTML=`<div class=sec><div class=sv-top><button class=st-c data-go=home aria-label=Back>${ic('arrow')}</button><h1>${T('ট্রেন্ডিং','Trending')}</h1></div>${v.length?`<h2>${T('ভিডিও','Videos')}</h2><div class=vg>${v.map(vCard).join('')}</div>`:''}${c.length?`<h2>${T('কমিকস','Comics')}</h2><div class=aktg>${c.map(x=>cardH(x)).join('')}</div>`:''}${v.length||c.length?'':`<p class="ld emp e-soon">${T('এখনো কিছু নেই','Nothing here yet')}</p>`}</div>`}
 async function vviews(ids){
  const keys=Array.isArray(ids)?[...new Set(ids.filter(Boolean))]:[...new Set(vds.map(x=>x.id).filter(Boolean))],out={},need=[],stale={};
  keys.forEach(id=>{let c;try{c=JSON.parse(localStorage.getItem('ak_vvc_'+id))}catch{}
@@ -5745,7 +5747,7 @@ async function openFlicks(start){
  let cur=-1,muted=pwaIOS(),tm=0,popped=false,c;
  const slide=x=>{
   if(x.ad){const a=x.ad,lk=adLink(a.link);return '<section class="clp-s"><div class="clp-w clp-ad">'+(a.img?'<img src="'+esc(a.img)+'" alt="">':'<div class="clp-pl"></div>')+'<span class="clp-tag">'+T('বিজ্ঞাপন','Sponsored')+'</span>'+(a.name?'<div class="clp-cap">'+esc(a.name)+'</div>':'')+(lk?'<a class="clp-vis" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer sponsored">Visit</a>':'')+'</div></section>'}
-  return '<section class="clp-s"><div class="clp-w"'+(x.thumb?' style="background-image:url(\''+esc(x.thumb)+'\')"':'')+'><div class="clp-pl"></div><div class="clp-hit"></div><div class="clp-pi">'+CS.pl+'</div><div class="clp-cap"><b class="clp-own"'+(x.owner&&!x.owner2?' data-cpo="'+esc(String(x.owner).replace(/^@+/,'').toLowerCase())+'"':'')+'>'+(()=>{try{return ownT(x)}catch{return '<span class="own">@'+esc(String(x.owner||'akano').replace(/^@+/,''))+'</span>'}})()+(()=>{try{return x.owner&&!x.owner2?window.akKPB(x.owner):''}catch{return ''}})()+'</b>'+(x.title?'<span class="clp-ti">'+esc(x.title)+'</span>':'')+(x.desc?'<span class="clp-ds">'+esc(x.desc)+'</span>':'')+(x.lk&&x.lid?'<button type="button" class="clp-lk2" data-lk="'+esc(x.lk)+'" data-lid="'+esc(x.lid)+'">'+esc(x.lb||(x.lk==='c'?'Start reading':'Watch full episodes'))+CS.ch+'</button>':'')+'</div><div class="clp-act"><button type="button" class="clp-snd" aria-label="Sound">'+(muted?CS.off:CS.on)+'</button><button type="button" class="clp-cmb" data-fcm="'+esc(x.id)+'" aria-label="Comments">'+icf('msg')+'<span class="clp-cn" data-cmk="'+cmKey('f',x.id)+'"></span></button><button type="button" class="clp-mob" data-fmo="'+esc(x.id)+'" aria-label="More">'+FDOT+'</button></div></div></section>'};
+  return '<section class="clp-s"><div class="clp-w"'+(x.thumb?' style="background-image:url(\''+esc(x.thumb)+'\')"':'')+'><div class="clp-pl"></div><div class="clp-hit"></div><div class="clp-pi">'+CS.pl+'</div><div class="clp-cap"><b class="clp-own"'+(x.owner&&!x.owner2?' data-cpo="'+esc(String(x.owner).replace(/^@+/,'').toLowerCase())+'"':'')+'>'+(()=>{try{return ownT(x)}catch{return '<span class="own">@'+esc(String(x.owner||'akano').replace(/^@+/,''))+'</span>'}})()+(()=>{try{return x.owner&&!x.owner2?window.akKPB(x.owner):''}catch{return ''}})()+'</b>'+(x.title?'<span class="clp-ti">'+esc(x.title)+'</span>':'')+(x.desc?'<span class="clp-ds">'+esc(x.desc)+'</span>':'')+(x.lk&&x.lid?'<button type="button" class="clp-lk2" data-lk="'+esc(x.lk)+'" data-lid="'+esc(x.lid)+'">'+esc(x.lb||(x.lk==='c'?'Start reading':'Watch full episodes'))+CS.ch+'</button>':'')+'</div><div class="clp-act"><button type="button" class="clp-snd" aria-label="Sound">'+(muted?CS.off:CS.on)+'</button><button type="button" class="clp-dsc" data-akds="'+esc(x.desc||'')+'" aria-label="Description"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="4" y="3" width="16" height="18" rx="4" fill="#FFC21F"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="clp-cmb" data-fcm="'+esc(x.id)+'" aria-label="Comments">'+icf('msg')+'<span class="clp-cn" data-cmk="'+cmKey('f',x.id)+'"></span></button><button type="button" class="clp-mob" data-fmo="'+esc(x.id)+'" aria-label="More">'+FDOT+'</button></div></div></section>'};
  L=L.filter(x=>{try{slide(x);return true}catch(er){console.error('flick skip',er);return false}});
  ov.innerHTML='<div class="clp-top"><button type="button" id="clpX" aria-label="Close">'+CS.x+'</button><span class="clp-ttl">'+FCUP+'<b>Crapo</b></span><button type="button" class="clp-snd" aria-label="Sound">'+(muted?CS.off:CS.on)+'</button></div>'
   +'<div class="clp-feed" id="clpF">'+(L.length?L.map(slide).join(''):'<div class="clp-em">'+T('এখনো কোনো ক্র্যাপো নেই','No Crapo yet')+'</div>')+'</div>'
@@ -8707,3 +8709,22 @@ html.akdk body .flk-bt:not(#_a):not(#_b):not(#_c):not(#_d){color:#000!important;
 html:not(.akdk) body :is(.hft,.chp,.cpf-tabs,.seg,#akf) button:not(.on):not(.sel):not(#_a):not(#_b):not(#_c):not(#_d){background:#e1e3e8!important}
 html:not(.akdk) body :is(.seg,.hft,.chp,.cpf-tabs){background:transparent!important}
 </style>
+<style id="ak-v11">
+html:not(.akdk) body :is(.hft,.chp,.cpf-tabs,.seg,#akf) button:not(.on):not(.sel):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){background:#eceef2!important}
+html body .vc.vc::after{background:linear-gradient(105deg,rgba(0,0,0,.38),rgba(0,0,0,.14) 60%,rgba(255,255,255,.08))!important}
+html.akdk body :is([data-fni],[data-a=ni]) svg,html.akdk body :is([data-fni],[data-a=ni]) svg *:not([fill=none]){fill:#fff!important}
+html.akdk body :is([data-fni],[data-a=ni]) svg [stroke]:not([stroke=none]){stroke:#fff!important}
+.aktg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px}
+.aktg img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px}
+#akds{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;background:rgba(0,0,0,.5)}
+#akds div{width:100%;max-height:60%;overflow:auto;box-sizing:border-box;padding:20px 20px calc(28px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:#fff;color:#111;white-space:pre-wrap;line-height:1.55}
+html.akdk #akds div{background:#1f1f22;color:#f1f1f1}
+</style>
+<script>(()=>{
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.clp-dsc');if(!b)return;e.preventDefault();e.stopPropagation();
+let en=0;try{en=localStorage.akLang==='en'}catch(x){}
+const o=document.createElement('div'),c=document.createElement('div');o.id='akds';c.textContent=b.dataset.akds.trim()||(en?'Description not available':'কোনো বিবরণ নেই');o.appendChild(c);o.onclick=v=>{if(v.target===o)o.remove()};document.body.appendChild(o)},true);
+/* contact links now live on the About page */
+const L=[['Facebook Page','https://www.facebook.com/share/1Dakj9PjWA/'],['Facebook Group','https://www.facebook.com/share/g/18VCniWUos/'],['Email','mailto:help.akano@gmail.com']];
+new MutationObserver(()=>{const g=[...document.querySelectorAll('#app .st-g')].find(x=>/Privacy Policy|প্রাইভেসি|গোপনীয়তা/.test(x.textContent)&&/Terms|শর্ত/.test(x.textContent));
+if(!g||g.querySelector('.akct'))return;L.forEach(([n,u])=>{const a=document.createElement('a');const m=g.querySelector('.st-row')||g.firstElementChild;a.className=m.className+' akct';a.href=u;a.target='_blank';a.rel='noopener';a.style.textDecoration='none';a.style.color='inherit';a.textContent=n;g.appendChild(a)})}).observe(document.body,{childList:true,subtree:true})})();</script>
