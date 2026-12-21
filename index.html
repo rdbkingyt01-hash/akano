@@ -8555,3 +8555,26 @@ html body .vg>.vc[hidden]{display:none!important}
 #clp .clp-ttl{font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 @media (min-width:900px){#clp .clp-feed{width:min(460px,100%);margin:0 auto}}
 </style>
+
+<style id="ak-dark">
+html body .vc::after{background:rgba(0,0,0,.38)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .vc b,html body .vc .mt2,html body .vc .mt2 *{text-shadow:none!important}
+html body .vc .mt2,html body .vc .mt2 .cmn,html body .vc .mt2 .ow{color:#fff!important;opacity:1!important}
+html.akdk{background:#f4f4f4!important;filter:invert(1) hue-rotate(180deg);color-scheme:light}
+html.akdk :is(img,video,iframe,canvas,.vc,.flk-c,#clp,#vp,[style*="background-image"]){filter:invert(1) hue-rotate(180deg)}
+html.akdk :is(img,video,iframe,canvas,.vc,.flk-c,#clp,#vp,[style*="background-image"]) :is(img,video,iframe,canvas,.vc,.flk-c,[style*="background-image"]){filter:none!important}
+#akth{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;font-weight:600}
+#akth span{margin-right:auto}
+#akth button{border:0;border-radius:99px;padding:9px 14px;background:#e9e9ec;color:#111;font:inherit}
+#akth button.on{background:#111;color:#fff}
+</style>
+<script>(()=>{const d=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+const get=()=>{try{return localStorage.akTheme||'auto'}catch(e){return 'auto'}};
+let mode=get();
+const paint=()=>{d.classList.toggle('akdk',mode==='dark'||(mode==='auto'&&mq.matches));document.querySelectorAll('#akth button').forEach(b=>b.classList.toggle('on',b.dataset.th===mode))};
+const row=()=>{const u=document.querySelector('.st-up');if(!u||document.getElementById('akth'))return;let bn=0;try{bn=localStorage.akLang!=='en'}catch(e){}
+const n=bn?['থিম','ডিভাইস','লাইট','ডার্ক']:['Appearance','Device','Light','Dark'];
+u.insertAdjacentHTML('beforebegin','<div id="akth"><span>'+n[0]+'</span>'+['auto','light','dark'].map((k,i)=>'<button type="button" data-th="'+k+'">'+n[i+1]+'</button>').join('')+'</div>');paint()};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#akth button');if(!b)return;mode=b.dataset.th;try{localStorage.akTheme=mode}catch(x){}paint()});
+mq.addEventListener&&mq.addEventListener('change',paint);
+new MutationObserver(row).observe(document.body,{childList:true,subtree:true});paint();row()})();</script>
