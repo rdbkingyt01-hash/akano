@@ -8581,7 +8581,7 @@ const split=t=>{const out=[];let n=0,c='';for(const ch of t){if(ch==='(')n++;if(
 const pre=t=>split(t).map(x=>{x=x.trim();return /^(html|:root)(?![\w-])/.test(x)?x.replace(/^(html|:root)/,'html.akdk'):'html.akdk '+x}).join(',');
 const walk=list=>{let out='';for(const r of list){
 if(r.selectorText){const t=r.selectorText;if(t.includes('akdk')||t.includes('#akth'))continue;
-const keep=/\.vc\b|#clp|#vp|\.st-up|\.flk-c/.test(t),on=/\.on\b|\[aria-(selected|pressed|checked)/.test(t);let body='';
+const keep=/#splash|\.vc\b|#clp|#vp|\.st-up|\.flk-c/.test(t),on=/\.on\b|\[aria-(selected|pressed|checked)/.test(t);let body='';
 for(const p of P){const v=r.style.getPropertyValue(p);if(v)body+=p+':'+(keep?v:conv(v,p,on))+(r.style.getPropertyPriority(p)?'!important':'')+';'}
 for(const p of r.style){if(p.startsWith('--')&&!keep){const v=r.style.getPropertyValue(p).trim();const n=conv(v,/bg|back/.test(p)?'background-color':/^--l/.test(p)?'border':'color');if(n!==v)body+=p+':'+n+';'}}
 const bg=r.style.getPropertyValue('background');if(bg.includes('var('))body+='background:'+bg+(r.style.getPropertyPriority('background')?'!important':'')+';';
@@ -8615,12 +8615,12 @@ html.akdk body :is(.hft,.cpf-tabs) button.on{background:#f1f1f1!important;color:
 <script>(()=>{/* dark mode: turn any leftover black text or icon white */
 const d=document.documentElement,done=new Set();let t;
 const rgb=v=>{const m=/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(v||'');return m&&{l:(+m[1]+ +m[2]+ +m[3])/3,s:Math.max(+m[1],+m[2],+m[3])-Math.min(+m[1],+m[2],+m[3]),a:m[4]===undefined?1:+m[4]}};
-const black=v=>{const c=rgb(v);return c&&c.a>.3&&c.s<40&&c.l<75};
+const black=v=>{const c=rgb(v);return c&&c.a>.3&&c.s<40&&c.l<100};
 const onLight=e=>{for(;e&&e!==document.body;e=e.parentElement){const c=rgb(getComputedStyle(e).backgroundColor);if(c&&c.a>.5)return c.l>150}return false};
 const set=(e,p)=>{e.style.setProperty(p,'#f1f1f1','important');done.add([e,p])};
 const run=()=>{done.forEach(([e,p])=>e.style.removeProperty(p));done.clear();if(!d.classList.contains('akdk'))return;const hue=n=>{const c=getComputedStyle(n);return [c.fill,c.stroke].some(v=>{if(/url/.test(v))return true;const q=rgb(v);return q&&q.a>.3&&q.s>=40})};
 const inside=e=>{const v=e.ownerSVGElement||e,col=[...v.querySelectorAll('path,circle,rect,ellipse,polygon')].filter(n=>!n.closest('mask,defs')&&hue(n));if(!col.length)return false;if(!e.getBBox||/^(svg|g)$/.test(e.tagName))return true;const b=e.getBBox();return col.some(n=>{const o=n.getBBox();return b.x>=o.x-1&&b.y>=o.y-1&&b.x+b.width<=o.x+o.width+1&&b.y+b.height<=o.y+o.height+1})};
-for(const e of document.body.querySelectorAll('*')){if(e.closest('.vc,#clp,#vp,.st-up,mask,defs,script,style'))continue;const c=getComputedStyle(e),svg=e instanceof SVGElement,f=svg&&black(c.fill),k=svg&&black(c.stroke),x=black(c.webkitTextFillColor||c.color);if(!(f||k||x)||onLight(e))continue;if(x){set(e,'color');set(e,'-webkit-text-fill-color')}if(svg&&(f||k)&&!inside(e)){if(f)set(e,'fill');if(k)set(e,'stroke')}}};
+for(const e of document.body.querySelectorAll('*')){if(e.closest('#splash,.vc,#clp,#vp,.st-up,mask,defs,script,style'))continue;const c=getComputedStyle(e),svg=e instanceof SVGElement,f=svg&&black(c.fill),k=svg&&black(c.stroke),x=black(c.webkitTextFillColor||c.color);if(!(f||k||x)||onLight(e))continue;if(x){set(e,'color');set(e,'-webkit-text-fill-color')}if(svg&&(f||k)&&!inside(e)){if(f)set(e,'fill');if(k)set(e,'stroke')}}};
 const later=()=>{clearTimeout(t);t=setTimeout(run,350)};
 new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(()=>{if(d.classList.contains('akdk'))later();else{done.forEach(([e,p])=>e.style.removeProperty(p));done.clear()}}).observe(d,{attributes:true,attributeFilter:['class']});
@@ -8639,3 +8639,25 @@ const cs=getComputedStyle(document.documentElement);let css='';
 for(const k of ['--akm','--akmb']){const m=/base64,([A-Za-z0-9+\/=]+)/.exec(cs.getPropertyValue(k));if(!m)continue;
 const svg=atob(m[1]).replace(/#(111|fff)(?![0-9a-f])/gi,(x,c)=>c==='111'?'#eee':'#111');css+=k+':url(data:image/svg+xml;base64,'+btoa(svg)+');'}
 const st=document.createElement('style');st.textContent='html.akdk{'+css+'}';document.head.appendChild(st)})();</script>
+<style id="ak-v4">
+html.akdk body :is(input,textarea,select){color:#f1f1f1!important;-webkit-text-fill-color:#f1f1f1!important;caret-color:#f1f1f1}
+html.akdk body :is(input,textarea)::placeholder{color:#999!important;-webkit-text-fill-color:#999!important}
+html body .cpf-tabs{width:auto!important;padding:0!important}
+[data-akchip]{background:#2e2e31!important;color:#f1f1f1!important;-webkit-text-fill-color:#f1f1f1!important;border-radius:14px!important}
+[data-akflip],[data-akflip] *{color:#0f0f0f!important;-webkit-text-fill-color:#0f0f0f!important}
+[data-akflip]{background:#f1f1f1!important}
+</style>
+<script>(()=>{const d=document.documentElement;let t;
+const skip='#splash,#bn,.vc,#clp,#vp,.st-up,#akth';
+const run=()=>{document.querySelectorAll('[data-akchip],[data-akflip]').forEach(e=>{e.removeAttribute('data-akchip');e.removeAttribute('data-akflip')});
+/* profile tabs start on the same line as the avatar and view count */
+document.querySelectorAll('.cpf-tabs').forEach(x=>{const root=x.closest('#pfCrW')?x.closest('#pfCrW').parentElement:x.parentElement;const ref=(root&&root.querySelector('.cpv-av'))||document.querySelector('.cpv-av');x.style.removeProperty('margin-left');const b=x.querySelector('button');if(ref&&b&&b.offsetWidth&&ref.offsetWidth){const gap=b.getBoundingClientRect().left-ref.getBoundingClientRect().left;if(Math.abs(gap)>2)x.style.setProperty('margin-left',(parseFloat(getComputedStyle(x).marginLeft)-gap)+'px','important')}});
+if(!d.classList.contains('akdk'))return;
+/* unselected tabs get their own chip */
+document.querySelectorAll('button.on').forEach(on=>{if(on.closest(skip))return;for(const b of on.parentElement.children)if(b.tagName==='BUTTON'&&!b.classList.contains('on'))b.setAttribute('data-akchip','')});
+/* black buttons (upload, submit) turn white */
+document.querySelectorAll('button,a,label,[role=button]').forEach(e=>{if(e.closest(skip))return;const c=getComputedStyle(e).backgroundColor;if(c==='rgb(0, 0, 0)'||c==='rgb(17, 17, 17)')e.setAttribute('data-akflip','')})};
+const later=()=>{clearTimeout(t);t=setTimeout(run,60)};
+new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(later).observe(d,{attributes:true,attributeFilter:['class']});
+document.addEventListener('click',later,true);later()})();</script>
