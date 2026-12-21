@@ -8607,12 +8607,10 @@ html.akdk body :is(.hft,.chp,.cpf-tabs,#src.seg) button:not(.on){background:#2e2
 html.akdk body :is(.hft,.chp,.cpf-tabs,#src.seg) button.on{background:#f1f1f1!important;color:#0f0f0f!important;-webkit-text-fill-color:#0f0f0f}
 html.akdk body :is(.cpv-nm,.cpv-nm span){color:#fff!important;-webkit-text-fill-color:#fff!important}
 html.akdk body :is(.cpv-ed,.cpv-bt button,.cpv-bt .cpv-bg){background:#2e2e31!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html.akdk body .emp::before{filter:invert(.94)!important}
 /* profile tabs look exactly like the home tabs */
 html body :is(.hft,.cpf-tabs) button{height:43px!important;min-height:0!important;padding:0 18px!important;border:0!important;border-radius:14px!important;font-size:14.5px!important;font-weight:600!important;box-shadow:none!important}
 html body :is(.hft,.cpf-tabs) button.on{background:#111!important;color:#fff!important;-webkit-text-fill-color:#fff}
 html.akdk body :is(.hft,.cpf-tabs) button.on{background:#f1f1f1!important;color:#0f0f0f!important;-webkit-text-fill-color:#0f0f0f}
-html.akdk body .emp:not(#_a):not(#_b):not(#_c)::before,html.akdk body #app .akks:empty:last-child::before{filter:invert(.92)!important}
 </style>
 <script>(()=>{/* dark mode: turn any leftover black text or icon white */
 const d=document.documentElement,done=new Set();let t;
@@ -8627,3 +8625,17 @@ const later=()=>{clearTimeout(t);t=setTimeout(run,350)};
 new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(()=>{if(d.classList.contains('akdk'))later();else{done.forEach(([e,p])=>e.style.removeProperty(p));done.clear()}}).observe(d,{attributes:true,attributeFilter:['class']});
 document.addEventListener('click',later,true);later()})();</script>
+<style id="ak-v3">
+/* one tab style everywhere, instant colour change */
+html body :is(.hft,.cpf-tabs){display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:12px 0!important;padding:0 16px!important;overflow-x:auto!important;scrollbar-width:none;background:none!important}
+html body :is(.hft,.cpf-tabs) button{flex:0 0 auto!important;transition:none!important;opacity:1!important;-webkit-tap-highlight-color:transparent;background:#f2f2f2!important;color:#444!important;-webkit-text-fill-color:#444!important}
+html body :is(.hft,.cpf-tabs) button *{color:inherit!important;-webkit-text-fill-color:inherit!important}
+html body :is(.hft,.cpf-tabs) button.on{background:#111!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.akdk body :is(.hft,.cpf-tabs) button{background:#2e2e31!important;color:#f1f1f1!important;-webkit-text-fill-color:#f1f1f1!important}
+html.akdk body :is(.hft,.cpf-tabs) button.on{background:#f1f1f1!important;color:#0f0f0f!important;-webkit-text-fill-color:#0f0f0f!important}
+</style>
+<script>(()=>{/* dark mode: white cat with dark eyes */
+const cs=getComputedStyle(document.documentElement);let css='';
+for(const k of ['--akm','--akmb']){const m=/base64,([A-Za-z0-9+\/=]+)/.exec(cs.getPropertyValue(k));if(!m)continue;
+const svg=atob(m[1]).replace(/#(111|fff)(?![0-9a-f])/gi,(x,c)=>c==='111'?'#eee':'#111');css+=k+':url(data:image/svg+xml;base64,'+btoa(svg)+');'}
+const st=document.createElement('style');st.textContent='html.akdk{'+css+'}';document.head.appendChild(st)})();</script>
