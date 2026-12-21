@@ -8557,24 +8557,42 @@ html body .vg>.vc[hidden]{display:none!important}
 </style>
 
 <style id="ak-dark">
-html body .vc::after{background:rgba(0,0,0,.38)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .vc::after{height:84px!important;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.68))!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body .vc b,html body .vc .mt2,html body .vc .mt2 *{text-shadow:none!important}
 html body .vc .mt2,html body .vc .mt2 .cmn,html body .vc .mt2 .ow{color:#fff!important;opacity:1!important}
-html.akdk{background:#f4f4f4!important;filter:invert(1) hue-rotate(180deg);color-scheme:light}
-html.akdk :is(img,video,iframe,canvas,.vc,.flk-c,#clp,#vp,[style*="background-image"]){filter:invert(1) hue-rotate(180deg)}
-html.akdk :is(img,video,iframe,canvas,.vc,.flk-c,#clp,#vp,[style*="background-image"]) :is(img,video,iframe,canvas,.vc,.flk-c,[style*="background-image"]){filter:none!important}
-#akth{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;font-weight:600}
-#akth span{margin-right:auto}
-#akth button{border:0;border-radius:99px;padding:9px 14px;background:#e9e9ec;color:#111;font:inherit}
-#akth button.on{background:#111;color:#fff}
+html.akdk,html.akdk body{background:#0f0f0f!important;color:#f1f1f1;color-scheme:dark}
+html.akdk :is(#bn,header) svg :is([fill="#000"],[fill="#111"],[fill="#111111"],[fill="#14141A"]):not(mask *){fill:#fff}
+#akth{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 4px;border:0;background:none;color:inherit;font:inherit;font-weight:600}
+#akth i{width:50px;height:30px;border-radius:99px;background:#ccc;position:relative}
+#akth i::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+html.akdk #akth i{background:#3ea6ff}
+html.akdk #akth i::after{left:23px}
 </style>
-<script>(()=>{const d=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
-const get=()=>{try{return localStorage.akTheme||'auto'}catch(e){return 'auto'}};
-let mode=get();
-const paint=()=>{d.classList.toggle('akdk',mode==='dark'||(mode==='auto'&&mq.matches));document.querySelectorAll('#akth button').forEach(b=>b.classList.toggle('on',b.dataset.th===mode))};
-const row=()=>{const u=document.querySelector('.st-up');if(!u||document.getElementById('akth'))return;let bn=0;try{bn=localStorage.akLang!=='en'}catch(e){}
-const n=bn?['থিম','ডিভাইস','লাইট','ডার্ক']:['Appearance','Device','Light','Dark'];
-u.insertAdjacentHTML('beforebegin','<div id="akth"><span>'+n[0]+'</span>'+['auto','light','dark'].map((k,i)=>'<button type="button" data-th="'+k+'">'+n[i+1]+'</button>').join('')+'</div>');paint()};
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#akth button');if(!b)return;mode=b.dataset.th;try{localStorage.akTheme=mode}catch(x){}paint()});
-mq.addEventListener&&mq.addEventListener('change',paint);
-new MutationObserver(row).observe(document.body,{childList:true,subtree:true});paint();row()})();</script>
+<script>(()=>{const d=document.documentElement;
+const P=['color','background-color','border-top-color','border-right-color','border-bottom-color','border-left-color','fill','stroke'];
+const conv=(v,p,on)=>{const m=/^rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)$/.exec(v)||/^#(000|fff)$/.exec(v);if(!m)return v;
+let r,g,b,a=1;if(v[0]==='#'){r=g=b=m[1]==='fff'?255:0}else{r=+m[1];g=+m[2];b=+m[3];if(m[4]!==undefined)a=+m[4]}
+if(Math.max(r,g,b)-Math.min(r,g,b)>28)return v;const l=(r+g+b)/3,o=c=>'rgba('+c+','+c+','+c+','+a+')';
+if(p==='background-color')return l>=250?o(26):l>=242?o(15):l>195?o(39):(l<45&&on&&a>.9)?o(241):v;
+if(p.startsWith('border'))return l>195?o(48):v;
+if(p==='color'&&on&&l>230)return o(15);
+return l<70?o(241):l<170?o(170):v};
+const split=t=>{const out=[];let n=0,c='';for(const ch of t){if(ch==='(')n++;if(ch===')')n--;if(ch===','&&!n){out.push(c);c=''}else c+=ch}out.push(c);return out};
+const pre=t=>split(t).map(x=>{x=x.trim();return /^(html|:root)(?![\w-])/.test(x)?x.replace(/^(html|:root)/,'html.akdk'):'html.akdk '+x}).join(',');
+const walk=list=>{let out='';for(const r of list){
+if(r.selectorText){const t=r.selectorText;if(t.includes('akdk')||t.includes('#akth'))continue;
+const keep=/\.vc\b|#clp|#vp|\.st-up|\.flk-c/.test(t),on=/\.on\b|\[aria-(selected|pressed|checked)/.test(t);let body='';
+for(const p of P){const v=r.style.getPropertyValue(p);if(v)body+=p+':'+(keep?v:conv(v,p,on))+(r.style.getPropertyPriority(p)?'!important':'')+';'}
+for(const p of r.style){if(p.startsWith('--')&&!keep){const v=r.style.getPropertyValue(p).trim();const n=conv(v,/bg|back/.test(p)?'background-color':/^--l/.test(p)?'border':'color');if(n!==v)body+=p+':'+n+';'}}
+const bg=r.style.getPropertyValue('background');if(bg.includes('var('))body+='background:'+bg+(r.style.getPropertyPriority('background')?'!important':'')+';';
+if(body)out+=pre(t)+'{'+body+'}'}
+else if(r.media&&r.cssRules)out+='@media '+r.media.mediaText+'{'+walk(r.cssRules)+'}'}return out};
+const st=document.createElement('style');st.id='akdk-gen';let n=0,t;
+const build=()=>{let css='';for(const sh of document.styleSheets){if(sh.ownerNode===st||(sh.ownerNode&&sh.ownerNode.id==='ak-dark'))continue;try{css+=walk(sh.cssRules)}catch(e){}}st.textContent=css;document.head.appendChild(st);n=document.styleSheets.length};
+let dark=false;try{dark=localStorage.akDark==='1'}catch(e){}
+const paint=()=>{if(dark&&!st.textContent)build();d.classList.toggle('akdk',dark);const b=document.getElementById('akth');if(b)b.setAttribute('aria-checked',dark)};
+const row=()=>{const u=document.querySelector('.st-up');if(u&&!document.getElementById('akth')){let e=0;try{e=localStorage.akLang==='en'}catch(x){}
+u.insertAdjacentHTML('beforebegin','<button type="button" id="akth" role="switch"><span>'+(e?'Dark mode':'ডার্ক মোড')+'</span><i></i></button>');paint()}
+if(dark&&document.styleSheets.length!==n){clearTimeout(t);t=setTimeout(build,300)}};
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#akth')))return;dark=!dark;try{localStorage.akDark=dark?'1':'0'}catch(x){}if(dark)build();paint()});
+new MutationObserver(row).observe(d,{childList:true,subtree:true});paint();row()})();</script>
