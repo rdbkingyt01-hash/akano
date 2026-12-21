@@ -8696,3 +8696,14 @@ html.akdk body :is(.hft,.chp,.cpf-tabs,.seg,#akf) button:is(.on,.sel):not(#_a):n
 #akfm[hidden]{display:none}
 html.akdk #akfm{background:#1f1f22}
 </style>
+<style id="ak-v9">
+/* Crapo titles: white on thumbnails and in the player, white heading in dark mode */
+html body :is(.flk-c i,.flk-c i *,#clp .clp-ttl,#clp .clp-ttl *):not(#_a):not(#_b):not(#_c){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.akdk body :is(*:has(>.flk-bt),*:has(>.flk-bt) a):not(#_a):not(#_b):not(#_c){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.akdk body .flk-bt:not(#_a):not(#_b):not(#_c):not(#_d){color:#000!important;-webkit-text-fill-color:#000!important}
+</style>
+<style id="ak-v10">
+/* light mode: unselected tabs stand out from the page */
+html:not(.akdk) body :is(.hft,.chp,.cpf-tabs,.seg,#akf) button:not(.on):not(.sel):not(#_a):not(#_b):not(#_c):not(#_d){background:#e1e3e8!important}
+html:not(.akdk) body :is(.seg,.hft,.chp,.cpf-tabs){background:transparent!important}
+</style>
