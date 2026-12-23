@@ -8789,3 +8789,17 @@ html body #clp .clp-w:not(#_a):not(#_b){background-image:none!important;backgrou
 html body #clp .clp-cn:not(#_a):not(#_b){display:inline-block;min-width:18px;padding:1px 7px;border-radius:99px;background:rgba(0,0,0,.45);text-shadow:0 1px 3px rgba(0,0,0,.9)}
 html body #clp .clp-cn:empty{display:none}
 </style>
+<style id="ak-v18">
+/* Crapo comment number: plain text, soft Instagram-style shadow only (no pill) */
+html body #clp .clp-cn:not(#_a):not(#_b):not(#_c){background:none!important;padding:0!important;border:0!important;border-radius:0!important;min-width:0!important;box-shadow:none!important;font-weight:600;text-shadow:0 0 3px rgba(0,0,0,.55),0 1px 6px rgba(0,0,0,.4)!important}
+</style>
+<style id="ak-v19">
+html body #cpfb :is(h2,h3,h4,.hy-h):not(#_a):not(#_b){margin:6px 0 12px!important;padding:0!important}
+html body #clp .clp-cn:not(#_a):not(#_b):not(#_c):not(#_d){text-shadow:0 0 4px rgba(90,90,90,.6)!important}
+</style>
+<script>(()=>{/* own profile: content lines up with the "All" tab */
+let t=0;const fit=()=>{t=0;const b=document.getElementById('cpfb'),f=document.querySelector('.cpf-tabs button');if(!b||!f||!f.offsetWidth)return;
+b.style.removeProperty('margin-left');b.style.removeProperty('width');
+const c=b.firstElementChild;if(!c)return;const gap=c.getBoundingClientRect().left-f.getBoundingClientRect().left;
+if(Math.abs(gap)>2){b.style.setProperty('margin-left',(-gap)+'px','important');b.style.setProperty('width','calc(100% + '+gap+'px)','important')}};
+new MutationObserver(()=>{if(!t)t=requestAnimationFrame(fit)}).observe(document.body,{childList:true,subtree:true});addEventListener('resize',fit)})();</script>
