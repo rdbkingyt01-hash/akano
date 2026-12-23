@@ -3705,7 +3705,7 @@ html:has(.cs-ov:not(.cs-in)) body{overflow:hidden!important}
 #clp .clp-hit{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #clp .clp-fx{position:absolute;z-index:4;top:calc(env(safe-area-inset-top,0px) + 76px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:99px;pointer-events:none;letter-spacing:.3px;white-space:nowrap}
 </style>
-<link rel=preconnect href="https://www.youtube.com"><link rel=preconnect href="https://i.ytimg.com"><link rel=preconnect href="https://www.youtube-nocookie.com"></head>
+<link rel=preconnect href="https://www.youtube.com"><link rel=preconnect href="https://i.ytimg.com"><link rel=preconnect href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.google.com"></head>
 <body>
 <style>#splash{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .3s ease}#splash.out{opacity:0;pointer-events:none}#splash .dts{display:flex;gap:11px}#splash .dts i{display:block;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,.35);animation:spdot 1.2s ease-in-out infinite both}#splash .dts i:nth-child(2){animation-delay:.16s}#splash .dts i:nth-child(3){animation-delay:.32s}@keyframes spdot{0%,70%,100%{transform:scale(.55);opacity:.4}35%{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){#splash .dts i{animation:none}}</style><div id="splash" aria-hidden="true"><div class="dts"><i></i><i></i><i></i></div></div><script>(function(){var t0=Date.now(),sp=document.getElementById("splash");function done(){if(!sp)return;var e=sp;sp=null;e.classList.add("out");setTimeout(function(){e.remove()},400)}function ok(){var lg=document.getElementById("logo"),a=document.getElementById("app");if(!a||!a.children.length||a.querySelector(".sk"))return false;return !lg||lg.hidden||lg.hasAttribute("data-ready")}(function tick(){if(!sp)return;var d=Date.now()-t0;if((d>700&&ok())||d>5000)return done();setTimeout(tick,120)})()})();</script>
 <div id="pg"></div>
@@ -8773,8 +8773,8 @@ html body #clp .clp-act .clp-dsc svg{width:34px;height:34px}
 html body .sx h2 .aktrc svg:not(#_a):not(#_b){width:.85em!important;height:.85em!important}
 html body .sx h2:has(.aktrc){gap:.4em!important}
 /* dark mode: black icons turn white straight away (no script wait) */
-html.akdk body svg:not(.ct):not(.aktr):not(.ic-keep) :is([fill="#000"],[fill="#000000"],[fill="#111"],[fill="#111111"],[fill="black"],[fill="#14141A"],[fill="#14141a"]):not(:is(.vc,#clp,#vp,.pw,.flk-bt,#splash,.st-up) *){fill:#f1f1f1}
-html.akdk body svg:not(.ct):not(.aktr) :is([stroke="#000"],[stroke="#000000"],[stroke="#111"],[stroke="#111111"],[stroke="black"],[stroke="#14141A"],[stroke="#14141a"]):not(:is(.vc,#clp,#vp,.pw,.flk-bt,#splash,.st-up) *){stroke:#f1f1f1}
+html.akdk body svg:not(.ct):not(.aktr):not(.ic-keep) :is([fill="#000"],[fill="#000000"],[fill="#111"],[fill="#111111"],[fill="black"],[fill="#14141A"],[fill="#14141a"]):not(:is(.vc,#clp,#vp,.pw,.flk-bt,#splash,.st-up,mask,defs,clipPath) *){fill:#f1f1f1}
+html.akdk body svg:not(.ct):not(.aktr) :is([stroke="#000"],[stroke="#000000"],[stroke="#111"],[stroke="#111111"],[stroke="black"],[stroke="#14141A"],[stroke="#14141a"]):not(:is(.vc,#clp,#vp,.pw,.flk-bt,#splash,.st-up,mask,defs,clipPath) *){stroke:#f1f1f1}
 </style>
 <style id="ak-v16">
 html body #clp .clp-w.akld:not(#_a):not(#_b){background-image:none!important}
@@ -8783,3 +8783,9 @@ html body #clp .clp-cn:not(#_a):not(#_b){color:#fff!important;-webkit-text-fill-
 <script>(()=>{/* Crapo: drop the thumbnail as soon as the video frame has loaded; restart any native/other video that ends */
 document.addEventListener('load',e=>{const f=e.target;if(f&&f.tagName==='IFRAME'){const w=f.closest&&f.closest('#clp .clp-w');if(w)setTimeout(()=>w.classList.add('akld'),350)}},true);
 document.addEventListener('ended',e=>{const v=e.target;if(v&&v.tagName==='VIDEO'&&v.closest&&v.closest('#clp')){try{v.currentTime=0;v.play()}catch(x){}}},true)})();</script>
+<style id="ak-v17">
+/* Crapo: no thumbnail flash, video starts straight away on black */
+html body #clp .clp-w:not(#_a):not(#_b){background-image:none!important;background-color:#000!important}
+html body #clp .clp-cn:not(#_a):not(#_b){display:inline-block;min-width:18px;padding:1px 7px;border-radius:99px;background:rgba(0,0,0,.45);text-shadow:0 1px 3px rgba(0,0,0,.9)}
+html body #clp .clp-cn:empty{display:none}
+</style>
