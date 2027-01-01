@@ -9118,6 +9118,9 @@ const put=()=>{if(!box||!l.clientHeight)return;const W=box.W,H=box.H,k=Math.min(
 b.style.setProperty('--ph',ph+'px');b.style.setProperty('--pml',(5-(l.clientWidth-ox-box.r*k))+'px');b.style.setProperty('--pdy',(oy+(box.t+box.b)/2*k-l.clientHeight/2)+'px')};
 const read=()=>{if(!l.src)return;if(l.src===src)return put();src=l.src;box=null;['--ph','--pml','--pdy'].forEach(p=>b.style.removeProperty(p));const u=src,i=new Image();i.crossOrigin='anonymous';i.onload=()=>{if(u!==src)return;try{const k=Math.min(1,300/Math.max(i.naturalWidth,i.naturalHeight)),W=Math.max(1,Math.round(i.naturalWidth*k)),H=Math.max(1,Math.round(i.naturalHeight*k)),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(i,0,0,W,H);const d=x.getImageData(0,0,W,H).data;let t=H,r=0,bt=0;for(let y=0;y<H;y++)for(let q=0;q<W;q++)if(d[(y*W+q)*4+3]>40){if(y<t)t=y;if(y+1>bt)bt=y+1;if(q+1>r)r=q+1}if(r){box={W,H,t,r,b:bt};put()}}catch(e){}};i.src=u};
 l.addEventListener('load',()=>setTimeout(read,60));new MutationObserver(read).observe(l,{attributes:true,attributeFilter:['src','style','hidden','data-ready']});addEventListener('resize',put);read()})();</script>
+<style id="ak-share-white">
+@layer ak-share-white{html body #rdd button[data-t=shr]::before{background-color:#fff!important;opacity:1!important;filter:none!important}}
+</style>
 </body>
 </html>
 
