@@ -5156,7 +5156,9 @@ setTimeout(async()=>{try{if(localStorage.akWelX||crSessU())return;const f=+local
 /* share: শুধু free comic, link-এ শুধু comic-এর ID, খোলে আমাদের app-এ */
 const akFreeC=async id=>{const c=await getDoc(doc(db,'comics',id));if(!c.exists())return null;const x=c.data();return(!x.priv&&(x.free===true||+x.price===0))?x:null};
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-rsh]');if(!b)return;e.preventDefault();e.stopPropagation();const id=b.dataset.rsh;try{const x=await akFreeC(id);if(!x){aToast(T('এই comic share করা যায় না','This comic cannot be shared'));return}const u=location.origin+location.pathname+'?comic='+encodeURIComponent(id);if(navigator.share)await navigator.share({title:x.title,url:u});else{await navigator.clipboard.writeText(u);aToast(T('লিংক কপি হয়েছে','Link copied'))}}catch(er){if(er&&er.name!=='AbortError')aToast(T('Share করা যায়নি','Could not share'))}},true);
-{const id=new URLSearchParams(location.search).get('comic');if(id&&/^[\w-]{1,80}$/.test(id))setTimeout(async()=>{try{const x=await akFreeC(id);if(!x)return;const p=await getDoc(doc(db,'pages',id));const urls=p.exists()&&p.data().urls;if(urls&&urls.length)read(urls,id,x.title,{k:'f',ref:id,cid:id})}catch(e){console.warn('shared comic',e)}},900)}
+{const id=new URLSearchParams(location.search).get('comic');if(id&&/^[\w-]{1,80}$/.test(id)){
+ const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#000;color:#fff;display:grid;place-content:center;font:600 16px system-ui';w.textContent=T('কমিক খুলছে…','Opening comic…');document.body.appendChild(w);const end=()=>w.remove(),tm=setTimeout(end,12000);
+ setTimeout(async()=>{try{const c=await getDoc(doc(db,'comics',id));if(!c.exists()||c.data().priv)throw new Error('nf');if(await akFreeC(id))await openFree0(id);else buy(id)}catch(e){console.warn('shared comic',e);aToast(T('কমিকটি খোলা যায়নি','Could not open this comic'))}clearTimeout(tm);end()},0)}}
 window.akComicPub=async d=>{
  const u=String(crSessU()||'').toLowerCase(),bad=T('আবার লগইন করুন','Please log in again');
  if(!u)return bad;await crAuth.authStateReady();if(!crAuth.currentUser)return bad;
@@ -6249,7 +6251,7 @@ async function openFree0(id){try{const[p,cm]=await Promise.all([dat('pages',id),
 const qcOwn=id=>((LS.get('akQC',{})||{})[id]||0)>Date.now();
 function buy(id){if(qcOwn(id)){openFree0(id);return}if(isPrem()){premOpen(id);return}const isV=String(id).startsWith('v_'),vx=isV?vds.find(y=>y.id===id.slice(2)):null,c=isV?(vx&&{title:vx.title,price:vx.price,cover:vx.thumb||'',orig:vx.orig}):comics[id];if(!c)return;
  const chip=isV?'▶ ভিডিও':(isSer(c)?esc(c.series)+' · পর্ব '+bn(c.ep||1):'ওয়ানশট');
- modal(`<div class=pc-top><img${isV?' class=v':''} src="${esc(c.cover)}" alt=""><div><span class=pc-ty>${chip}</span>${c.orig?'<span class="pc-ty or">অরিজিনাল</span>':''}<h2>${esc(c.title)}</h2><s class=pc-old id=ppo hidden></s><span class=pc-pr id=ppr>${bn(c.price)} টাকা</span>${isV?'':favBtn('c',id).replace('<button ','<button aria-label="আমার তালিকা" ')}${shBtn(c.title,isV?'ভিডিও':(isSer(c)?c.series+' · পর্ব '+(c.ep||1):'ওয়ানশট'),c.cover)}</div></div>
+ modal(`<div class=pc-top><img${isV?' class=v':''} src="${esc(c.cover)}" alt=""><div><span class=pc-ty>${chip}</span>${c.orig?'<span class="pc-ty or">অরিজিনাল</span>':''}<h2>${esc(c.title)}</h2><s class=pc-old id=ppo hidden></s><span class=pc-pr id=ppr>${bn(c.price)} টাকা</span>${isV?'':favBtn('c',id).replace('<button ','<button aria-label="আমার তালিকা" ')}${shBtn(c.title,isV?'ভিডিও':(isSer(c)?c.series+' · পর্ব '+(c.ep||1):'ওয়ানশট'),c.cover,isV?'':id)}</div></div>
  <ol class=pc-how><li>অর্ডার পাঠান</li><li>পেমেন্ট করুন</li><li>কোড পান</li></ol>
   <button type=button class=pc-pw data-go=premium onclick="document.getElementById('m').classList.remove('on')"><span class=pw-t><b>★ Akano Plus</b><small>${T('বিজ্ঞাপন নেই · সব পেইড অ্যানিমেশন ও কমিকস ফ্রি','No ads · every paid animation & comic free')}</small></span><span class=pw-p><b>${T('৳৯৯','৳99')}</b><small>/${T('মাস','mo')}</small></span><span class=pw-b>${T('আপগ্রেড','Upgrade')}</span></button>
  <div class=seg id=seg><button class=on data-p=ord>অর্ডার করুন</button><button data-p=cod>কোড আছে</button></div>
@@ -6349,7 +6351,7 @@ function read(pg,code,title,meta){meta=meta||{k:'c',ref:code};try{track('read',m
  let nw=true;
  if(nw){openReader(pg,code,title,meta,rs);return}
  const free=meta.k==='f',by=esc(meta.by||'আকানো (Frangowst)'),rows=free?[['noshot','কমিকসের স্ক্রিনশট বা স্ক্রিন রেকর্ড করা যাবে না।'],['nocopy','ছবি বা লেখা কপি, সেভ বা ডাউনলোড করা যাবে না।'],['face',`শেয়ার বা পোস্ট করলে সেখানে অবশ্যই ক্রিয়েটরের নাম উল্লেখ করতে হবে: <b>${by}</b>।`],['law','ক্রেডিট ছাড়া শেয়ার করলে বা নিজের নামে চালালে আইনানুগ ব্যবস্থা নেওয়া হবে।']]:[['lock','এই কমিকস শুধু আপনার ডিভাইসে, কোডের মেয়াদ পর্যন্ত পড়ার জন্য।'],['noshot','স্ক্রিনশট বা স্ক্রিন রেকর্ড নেওয়া যাবে না।'],['nocopy','কপি, শেয়ার বা কোড অন্য কাউকে দেওয়া সম্পূর্ণ নিষিদ্ধ।'],['law','নিয়ম ভাঙলে কোড বাতিল করা হবে এবং আইনানুগ শাস্তির ব্যবস্থা নেওয়া হবে।']];
-  modal(`<div class=wr2><span class=wr2-ic>${ic('shield')}</span><h2>সতর্কতা</h2><p>পড়ার আগে নিয়মগুলো জেনে নিন</p></div><ul class=wr2-l>${rows.map(([k,t])=>`<li><i>${ic(k)}</i><span>${t}</span></li>`).join('')}</ul>${code!=='AKANO'?'<p class=note>এই কমিকস মেনুর "পারচেজ লাইব্রেরি"-তে ২০ দিনের জন্য জমা থাকবে'+(lib[code]?.e?' (মেয়াদ: '+dateLabel(lib[code].e)+' পর্যন্ত)':'')+', সেখান থেকে যেকোনো সময় পড়তে পারবেন।</p>':''}${meta.cid?`<div style="margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap">${favBtn('c',meta.cid)}${shBtn(title,'',(comics[meta.cid]||{}).cover)}</div>`:''}<label class=nws><input type=checkbox id=nwc> <span>আর দেখাবেন না</span></label>${rs?`<button class="btn full" id=okw>বুঝেছি, পেজ ${bn(rs+1)} থেকে চালিয়ে যান</button><button class="btn full" id=okz style="margin-top:10px;background:#fff;color:#e10600;border:1.5px solid #e10600">শুরু থেকে পড়ুন</button>`:`<button class="btn full" id=okw>বুঝেছি, পড়ুন</button>`}`);
+  modal(`<div class=wr2><span class=wr2-ic>${ic('shield')}</span><h2>সতর্কতা</h2><p>পড়ার আগে নিয়মগুলো জেনে নিন</p></div><ul class=wr2-l>${rows.map(([k,t])=>`<li><i>${ic(k)}</i><span>${t}</span></li>`).join('')}</ul>${code!=='AKANO'?'<p class=note>এই কমিকস মেনুর "পারচেজ লাইব্রেরি"-তে ২০ দিনের জন্য জমা থাকবে'+(lib[code]?.e?' (মেয়াদ: '+dateLabel(lib[code].e)+' পর্যন্ত)':'')+', সেখান থেকে যেকোনো সময় পড়তে পারবেন।</p>':''}${meta.cid?`<div style="margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap">${favBtn('c',meta.cid)}${shBtn(title,'',(comics[meta.cid]||{}).cover,meta.cid)}</div>`:''}<label class=nws><input type=checkbox id=nwc> <span>আর দেখাবেন না</span></label>${rs?`<button class="btn full" id=okw>বুঝেছি, পেজ ${bn(rs+1)} থেকে চালিয়ে যান</button><button class="btn full" id=okz style="margin-top:10px;background:#fff;color:#e10600;border:1.5px solid #e10600">শুরু থেকে পড়ুন</button>`:`<button class="btn full" id=okw>বুঝেছি, পড়ুন</button>`}`);
  favWire();const sv=()=>{try{if($('#nwc')?.checked)localStorage.akNoWarn='1'}catch{}};
  $('#okw').onclick=()=>{sv();$('#m').classList.remove('on');openReader(pg,code,title,meta,rs)};
  if($('#okz'))$('#okz').onclick=()=>{sv();$('#m').classList.remove('on');openReader(pg,code,title,meta,0)}}
@@ -7466,7 +7468,7 @@ const next=()=>{if(cur||!Q.length)return;const m=Q.shift(),o=document.createElem
  requestAnimationFrame(()=>{o.classList.add('on');try{b.focus({preventScroll:true})}catch{}})};
 window.alert=m=>{m=m==null?'':String(m);if(language==='en'){try{m=phraseTr(m,true)}catch{}}
  if((cur&&cur.m===m)||Q.includes(m))return;Q.push(m);next()}}
-const shBtn=(t,s,i)=>`<button type=button class=shr data-t="${esc(t||'')}" data-s="${esc(s||'')}" data-i="${esc(i||'')}" aria-label="${T('শেয়ার','Share')}">${ic('share')}<span>${T('শেয়ার','Share')}</span></button>`;
+const shBtn=(t,s,i,q)=>`<button type=button class=shr data-q="${esc(q||'')}" data-t="${esc(t||'')}" data-s="${esc(s||'')}" data-i="${esc(i||'')}" aria-label="${T('শেয়ার','Share')}">${ic('share')}<span>${T('শেয়ার','Share')}</span></button>`;
 async function shareCard(o){
  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  try{await Promise.all([document.fonts.load('600 64px "Hind Siliguri"'),document.fonts.load('900 56px Roboto')])}catch{}
@@ -7489,7 +7491,7 @@ async function shareCard(o){
  x.fillStyle='#fff';x.font='900 40px Roboto,Arial,sans-serif';x.fillText('Akano',96,1281);
  x.fillStyle='#8d8d93';x.font='500 32px Roboto,Arial,sans-serif';x.textAlign='right';x.fillText(location.host||'akano',1010,1281);x.textAlign='left';
  const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)return aToast(T('কার্ড বানানো যায়নি','Could not create the card'));
- const file=new File([blob],'akano-share.png',{type:'image/png'}),url=location.origin+location.pathname,txt=(o.title||'')+' — Akano';
+ const file=new File([blob],'akano-share.png',{type:'image/png'}),url=o.url||location.origin+location.pathname,txt=(o.title||'')+' — Akano'+(o.url?'\n'+o.url:'');
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:o.title||'Akano',text:txt,url});track('share');return}catch(e){if(e&&e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='akano-share.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);track('share');aToast(T('শেয়ার কার্ড সেভ হয়েছে','Share card saved'))}
 
@@ -7497,7 +7499,7 @@ async function shareCard(o){
 
 // ================= একটি সাধারণ ক্লিক হ্যান্ডলার =================
 document.addEventListener('click',e=>{
- const sh=e.target.closest('.shr');if(sh){e.preventDefault();shareCard({title:sh.dataset.t,sub:sh.dataset.s,img:sh.dataset.i});return}
+ const sh=e.target.closest('.shr');if(sh){e.preventDefault();shareCard({title:sh.dataset.t,sub:sh.dataset.s,img:sh.dataset.i,url:sh.dataset.q?location.origin+location.pathname+'?comic='+encodeURIComponent(sh.dataset.q):''});return}
  const sy=e.target.closest('[data-say]');if(sy){e.preventDefault();sayText(sy);return}
  const cp=e.target.closest('[data-copy]');if(cp){e.preventDefault();asCopy(cp);return}
   const ncb=e.target.closest('[data-newchat]');if(ncb){e.preventDefault();asNew();return}
