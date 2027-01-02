@@ -10222,7 +10222,7 @@ html body .vg-kp:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):
 <style>
 #akinv{position:fixed;inset:0;z-index:100001;background:#fff;color:#111;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 40px}
 #akinv .iw{max-width:460px;margin:auto;text-align:center}
-#akinv .bk{display:block;border:0;background:#f2f2f4!important;color:#111!important;border-radius:50%;width:42px;height:42px;font-size:22px}
+#akinv .bk{display:grid!important;place-items:center;flex:none}
 #akinv h2{margin:48px 0 28px;font-size:28px;font-weight:800}
 #akinv p{text-align:left;margin:18px 6px 8px;font-size:13px;font-weight:700;color:#666}
 #akinv .ln{display:flex;align-items:center;gap:10px;background:#f2f2f4;border-radius:999px;padding:8px 8px 8px 16px}
@@ -10234,9 +10234,10 @@ html body .vg-kp:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):
 (()=>{const B='https://akanoplus.vercel.app/',ICON='<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></svg>';
 const tr=(b,e)=>{try{return T(b,e)}catch{return e}};
 function open_(){const o=document.createElement('div');o.id='akinv';
-const bar=(t,u)=>'<p>'+t+'</p><div class=ln>'+ICON+'<span translate=no>'+u.replace('https://','')+'</span><button type=button class=cp data-u="'+u+'">'+tr('কপি','Copy')+'</button></div>';
-o.innerHTML='<div class=iw><button type=button class=bk aria-label="Back">←</button><h2>'+tr('বন্ধুকে আমন্ত্রণ করুন','Invite friends')+'</h2>'+bar(tr('ইউজার হিসেবে','As a user'),B+'?join=user')+bar(tr('ক্রিয়েটর হিসেবে','As a creator'),B+'?join=creator')+'</div>';
-o.onclick=async e=>{if(e.target.closest('.bk'))return o.remove();const c=e.target.closest('.cp');if(!c)return;const u=c.dataset.u;
+const bar=(t,u)=>'<div class=ln>'+ICON+'<span translate=no>'+u.replace('https://','')+'</span><button type=button class=cp data-u="'+u+'">'+tr('কপি','Copy')+'</button></div>';
+o.innerHTML='<div class=iw><button type=button class="st-c bk" aria-label="Back"><svg class=ic viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>'
++'<div class=av aria-hidden=true><i class=g3></i><i class=g2></i><i class="g2 r"></i><i class="g3 r"></i><div class=face><svg viewBox="0 0 80 60" fill="none" stroke="#17171a" stroke-width="9" stroke-linecap="round"><path d="M10 18q11-13 22 0M48 18q11-13 22 0M24 38q16 19 32 0"/></svg></div><em><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ffe082"/><path d="M9 34Q6 8 20 8t11 26z" fill="#a8652c"/><circle cx="20" cy="20" r="8" fill="#f4c7a1"/><path d="M10 40q10-18 20 0z" fill="#333"/><path d="M17 22q3 3 6 0" fill="none" stroke="#333" stroke-width="1.5"/></svg></em><b>✓</b></div><h2>'+tr('বন্ধুকে আমন্ত্রণ করুন','Invite friends')+'</h2>'+'<div class=tg><button type=button data-j=creator class=on>Creator</button><button type=button data-j=user>User</button></div>'+bar('',B+'?join=creator')+'</div>';
+o.onclick=async e=>{if(e.target.closest('.bk'))return o.remove();const t=e.target.closest('[data-j]');if(t){o.querySelectorAll('[data-j]').forEach(x=>x.classList.toggle('on',x===t));const u=B+'?join='+t.dataset.j,c=o.querySelector('.cp');c.dataset.u=u;c.textContent=tr('কপি','Copy');o.querySelector('.ln span').textContent=u.replace('https://','');return}const c=e.target.closest('.cp');if(!c)return;const u=c.dataset.u;
 try{await navigator.clipboard.writeText(u)}catch{const i=document.createElement('textarea');i.value=u;o.appendChild(i);i.select();document.execCommand('copy');i.remove()}
 c.textContent=tr('কপি হয়েছে','Copied')};
 document.body.appendChild(o)}
@@ -10245,3 +10246,18 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[da
 if(new URLSearchParams(location.search).get('join')==='creator'){let n=0,hit=0;const iv=setInterval(()=>{if(++n>100)return clearInterval(iv);if(!window.akJoinCr)return;if(document.getElementById('crx')){if(++hit>8)clearInterval(iv);return}hit=0;try{window.akJoinCr()}catch{}},300)}
 })();
 </script>
+<style>
+#akinv .av{position:relative;height:190px;margin:18px 0 0}
+#akinv .av>*{position:absolute;left:50%;top:50%;translate:-50% -50%}
+#akinv .av i{background:rgba(128,128,140,.13);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+#akinv .g2{width:92px;height:124px;border-radius:44px;margin-left:-64px}#akinv .g3{width:34px;height:48px;border-radius:16px;margin-left:-142px}
+#akinv .g2.r{margin-left:64px}#akinv .g3.r{margin-left:142px}
+#akinv .face{width:116px;height:172px;border-radius:58px;display:grid;place-items:center;background:radial-gradient(closest-side,#4cc9ff 45%,#a5e5ffcc 70%,#ffffffd9);box-shadow:0 18px 40px #0003;animation:akf 2.6s ease-in-out infinite alternate}
+#akinv .face svg{width:76px}@keyframes akf{to{translate:-50% -54%}}
+#akinv .av b{margin:26px 0 0 78px;font-size:24px;color:#777}
+#akinv h2{margin:20px 0 22px}
+#akinv .tg{display:flex;gap:4px;padding:4px;margin:0 0 14px;border-radius:999px;background:rgba(128,128,140,.16)}
+#akinv .tg button{flex:1;border:0;border-radius:999px;padding:11px;font:700 14px/1.2 inherit;font-family:inherit;background:transparent!important;color:inherit!important;-webkit-text-fill-color:currentColor}
+#akinv .tg button.on{background:rgba(128,128,140,.38)!important}
+</style>
+<style>#akinv .av em{width:38px;height:38px;margin:-30px 0 0 76px}#akinv .av em svg{display:block;width:100%;height:100%}#akinv .av b{margin-left:76px!important}</style>
