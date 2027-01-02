@@ -4136,6 +4136,7 @@ async function settings(){
    ${pwaBtn()?(pwaInst()?`<button class=st-row id=pwaO type=button>${ic('arrow')}<span>Visit</span>${ic('chev')}</button>`:`<button class=st-row id=pwaI type=button>${ic('dl')}<span>Install</span>${ic('chev')}</button>`):''}
   </div>
   <h3 class=st-h>${T('সম্পর্কে','About')}</h3><div class=st-g>
+   <button type=button class=st-row data-akinv><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></svg><span>${T('আমন্ত্রণ','Invite')}</span>${ic('chev')}</button>
    ${row('ct:info',T('Akano সম্পর্কে','About Akano'),'about')}
   </div>
   ${crSessU()?`<div class=st-g><button class=st-row id=stOut type=button><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4M15 8l4 4-4 4M19 12H9"/></svg><span>${T('লগ আউট','Log out')}</span></button></div>`:''}
@@ -5608,6 +5609,7 @@ html body .pf3 .pfx-cr{background:#111!important;color:#fff!important}
   box.querySelector('.pf3-g').onclick=e=>{const de=e.target.closest('[data-fedit]');if(de){e.stopPropagation();e.preventDefault();window.akFlkEdit(de.dataset.fedit);return}const dx=e.target.closest('[data-fdel]');if(dx){e.preventDefault();e.stopPropagation();window.akCrDel(dx.closest('[data-fo]').dataset.fo,dx.dataset.fdel).then(ok=>{if(ok){const t=dx.closest('.pf3-t');if(t)t.remove()}});return}const b=e.target.closest('[data-fo]');if(!b||!b.dataset.id)return;if(b.dataset.fo==='f')openFlicks(b.dataset.id);else flkOpenLink(b.dataset.fo,b.dataset.id)};
   draw(L.v.length?'v':L.c.length?'c':L.f.length?'f':'v')};
  document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('.sinf-d');if(d)d.classList.toggle('open')});
+ window.akJoinCr=()=>{const r=LSg('akCrA');r&&r.ref?hub():intro()};
  const A={ap:apply,li:login,ed:edit,out(){LSs('akCrS',null);if(PRE.cr){PRE={};preSave()}try{signOut(crAuth).catch(()=>{})}catch{}close();go('profile')},up(){close();go('submit')}};
  document.addEventListener('click',e=>{
   if(e.target.closest&&e.target.closest('#pfCr')){e.preventDefault();hub();return}
@@ -6040,7 +6042,7 @@ async function adGate(item,key,force){if(adOff())return true;if((await adsCfg())
  return ok}
 function adLink(l){l=String(l||'').trim();if(!l)return'';return/^https?:\/\//i.test(l)?l:/^[a-z][a-z0-9+.-]*:/i.test(l)?'':'https://'+l}
 function showImgAd(ad,item){return new Promise(res=>{const el=document.createElement('div');el.id='adg';el.className='adg';const dur=Math.max(3,ad.dur||5),sk=Math.max(0,Math.min(15,dur-1));let done=false,t=0,iv=0;
- el.innerHTML=`<div class=adg-b><span class=adg-t>${T('বিজ্ঞাপন','Ad')}</span><div class=adg-bar><i id=adb></i></div>${adLink(ad.link)?`<a class=adg-va href="${esc(adLink(ad.link))}" target=_blank rel="noopener noreferrer">${T('বিজ্ঞাপনদাতার সাইটে যান','Visit advertiser')}</a>`:''}</div><div class=adg-s style="display:grid;place-items:center;background:#000">${ad.link?`<a href="${esc(ad.link)}" target=_blank rel="noopener noreferrer" style="display:block;max-width:100%;max-height:100%">`:''}<img id=adi src="${esc(ad.img)}" alt="Ad" style="max-width:100%;max-height:100%;object-fit:contain;display:block">${ad.link?'</a>':''}</div><div class=adg-f><div class=adg-r><span id=adt></span><button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button><button type=button class=adg-skip id=ads hidden></button></div></div>`;
+ el.innerHTML=`<div class=adg-b><span class=adg-t style="color:#000!important;-webkit-text-fill-color:#000!important;background:#0fbf5f!important;text-shadow:none!important">${T('বিজ্ঞাপন','Ad')}</span><div class=adg-bar><i id=adb></i></div>${adLink(ad.link)?`<a class=adg-va href="${esc(adLink(ad.link))}" target=_blank rel="noopener noreferrer">${T('বিজ্ঞাপনদাতার সাইটে যান','Visit advertiser')}</a>`:''}</div><div class=adg-s style="display:grid;place-items:center;background:#000">${ad.link?`<a href="${esc(ad.link)}" target=_blank rel="noopener noreferrer" style="display:block;max-width:100%;max-height:100%">`:''}<img id=adi src="${esc(ad.img)}" alt="Ad" style="max-width:100%;max-height:100%;object-fit:contain;display:block">${ad.link?'</a>':''}</div><div class=adg-f><div class=adg-r><span id=adt></span><button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button><button type=button class=adg-skip id=ads hidden></button></div></div>`;
  document.body.appendChild(el);akLd(0);document.documentElement.classList.add('adg-on');
  const onKey=()=>{};
  const fin=ok=>{if(done)return;done=true;clearInterval(iv);el.remove();document.documentElement.classList.remove('adg-on');document.removeEventListener('keydown',onKey);res(ok)};
@@ -6052,7 +6054,7 @@ function showImgAd(ad,item){return new Promise(res=>{const el=document.createEle
 async function iaSrc(id,file){const enc=n=>String(n).split('/').map(encodeURIComponent).join('/'),b='https://archive.org/download/'+encodeURIComponent(id)+'/';if(file)return b+enc(file);try{const j=await (await fetch('https://archive.org/metadata/'+encodeURIComponent(id))).json(),v=(j.files||[]).filter(x=>/\.(mp4|m4v|webm|ogv)$/i.test(x.name||'')),f=v.find(x=>/\.mp4$/i.test(x.name)&&x.source==='derivative')||v.find(x=>/\.mp4$/i.test(x.name))||v[0];return f?b+enc(f.name):''}catch{return''}}
 function showAd2(ad,item){return new Promise(async res=>{
  const el=document.createElement('div');el.id='adg';el.className='adg';
- el.innerHTML=`<div class=adg-b><span class=adg-t>${T('বিজ্ঞাপন','Ad')}</span><div class=adg-bar><i id=adb></i></div>${adLink(ad.link)?`<a class=adg-va href="${esc(adLink(ad.link))}" target=_blank rel="noopener noreferrer">${T('বিজ্ঞাপনদাতার সাইটে যান','Visit advertiser')}</a>`:''}</div><div class=adg-s style="background:#000;display:grid;place-items:center"><div id=adm style="aspect-ratio:9/16;height:100%;max-width:100%;display:grid;place-items:center;overflow:hidden"></div></div><div class=adg-f><div class=adg-r><span id=adt>${T('বিজ্ঞাপন লোড হচ্ছে...','Loading ad...')}</span><button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button><button type=button class=adg-skip id=ads hidden></button></div></div>`;
+ el.innerHTML=`<div class=adg-b><span class=adg-t style="color:#000!important;-webkit-text-fill-color:#000!important;background:#0fbf5f!important;text-shadow:none!important">${T('বিজ্ঞাপন','Ad')}</span><div class=adg-bar><i id=adb></i></div>${adLink(ad.link)?`<a class=adg-va href="${esc(adLink(ad.link))}" target=_blank rel="noopener noreferrer">${T('বিজ্ঞাপনদাতার সাইটে যান','Visit advertiser')}</a>`:''}</div><div class=adg-s style="background:#000;display:grid;place-items:center"><div id=adm style="aspect-ratio:9/16;height:100%;max-width:100%;display:grid;place-items:center;overflow:hidden"></div></div><div class=adg-f><div class=adg-r><span id=adt>${T('বিজ্ঞাপন লোড হচ্ছে...','Loading ad...')}</span><button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button><button type=button class=adg-skip id=ads hidden></button></div></div>`;
  document.body.appendChild(el);akLd(0);document.documentElement.classList.add('adg-on');
  let done=false,dur=0,started=false,pl=null,vd=null,iv=0;
  const fin=ok=>{if(done)return;done=true;clearInterval(iv);try{pl&&pl.destroy()}catch{}try{vd&&vd.pause()}catch{}el.remove();document.documentElement.classList.remove('adg-on');res(ok)};
@@ -6070,7 +6072,7 @@ function showAd2(ad,item){return new Promise(async res=>{
 })}
 function showAd(ad,item){if(ad&&ad.img)return showImgAd(ad,item);if(ad&&!ad.vid)return showAd2(ad,item);return new Promise(async res=>{
  const el=document.createElement('div');el.id='adg';el.className='adg';
- el.innerHTML=`<div class=adg-b><span class=adg-t>${T('বিজ্ঞাপন','Ad')}</span><div class=adg-bar><i id=adb></i></div>${adLink(ad.link)?`<a class=adg-va href="${esc(adLink(ad.link))}" target=_blank rel="noopener noreferrer">${T('বিজ্ঞাপনদাতার সাইটে যান','Visit advertiser')}</a>`:''}</div>
+ el.innerHTML=`<div class=adg-b><span class=adg-t style="color:#000!important;-webkit-text-fill-color:#000!important;background:#0fbf5f!important;text-shadow:none!important">${T('বিজ্ঞাপন','Ad')}</span><div class=adg-bar><i id=adb></i></div>${adLink(ad.link)?`<a class=adg-va href="${esc(adLink(ad.link))}" target=_blank rel="noopener noreferrer">${T('বিজ্ঞাপনদাতার সাইটে যান','Visit advertiser')}</a>`:''}</div>
  <div class=adg-s><iframe id=adf src="https://player.vimeo.com/video/${esc(ad.vid)}?${ad.h?'h='+esc(ad.h)+'&':''}controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&playsinline=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" tabindex=-1 title="Ad"></iframe><div class=adg-sh></div><button type=button class=adg-play id=adp hidden aria-label="${T('বিজ্ঞাপন চালান','Play ad')}">${ic('tri')}</button></div>
  <div class=adg-f><div class=adg-r><span id=adt>${T('বিজ্ঞাপন লোড হচ্ছে...','Loading ad...')}</span><button type=button class=adg-go id=adc hidden>${T('চালিয়ে যান','Continue')}${ic('arrow')}</button><button type=button class=adg-skip id=ads hidden></button></div></div>`;
  document.body.appendChild(el);akLd(0);document.documentElement.classList.add('adg-on');
@@ -10217,3 +10219,29 @@ html body :is(.vg-kp,.rdc-kp):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#
 html body :is(.vg-kp,.rdc-kp):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11):not(#_12):not(#_13):not(#_14):not(#_15):not(#_16):not(#_17):not(#_18):not(#_19):not(#_20):not(#_21):not(#_22):not(#_23):not(#_24):not(#_25):not(#_26):not(#_27):not(#_28):not(#_29):not(#_30):not(#_31):not(#_32):not(#_33):not(#_34):not(#_35):not(#_36):not(#_37):not(#_38):not(#_39) *{color:#000!important;-webkit-text-fill-color:#000!important}
 html body .vg-kp:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11):not(#_12):not(#_13):not(#_14):not(#_15):not(#_16):not(#_17):not(#_18):not(#_19):not(#_20):not(#_21):not(#_22):not(#_23):not(#_24):not(#_25):not(#_26):not(#_27):not(#_28):not(#_29):not(#_30):not(#_31):not(#_32):not(#_33):not(#_34):not(#_35):not(#_36):not(#_37):not(#_38):not(#_39){margin-right:14px!important}
 </style>
+<style>
+#akinv{position:fixed;inset:0;z-index:100001;background:#fff;color:#111;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 40px}
+#akinv .iw{max-width:460px;margin:auto;text-align:center}
+#akinv .bk{display:block;border:0;background:#f2f2f4!important;color:#111!important;border-radius:50%;width:42px;height:42px;font-size:22px}
+#akinv h2{margin:48px 0 28px;font-size:28px;font-weight:800}
+#akinv p{text-align:left;margin:18px 6px 8px;font-size:13px;font-weight:700;color:#666}
+#akinv .ln{display:flex;align-items:center;gap:10px;background:#f2f2f4;border-radius:999px;padding:8px 8px 8px 16px}
+#akinv .ln svg{width:20px;height:20px;flex:none;color:#666}
+#akinv .ln span{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:600}
+#akinv .cp{border:0;border-radius:999px;background:#fff!important;color:#111!important;-webkit-text-fill-color:#111;padding:9px 16px;font-weight:700;box-shadow:0 1px 5px #0002}
+</style>
+<script>
+(()=>{const B='https://akanoplus.vercel.app/',ICON='<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></svg>';
+const tr=(b,e)=>{try{return T(b,e)}catch{return e}};
+function open_(){const o=document.createElement('div');o.id='akinv';
+const bar=(t,u)=>'<p>'+t+'</p><div class=ln>'+ICON+'<span translate=no>'+u.replace('https://','')+'</span><button type=button class=cp data-u="'+u+'">'+tr('কপি','Copy')+'</button></div>';
+o.innerHTML='<div class=iw><button type=button class=bk aria-label="Back">←</button><h2>'+tr('বন্ধুকে আমন্ত্রণ করুন','Invite friends')+'</h2>'+bar(tr('ইউজার হিসেবে','As a user'),B+'?join=user')+bar(tr('ক্রিয়েটর হিসেবে','As a creator'),B+'?join=creator')+'</div>';
+o.onclick=async e=>{if(e.target.closest('.bk'))return o.remove();const c=e.target.closest('.cp');if(!c)return;const u=c.dataset.u;
+try{await navigator.clipboard.writeText(u)}catch{const i=document.createElement('textarea');i.value=u;o.appendChild(i);i.select();document.execCommand('copy');i.remove()}
+c.textContent=tr('কপি হয়েছে','Copied')};
+document.body.appendChild(o)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-akinv]')){e.preventDefault();open_()}},true);
+/* creator invite link: go straight to the creator form */
+if(new URLSearchParams(location.search).get('join')==='creator'){let n=0,hit=0;const iv=setInterval(()=>{if(++n>100)return clearInterval(iv);if(!window.akJoinCr)return;if(document.getElementById('crx')){if(++hit>8)clearInterval(iv);return}hit=0;try{window.akJoinCr()}catch{}},300)}
+})();
+</script>
