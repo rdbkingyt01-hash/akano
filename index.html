@@ -9367,6 +9367,9 @@ html body #clp .clp-cap{background-image:none!important}
 /* video player: hide YouTube's own UI/logo and the duplicate centre play button */
 html body #vp .vst iframe[src*="youtube"]{position:absolute!important;left:50%!important;top:50%!important;width:min(100vw,calc(100dvh*16/9))!important;height:calc(min(100vw,calc(100dvh*16/9))*9/16 + 220px)!important;max-height:none!important;aspect-ratio:auto!important;transform:translate(-50%,-50%);clip-path:inset(110px 0)}
 html body #vp .vbig{opacity:0!important}
+/* Crapo Start reading: same green as Keep, black text */
+html body #clp .clp-lk2:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){background:#53fc18!important;color:#000!important;-webkit-text-fill-color:#000!important;border:0!important;border-radius:8px!important;box-shadow:none!important;text-shadow:none!important;font-weight:700!important}
+html body #clp .clp-lk2 *:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){color:#000!important;-webkit-text-fill-color:#000!important}
 /* YouTube ad: title/channel/logo are cropped off, taps never reach the embed */
 html body #adg .adg-s{container-type:size}
 html body #adg #adm:has(iframe){position:relative;overflow:hidden;width:min(100cqw,56.25cqh)!important;height:min(100cqh,177.78cqw)!important;max-width:none!important;aspect-ratio:auto!important}
