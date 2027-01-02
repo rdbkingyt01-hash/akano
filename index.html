@@ -9159,16 +9159,6 @@ html:not(.nonav) body #bn button:not(#_a):not(#_b):not(#_c)>svg{width:24px!impor
 const fit=img=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let l=0;scan:for(;l<w;l++)for(let y=0;y<h;y++)if(d[(y*w+l)*4+3]>40)break scan;const H=img.offsetHeight||50,W=img.offsetWidth||w*H/h,k=Math.min(H/h,W/w);img.style.setProperty('margin-left',(2-Math.round(l*k))+'px','important')}catch{}};im.src=img.src};
 const run=()=>document.querySelectorAll('#bn .akd-logo img:not([data-fit])').forEach(i=>{i.dataset.fit=1;if(i.complete&&i.naturalWidth)fit(i);else i.addEventListener('load',()=>fit(i),{once:true})});
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});run()})();</script>
-<style>
-html body #adg #adm iframe{top:-300px!important;height:calc(100% + 600px)!important}
-html body #adg #adm.on iframe{transition:none!important}
-html body #adg .adg-t{background:#0fbf5f!important;color:#000!important}
-html body #adg .adg-bar i{background:#0fbf5f!important}
-/* original ratio: whole screen is the video box, nothing is cut */
-html body #vp .vst iframe[src*="youtube"]{left:0!important;top:-110px!important;width:100%!important;height:calc(100% + 220px)!important;transform:none!important}
-/* only our icon: solid circle covers YouTube's button */
-html body #vp:not(.playing) #vbig:not(#_a):not(#_b):not(#_c){display:flex!important;opacity:1!important;pointer-events:auto!important;position:absolute!important;left:50%!important;top:50%!important;translate:-50% -50%;margin:0!important;width:88px!important;height:88px!important;align-items:center;justify-content:center;border-radius:50%!important;background:#111!important;z-index:5}
-</style>
 </body>
 </html>
 
@@ -10211,3 +10201,19 @@ html body .ak18 input:not(#_z#_z#_z#_z#_z#_z#_z#_z#_z#_z#_z#_z#_z#_z#_z#_z#_z#_z
 </style>
 
 <style id="ak-flame">svg.akfm,svg.akfm path{fill:#000!important;stroke:none!important;color:#000!important}html:is(.akdk,.ak-dark,.dark,.dkt,[data-theme=dark]) svg.akfm,html:is(.akdk,.ak-dark,.dark,.dkt,[data-theme=dark]) svg.akfm path{fill:#fff!important;color:#fff!important}</style>
+<style>
+html body #adg #adm iframe{top:-300px!important;height:calc(100% + 600px)!important}
+html body #adg #adm.on iframe{transition:none!important}
+html body #adg .adg-t{background:#0fbf5f!important;color:#000!important}
+html body #adg .adg-bar i{background:#0fbf5f!important}
+/* original ratio: whole screen is the video box, nothing is cut */
+html body #vp .vst iframe[src*="youtube"]{left:0!important;top:-110px!important;width:100%!important;height:calc(100% + 220px)!important;transform:none!important}
+/* only our icon: solid circle covers YouTube's button */
+html body #vp:not(.playing) #vbig:not(#_a):not(#_b):not(#_c){display:flex!important;opacity:1!important;pointer-events:auto!important;position:absolute!important;left:50%!important;top:50%!important;translate:-50% -50%;margin:0!important;width:88px!important;height:88px!important;align-items:center;justify-content:center;border-radius:50%!important;background:#111!important;z-index:5}
+</style>
+<style>
+html body #adg .adg-t:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11):not(#_12):not(#_13):not(#_14):not(#_15):not(#_16):not(#_17):not(#_18):not(#_19):not(#_20):not(#_21):not(#_22):not(#_23):not(#_24):not(#_25):not(#_26):not(#_27):not(#_28):not(#_29):not(#_30):not(#_31):not(#_32):not(#_33):not(#_34):not(#_35):not(#_36):not(#_37):not(#_38):not(#_39),html body #adg .adg-t:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11):not(#_12):not(#_13):not(#_14):not(#_15):not(#_16):not(#_17):not(#_18):not(#_19):not(#_20):not(#_21):not(#_22):not(#_23):not(#_24):not(#_25):not(#_26):not(#_27):not(#_28):not(#_29):not(#_30):not(#_31):not(#_32):not(#_33):not(#_34):not(#_35):not(#_36):not(#_37):not(#_38):not(#_39) *{color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important}
+html body :is(.vg-kp,.rdc-kp):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11):not(#_12):not(#_13):not(#_14):not(#_15):not(#_16):not(#_17):not(#_18):not(#_19):not(#_20):not(#_21):not(#_22):not(#_23):not(#_24):not(#_25):not(#_26):not(#_27):not(#_28):not(#_29):not(#_30):not(#_31):not(#_32):not(#_33):not(#_34):not(#_35):not(#_36):not(#_37):not(#_38):not(#_39){background:#53fc18!important;color:#000!important;-webkit-text-fill-color:#000!important;border:0!important;border-radius:8px!important;box-shadow:none!important;text-shadow:none!important;font-weight:700!important}
+html body :is(.vg-kp,.rdc-kp):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11):not(#_12):not(#_13):not(#_14):not(#_15):not(#_16):not(#_17):not(#_18):not(#_19):not(#_20):not(#_21):not(#_22):not(#_23):not(#_24):not(#_25):not(#_26):not(#_27):not(#_28):not(#_29):not(#_30):not(#_31):not(#_32):not(#_33):not(#_34):not(#_35):not(#_36):not(#_37):not(#_38):not(#_39) *{color:#000!important;-webkit-text-fill-color:#000!important}
+html body .vg-kp:not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9):not(#_10):not(#_11):not(#_12):not(#_13):not(#_14):not(#_15):not(#_16):not(#_17):not(#_18):not(#_19):not(#_20):not(#_21):not(#_22):not(#_23):not(#_24):not(#_25):not(#_26):not(#_27):not(#_28):not(#_29):not(#_30):not(#_31):not(#_32):not(#_33):not(#_34):not(#_35):not(#_36):not(#_37):not(#_38):not(#_39){margin-right:14px!important}
+</style>
