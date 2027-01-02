@@ -6056,7 +6056,7 @@ function showAd2(ad,item){return new Promise(async res=>{
  const end=()=>{clearTimeout(t0);const b=$('#adb'),t=$('#adt');if(b)b.style.width='100%';if(t)t.textContent=T('ধন্যবাদ!','Thank you!');setTimeout(()=>fin(true),500)};
  const bad=()=>{clearTimeout(t0);allow(T('বিজ্ঞাপন লোড হয়নি','The ad could not load'))};
  if(ad.yt){try{await loadYT()}catch{return bad()}if(done)return;const h=document.createElement('div');$('#adm').appendChild(h);
-  pl=new YT.Player(h,{videoId:ad.yt,width:'100%',height:'100%',playerVars:{autoplay:1,controls:0,playsinline:1,rel:0,modestbranding:1,disablekb:1,fs:0},events:{onReady:e=>{try{e.target.playVideo()}catch{}},onStateChange:e=>{if(e.data===1&&!iv)iv=setInterval(()=>{try{tick(pl.getCurrentTime(),pl.getDuration())}catch{}},250);if(e.data===0)end()},onError:bad}})}
+  pl=new YT.Player(h,{videoId:ad.yt,width:'100%',height:'100%',playerVars:{autoplay:1,controls:0,playsinline:1,rel:0,modestbranding:1,disablekb:1,fs:0,iv_load_policy:3},events:{onReady:e=>{const p=e.target;try{p.getIframe().tabIndex=-1;p.playVideo()}catch{}$('#adm').onclick=()=>{try{p.playVideo()}catch{}};setTimeout(()=>{if(!started&&!done)try{p.mute();p.playVideo()}catch{}},2500)},onStateChange:e=>{const m=$('#adm');if(m)m.classList.toggle('on',e.data===1);if(e.data===2&&!document.hidden)try{e.target.playVideo()}catch{}if(e.data===1&&!iv)iv=setInterval(()=>{try{tick(pl.getCurrentTime(),pl.getDuration())}catch{}},250);if(e.data===0)end()},onError:bad}})}
  else{const src=ad.src||await iaSrc(ad.ia,ad.file);if(done)return;if(!src)return bad();const v=document.createElement('video');vd=v;v.src=src;v.playsInline=true;v.autoplay=true;v.style.cssText='width:100%;height:100%;object-fit:contain';v.ontimeupdate=()=>tick(v.currentTime,v.duration);v.onended=end;v.onerror=bad;$('#adm').appendChild(v);v.play().catch(()=>{v.controls=true})}
 })}
 function showAd(ad,item){if(ad&&ad.img)return showImgAd(ad,item);if(ad&&!ad.vid)return showAd2(ad,item);return new Promise(async res=>{
@@ -9367,6 +9367,12 @@ html body #clp .clp-cap{background-image:none!important}
 /* video player: hide YouTube's own UI/logo and the duplicate centre play button */
 html body #vp .vst iframe[src*="youtube"]{position:absolute!important;left:50%!important;top:50%!important;width:min(100vw,calc(100dvh*16/9))!important;height:calc(min(100vw,calc(100dvh*16/9))*9/16 + 220px)!important;max-height:none!important;aspect-ratio:auto!important;transform:translate(-50%,-50%);clip-path:inset(110px 0)}
 html body #vp .vbig{opacity:0!important}
+/* YouTube ad: title/channel/logo are cropped off, taps never reach the embed */
+html body #adg .adg-s{container-type:size}
+html body #adg #adm:has(iframe){position:relative;overflow:hidden;width:min(100cqw,56.25cqh)!important;height:min(100cqh,177.78cqw)!important;max-width:none!important;aspect-ratio:auto!important}
+html body #adg #adm iframe{position:absolute!important;inset:auto!important;left:0!important;top:-120px!important;width:100%!important;height:calc(100% + 240px)!important;max-height:none!important;pointer-events:none!important;opacity:0}
+html body #adg #adm.on iframe{opacity:1;transition:opacity .2s ease .5s}
+
 
 /* Crapo header: icon + Crapo on the left, sound on the right of the same bar */
 html body #clp .clp-act .clp-snd{display:none!important}
